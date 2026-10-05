@@ -1,5 +1,7 @@
 # LLM Agent: A Survey on Methodology, Applications and Challenges
 
+> **Reviewed 2026-10-05 — historical survey.** The [March 2025 paper](https://arxiv.org/html/2503.21460v1) organizes methodology by construction, collaboration, and evolution. Research examples below do not establish current framework APIs or production reliability.
+
 > **Paper:** Luo, J., Zhang, W., Yuan, Y., Zhao, Y. et al. (2025). *Large Language Model Agent: A Survey on Methodology, Applications and Challenges.* arXiv:2503.21460
 > **Repository:** [Awesome-Agent-Papers](https://github.com/luo-junyu/Awesome-Agent-Papers)
 > **Number of papers analyzed:** 329
@@ -26,41 +28,17 @@ The relevance of this survey in the 2025 landscape is particularly significant: 
 
 ## 2. Methodological Taxonomy
 
-The taxonomy proposed by the survey organizes the methodologies for building and optimizing LLM agents along three main axes: prompt-based methods, fine-tuning-based methods and hybrid approaches. This categorization reflects the complete spectrum of available techniques, from zero-shot prompting to specialized training with reinforcement learning.
+The paper's three dimensions are:
 
-### 2.1 Prompt-based Methods
+| Dimension | What it covers |
+|-----------|----------------|
+| Construction | Profile, memory, planning, and action |
+| Collaboration | Centralized, decentralized, and hybrid organization |
+| Evolution | Autonomous optimization, co-evolution, and integration of external resources |
 
-Prompt-based methods represent the **parameter-free** approach to building agents, where the agent's behavior is guided through the careful design of textual inputs without modifying the weights of the underlying model.
+Prompting, retrieval, fine-tuning, and reinforcement learning are implementation techniques that can contribute to these dimensions. They are not the paper's top-level three-part taxonomy. In particular, updating a skill or an episodic memory does not by itself update model weights.
 
-**Chain-of-Thought (CoT) and variants.** CoT prompting constitutes the basis of structured reasoning of agents. The survey identifies two main paradigms: **single-path chaining**, where reasoning proceeds linearly through sequential steps, and **multi-path tree expansion**, exemplified by Tree-of-Thoughts (ToT), which allows the parallel exploration of multiple chains of reasoning with possibility of backtracking. As the authors point out, "solving an entire problem can be challenging for LLM agents, but they can more easily handle sub-tasks".
-
-**ReAct and reasoning-action paradigms.** The ReAct (Reasoning + Acting) framework integrates explicit thought with the execution of actions, creating a reflection cycle that improves the quality of decisions. This approach is fundamental for agents that must interact with external environments.
-
-**Meta-Prompting and role-playing.** Advanced techniques such as Meta-Prompting allow a single model to assume multiple sub-roles (for example, plan-agent, tool-agent, reflect-agent in the AutoAct framework), creating a virtual multi-agent system within a single instance of the model.
-
-**Retrieval-Augmented Generation (RAG).** The survey classifies RAG as a form of "knowledge retrieval as memory", where systems such as GraphRAG and Chain of Agents integrate external knowledge repositories with dynamic reasoning, effectively extending the agent's memory beyond the limits of the context window.
-
-### 2.2 Fine-tuning-based Methods
-
-Fine-tuning-based methods directly modify the model's parameters to optimize the agent's behavior on specific tasks. The survey identifies several fundamental sub-categories.
-
-**Supervised Fine-Tuning (SFT) for agents.** Supervised training on datasets of agentic trajectories (sequences of observations, reasonings and actions) allows the model to internalize specific behavioral patterns. Frameworks such as DiverseEvol improve the quality of instruction tuning through the generation of diversified instructions.
-
-**Parameter-Efficient Fine-Tuning (PEFT).** Techniques such as LoRA (Low-Rank Adaptation), QLoRA and DoRA offer computationally efficient alternatives to complete fine-tuning. LoRA adds small adapter layers that capture task-specific knowledge while keeping the base model frozen. The hybrid LoRA + Quantization approach increases training complexity but significantly reduces memory requirements at deployment.
-
-**Reinforcement Learning (RL) for agents.** The survey devotes ample space to RL techniques for agent optimization. The Self-Rewarding paradigm allows the model to act as a judge of itself (LLM-as-Judge) during training, generating internal reward signals. RLCD (Reinforcement Learning from Contrastive Distillation) uses contrastive distillation to refine agent behavior without requiring explicit human feedback.
-
-**Bootstrapping and self-improvement.** Approaches such as STaR (Self-Taught Reasoner) and V-STaR (Verified STaR) implement self-improvement cycles where the model generates its own training trajectories, verifies them and uses the correct ones for further fine-tuning. This creates a virtuous cycle of autonomous improvement.
-
-### 2.3 Hybrid Methods
-
-Hybrid approaches combine prompt engineering and fine-tuning to obtain the best of both paradigms, offering rapid iteration cycles and reduced computational costs while achieving significant performance improvements.
-
-**Toolformer and tool integration.** Toolformer represents a paradigmatic example: the model is fine-tuned to learn when and how to invoke external APIs, but the specific tool usage behavior is guided by contextual prompting. This approach decouples the generic tool-use capability from the specific knowledge of each tool.
-
-**CRITIC and tool-assisted self-correction.** The CRITIC framework combines interaction with external tools for verification with self-correction mechanisms based on prompts, creating an improvement loop that leverages both the model's internal capabilities and external resources.
-
-**Knowledge-enhanced agents.** Systems such as KnowAgent and WKM (World Knowledge Model) synthesize external knowledge into the agent's decision-making process through a combination of fine-tuning on the structure of knowledge and prompting for its contextual application.
+**KB application:** treat a skill as one way of packaging reusable procedural context; treat an agent runtime as the mechanism that executes model/tool decisions. Validate any adaptive update before allowing it to change production behavior. See guides 48–52 for concrete implementation.
 
 ---
 
@@ -71,7 +49,7 @@ Hybrid approaches combine prompt engineering and fine-tuning to obtain the best 
 Single-agent frameworks define the operational architecture of a single LLM agent. The survey identifies four fundamental components in building an agent.
 
 **Profile.** The profile establishes the operational identity of the agent. The survey distinguishes between:
-- **Manually curated static profiles**: fixed identities specified by humans, used in systems such as CAMEL, AutoGen, MetaGPT and ChatDev. These ensure "strict adherence to predefined behavioral guidelines" and standardized communication protocols.
+- **Manually curated static profiles**: fixed identities specified by humans, used in systems such as CAMEL, AutoGen, MetaGPT and ChatDev. These state intended behavior; runtime controls are still required to enforce authorization and communication contracts.
 - **Dynamically batch-generated profiles**: parameterized initialization that produces heterogeneous populations of agents. Systems such as Generative Agents and RecAgent create "controlled variations in personality traits, knowledge backgrounds or value systems".
 
 **Memory.** The memory architecture is articulated on three levels:
@@ -87,7 +65,7 @@ Single-agent frameworks define the operational architecture of a single LLM agen
 - **Tool use**: the decision whether to use a tool and the selection of the optimal tool, requiring "understanding of tools and the agent's current situation".
 - **Physical interaction**: for embodied agents that require "robotic hardware, social knowledge and interaction with other LLM agents".
 
-Reference single-agent frameworks include: **ReAct** (reasoning with reflection), **Voyager** (skill discovery in open environments), **Reflexion** (optimization through successive trials), **MemGPT** (hierarchical memory at levels), **CoALA** (cognitive architecture with modular memory and decision-making) and **CodeAct** (which uses executable Python code as a unified action space).
+Reference single-agent frameworks include: **ReAct** (interleaved reasoning and acting), **Voyager** (skill discovery in open environments), **Reflexion** (optimization through successive trials), **MemGPT** (hierarchical memory at levels), **CoALA** (cognitive architecture with modular memory and decision-making) and **CodeAct** (which uses executable Python code as a unified action space).
 
 ### 3.2 Multi-Agent Frameworks
 
@@ -118,7 +96,7 @@ The survey devotes ample space to evaluation frameworks, recognizing that the la
 - **CRAB**: cross-platform evaluation based on graphical interfaces.
 
 **Dynamic and self-evolutive evaluation:**
-- **BENCHAGENTS**: automatically creates benchmarks through agents, eliminating human bias in test design.
+- **BENCHAGENTS**: automatically creates benchmarks through agents; generated tests still require checks for bias, validity, and contamination.
 - **Self-evolving benchmark**: implements six refactoring operations to keep benchmarks updated and resistant to contamination.
 
 **Multi-agent evaluation:**
@@ -177,7 +155,7 @@ The survey maps a vast and rapidly expanding application landscape, covering bot
 - **Chemistry and materials science**: Coscientist represents an autonomous agent capable of designing and conducting chemical experiments. The integration of agents with molecular simulation tools opens new possibilities for materials discovery.
 - **Biology and genomics**: specialized agents for the analysis of genomic sequences, the prediction of protein structures and the design of biological experiments.
 - **Astronomy**: emerging applications in the analysis of astronomical data and observational planning.
-- **Medicine**: MedAgentBench evaluates agents in an environment compliant with FHIR (Fast Healthcare Interoperability Resources), with tasks "designed by 300 clinicians". AI Hospital implements multi-agent clinical simulations.
+- **Medicine**: MedAgentBench evaluates agents in an environment compliant with FHIR (Fast Healthcare Interoperability Resources), with 300 physician-written tasks across 10 categories, according to the [primary benchmark paper](https://arxiv.org/abs/2501.14654). AI Hospital implements multi-agent clinical simulations.
 
 ### 5.2 Gaming and Simulation
 
@@ -228,11 +206,11 @@ Evaluation of multi-agent systems introduces additional dimensions: quality of i
 
 - **CToolEval**: 398 Chinese APIs in 14 domains to evaluate tool use in specific linguistic contexts.
 - **EgoLife**: 300-hour egocentric multimodal dataset capturing daily human activities, to evaluate embodied agents.
-- **MedAgentBench**: FHIR-compliant environment designed with the contribution of 300 clinicians to evaluate medical agents.
+- **MedAgentBench**: FHIR-compliant environment with 300 physician-written tasks in 10 categories; see the [primary paper](https://arxiv.org/abs/2501.14654).
 
 ### 6.5 Dynamic and Self-Evolutive Evaluation
 
-An innovative contribution of the survey is the emphasis on **dynamic evaluation**. BENCHAGENTS eliminates human bias in benchmark design by automatically creating tests through agents. The self-evolving benchmark framework implements six refactoring operations to keep benchmarks updated, resistant to training data contamination and capable of capturing emergent capabilities.
+An innovative contribution of the survey is the emphasis on **dynamic evaluation**. BENCHAGENTS automates parts of benchmark creation. This does not remove human or model bias; validate task diversity, labels, and graders independently. The self-evolving benchmark framework implements six refactoring operations to keep benchmarks updated, resistant to training data contamination and capable of capturing emergent capabilities.
 
 This approach recognizes that static benchmarks quickly become obsolete in the field of LLM agents, where model capabilities advance at a sustained pace and benchmark contamination is a concrete risk.
 
@@ -309,7 +287,7 @@ An emerging trend not explicitly addressed but clearly implied in the survey is 
 | CRAB | Cross-platform | GUI-based evaluation |
 | Seal-Tools | Tool use | 1,024 nested tool-call instances |
 | CToolEval | Tool use (Chinese) | 398 APIs, 14 domains |
-| MedAgentBench | Medicine | FHIR environment, 300 clinicians |
+| MedAgentBench | Medicine | FHIR environment, 300 physician-written tasks |
 | OSWorld | Operating system | 369 multi-application tasks |
 | EgoLife | Embodied | 300 hours of egocentric data |
 | MLAgentBench | Machine Learning | ML experimentation |
@@ -344,7 +322,7 @@ Three main insights emerge from the overall analysis:
 
 1. **Methodological convergence is underway**: the boundaries between prompt-based, fine-tuning and hybrid methods are blurring. The most effective systems combine all three categories, suggesting that the future of LLM agents lies in flexible architectures that dynamically select the optimal approach for each sub-task.
 
-2. **Autonomous evolution is the key differentiator**: the ability of an agent to improve autonomously -- through self-reflection, self-rewarding and multi-agent co-evolution -- is emerging as the distinctive factor between research agentic systems and production-ready systems.
+2. **Evolution is a research dimension, not a production requirement**: self-reflection, self-rewarding, and co-evolution need controlled evaluation. Production readiness depends on demonstrated reliability, authorization, recovery, and operational ownership; a fixed, well-tested workflow may be preferable.
 
 3. **Evaluation remains the bottleneck**: despite the proliferation of benchmarks, the community still lacks unified metrics that capture the complexity of agentic behavior in realistic scenarios. Self-evolutive benchmarks represent a promising direction but are still in an embryonic phase.
 

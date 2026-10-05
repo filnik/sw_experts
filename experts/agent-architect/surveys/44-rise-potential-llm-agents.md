@@ -1,5 +1,7 @@
 # The Rise and Potential of Large Language Model Based Agents: A Survey
 
+> **Reviewed 2026-10-05 — historical survey.** The source is the [September 2023 paper, v3](https://arxiv.org/abs/2309.07864v3). Its Brain/Perception/Action taxonomy is useful background, not evidence of current SDK behavior, model limits, or deployment readiness.
+
 ## In-Depth Analysis of the Reference Survey on LLM-Based Agents
 
 ---
@@ -11,7 +13,7 @@
 **Affiliation:** Fudan University (NLP Group)
 **Publication:** arXiv:2309.07864, September 2023; subsequently published in Science China Information Sciences (2025)
 **Size:** 86 pages, 12 figures, 400+ bibliographic references
-**Repository:** https://github.com/WooooDyy/LLM-Agent-Paper-List (6200+ stars)
+**Repository:** https://github.com/WooooDyy/LLM-Agent-Paper-List
 
 ### Why This Survey is Foundational
 
@@ -23,7 +25,7 @@ Second, the survey traces the evolution of the concept of "agent" from its philo
 
 Third, the analysis goes beyond mere technical catalogation to explore **agent societies**, examining emergent behaviors, personalities and social phenomena that emerge from interaction among multiple agents, offering insights applicable to understanding human society itself. This interdisciplinary approach, which spans computer science to computational sociology, makes the survey a document of unique value.
 
-The paper has accumulated over 600 citations and the associated GitHub repository has become a living resource, constantly updated by the community, that catalogues and organizes research in this rapidly expanding field.
+The associated repository is a reading list; its popularity is not a measure of implementation correctness.
 
 ---
 
@@ -91,7 +93,7 @@ Knowledge management is a central aspect in the architecture of LLM agents. The 
 
 The memory system is one of the most articulated contributions of the survey. The authors identify a taxonomy of memories that reflects, in part, the distinctions of cognitive psychology:
 
-**Short-Term Memory:** Corresponds to the LLM's context window and the immediate working buffer. It includes recent conversation information, current observations and the current state of the task. Short-term memory is intrinsically limited by the size of the underlying model's context window (e.g., 4K, 8K, 32K, 128K tokens). Techniques to extend this memory include attention scaling, context compression and incremental summarization.
+**Short-Term Memory:** Corresponds to the LLM's context window and the immediate working buffer. It includes recent conversation information, current observations and the current state of the task. Short-term memory is intrinsically limited by the size of the underlying model's context window (limits vary by the selected model and deployment). Techniques to extend this memory include attention scaling, context compression and incremental summarization.
 
 **Long-Term Memory:** Represents the persistent knowledge that the agent accumulates over time and that survives beyond a single interaction session. The survey identifies different implementations: vector embeddings stored in vector databases (e.g., Pinecone, ChromaDB, FAISS), structured knowledge bases (knowledge graphs), summarized historical records and persistent user profiles. Retrieval from long-term memory typically occurs via similarity search on embeddings, with ranking and filtering mechanisms to select the most relevant memories for the current context.
 

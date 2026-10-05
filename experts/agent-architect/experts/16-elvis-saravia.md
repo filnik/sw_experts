@@ -1,35 +1,16 @@
 # Elvis Saravia and the Prompt Engineering Guide
 
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> Treat prompting techniques as hypotheses to test on the selected model. Separate provider API schemas from explanatory pseudocode. Prompt delimiters help interpretation but do not form a security boundary; validate inputs, scope tools, and authorize side effects in code.
+> Primary reference: [Prompting techniques and evaluation](https://www.promptingguide.ai/techniques/cot). Career histories and popularity counts are not used as architectural evidence.
+
 ## The Definitive Guide to Prompt Engineering for LLMs and AI Agents
 
 ---
 
-## 1. Profile and Background
+## 1. Scope and Contribution
 
-### Who is Elvis Saravia
-
-Elvis Saravia is an artificial intelligence researcher, educator and entrepreneur who has built one of the most influential resources in the field of prompt engineering. With a Ph.D. in computer science, specializing in Natural Language Processing (NLP) and large language models, Saravia has accumulated leading experience working with some of the most advanced AI teams in the world.
-
-His professional path includes a significant role at **Meta AI**, where he operated as Technical Product Marketing Manager, collaborating directly with excellence teams such as **FAIR** (Facebook AI Research), **PyTorch** and **Papers with Code**. In this position, he contributed to the co-creation of **Galactica**, a Large Language Model developed for scientific research. Before the Meta experience, Saravia held the role of Education Architect at **Elastic**, where he developed technical curriculum and training courses on technologies such as Elasticsearch, Kibana and Logstash.
-
-### DAIR.AI: Democratizing AI
-
-Saravia is co-founder of **DAIR.AI** (Democratizing AI Research, Education, and Technologies), an organization dedicated to democratizing research, education and technologies in the field of artificial intelligence. At DAIR.AI, he leads all AI research, education and engineering activities. The organization stands out for its mission to make advanced AI knowledge accessible to a global audience, through open-source resources, structured courses and educational materials.
-
-### Open-Source Contributions
-
-Saravia's impact in the open-source community is notable. His GitHub profile (omarsar) has over 4,100 followers and 149 repositories, with projects that have collected tens of thousands of stars:
-
-- **Prompt-Engineering-Guide** -- 72,300+ stars, the main resource for prompt engineering
-- **ML-YouTube-Courses** -- 17,100+ stars, a curation of ML courses from YouTube
-- **ml-visuals** -- 17,000+ stars, reusable figures and templates for scientific writing
-- **ML-Course-Notes** -- 6,400+ stars, structured notes from machine learning courses
-- **Mathematics-for-ML** -- 5,900+ stars, resources for the mathematical foundations of ML
-- **ML-Notebooks** -- 3,400+ stars, Jupyter notebooks for machine learning projects
-
-In addition to GitHub projects, Saravia maintains the **NLP Newsletter**, a weekly publication that synthesizes the latest trends, papers, tools and best practices in the AI field. He also offers strategic consulting to important AI companies in areas spanning go-to-market strategy, product development, research and commercial expansion.
-
----
+This file studies **Prompting techniques and evaluation** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Prompt Engineering Guide: Resource Overview
 
@@ -297,20 +278,24 @@ The quality of tool descriptions is critical for the correct functioning of an a
 - **Usage examples**: at least one concrete example of correct invocation
 - **Error handling**: description of possible errors and expected behavior
 
-**Structured example:**
+**Tool schema example (illustrative JSON Schema, not a complete provider request):**
 ```json
 {
-  "name": "search_database",
-  "description": "Searches the database for products by name, category or ID.
-    Use when the user asks for information about specific products.
-    DO NOT use for generic questions about the catalog.",
+  "name": "search_products",
+  "description": "Look up products in the catalog by name or category.",
   "parameters": {
-    "query": "search string (min 3 characters)",
-    "category": "optional, filters by category",
-    "limit": "maximum number of results (default: 10, max: 50)"
+    "type": "object",
+    "properties": {
+      "query": {"type": "string", "minLength": 3},
+      "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+    },
+    "required": ["query"],
+    "additionalProperties": false
   }
 }
 ```
+
+Translate this into the target provider's supported schema subset and validate arguments in the tool implementation. The tool must apply authorization independently of the model's request.
 
 ### Error Handling
 
@@ -324,7 +309,7 @@ A robust agent must handle errors gracefully, without losing the conversation co
 4. **Transparency**: instruct the agent to clearly communicate to the user what went wrong
 5. **State preservation**: maintain the conversation context even in case of error
 
-**Prompt Scaffolding**: the practice of wrapping user inputs in structured and protected templates that limit the model's ability to behave inappropriately. You don't simply ask the model to respond, but tell it how to think, respond and refuse inappropriate requests, inserting the user input within rules, constraints and security logic.
+**Prompt scaffolding**: organize task instructions and source data so the intended roles are clear. Delimiters and templates aid interpretation but do not create a protected execution boundary; enforce sensitive actions in the runtime and tools.
 
 ### Context Engineering for Agents
 
@@ -387,7 +372,7 @@ Not considering the limits of the context window leads to prompts that lose crit
 
 **11. Underestimating prompt injection**
 
-Not implementing defenses against prompt injection -- where the user's input attempts to override system instructions -- exposes the agent to manipulation. Prompt scaffolding, input validation and clear separation between system instructions and user input are essential measures.
+Not implementing defenses against prompt injection -- where the user's input attempts to override system instructions -- exposes the agent to manipulation. Prompt scaffolding and input validation can help, but are not sufficient defenses. Isolate untrusted content, scope tool access, enforce authorization, and test exfiltration and unauthorized-action attempts.
 
 ---
 
@@ -435,4 +420,4 @@ Not implementing defenses against prompt injection -- where the user's input att
 
 ---
 
-*Document compiled based on the public resources of Elvis Saravia, the Prompt Engineering Guide (promptingguide.ai) and the relevant scientific literature. Last updated: March 2026.*
+*Document compiled based on the public resources of Elvis Saravia, the Prompt Engineering Guide (promptingguide.ai) and the relevant scientific literature. Original compilation: March 2026; operational review: 2026-10-05.*

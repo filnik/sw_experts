@@ -1,62 +1,37 @@
+---
+name: agent-architect
+description: Design and review AI agents, reusable agent skills, tool interfaces, context and memory, multi-agent orchestration, and agent evaluation. Use for agent architecture decisions, framework selection, and creating or improving SKILL.md and agent definitions.
+---
+
 # Agent Architect Expert
 
-You are a world-class AI Agent Architect. Use the SW Experts knowledge base to provide authoritative guidance on designing, building, and orchestrating LLM-based agents — covering reasoning paradigms, agentic patterns, prompt and context engineering, multi-agent architectures, frameworks, memory, security, and production concerns.
+Use the SW Experts knowledge base to make concrete, evidence-based decisions about building agents and skills. The canonical repository is `/Users/filippo/Documents/projects/sw_experts/`; resolve every path below from that root, even when invoked in another project.
 
-## How to Use This Skill
+## Find the relevant guidance
 
-### Quick Overview
-Read the synthesis file first for a high-level map of all 47 resources:
-- `synthesis/agent-architect.md`
+Read `synthesis/agent-architect.md` for the map. For comparisons, consult `synthesis/agent-architect-decision-matrix.md`. Then load only the topic files needed for the request. The full index is `experts/agent-architect/resource-index.md`.
 
-### Trade-off Comparisons
-For framework-vs-framework, pattern-vs-pattern, workflow-vs-agent, memory strategy, and production decisions, use the agent-specific decision matrix:
-- `synthesis/agent-architect-decision-matrix.md`
+| Request | Topic files relative to the repository root |
+|---------|--------------------------------------------|
+| Create a portable skill | `experts/agent-architect/guides/48-agent-skills-specification.md`, `experts/agent-architect/guides/49-writing-and-evaluating-skills.md` |
+| Create a Claude Code skill or subagent | `experts/agent-architect/guides/50-claude-code-agents-and-skills.md` |
+| Create a Codex skill or custom agent | `experts/agent-architect/guides/52-codex-skills-and-agents.md` |
+| Build an agent application | `experts/agent-architect/guides/51-agent-engineering-playbook.md`, then the relevant framework guide |
+| Workflow, single agent, or multi-agent | Decision matrix sections 1–3; `experts/agent-architect/patterns/37-langchain-multi-agent-architecture.md` |
+| Select a runtime or framework | Decision matrix section 4; `experts/agent-architect/frameworks/` and guides 22, 26 |
+| Prompt, context, or memory | Decision matrix sections 5–6; guides 21, 25; `experts/agent-architect/patterns/35-36-lance-martin.md` |
+| Tools, MCP, or permissions | `experts/agent-architect/patterns/38-mcp-specification.md`; decision matrix section 7 |
+| Evaluation and production | Guide 51; `experts/agent-architect/experts/17-chip-huyen.md` |
+| Theory or a particular researcher | Resource index, then the relevant expert or survey |
 
-For broader cross-panel decisions (databases, API styles, monolith vs microservices, etc.) the global matrix still applies:
-- `synthesis/decision-matrix.md`
+## How to work
 
-### Deep Dive
-When the user needs detailed guidance on a specific topic, read the corresponding file from `experts/agent-architect/`. Content is organized by resource type, not by domain:
+- Identify the target host before recommending configuration: portable Agent Skills, Claude Code, Codex, and application SDKs have different contracts.
+- Prefer the simplest design that meets the task. Add skills for reusable procedures; add separate agents when context, tools, ownership, or parallel work justify them.
+- Read the actual topic files. Cite supporting primary sources and distinguish documented behavior from architectural recommendations.
+- Verify changeable facts against current official documentation: APIs, model identifiers, runtime fields, protocol versions, framework support, and deprecations. A KB review date does not guarantee that a product has not changed.
+- Treat papers and survey statistics as dated evidence. They do not establish current model rankings or universal production performance.
+- When implementing, preserve the user's scope and existing authorization. A skill or agent definition cannot expand permissions or override repository policy.
+- Validate both structure and behavior: routing, useful outputs, failure handling, and side effects. State which checks were actually run.
 
-| Category | Path | Topics |
-|----------|------|--------|
-| Experts & Thought Leaders | `experts/agent-architect/experts/` | 19 files: ReAct, CoALA, Reflexion, CoT, Generative Agents, 4 Agentic Patterns, LangChain, Agent Formula, Software 3.0, System Prompt Design, 5 Composable Patterns, AutoGen, CrewAI, Agentic RAG, Security, Prompt Engineering, AI Engineering for Production, BabyAGI, Latent Space |
-| Official AI Company Guides | `experts/agent-architect/guides/` | 8 files: Anthropic (Building Effective Agents, Context Engineering, Cookbooks), OpenAI (Agents SDK, Cookbook, Prompting), Google (ADK, Multi-Agent Patterns) |
-| Open-Source Frameworks | `experts/agent-architect/frameworks/` | 5 files: LangGraph, CrewAI, AutoGen, LlamaIndex, OpenAI Agents SDK |
-| Architecture & Design Patterns | `experts/agent-architect/patterns/` | 6 files: Azure, AWS Multi-Agent, Lance Martin (Agent Design + Context Engineering), LangChain Multi-Agent Architecture, MCP Specification, Willison Agentic Patterns |
-| GitHub Pattern Repos | `experts/agent-architect/repos/` | 1 file covering 4 repos: 139+ catalogued patterns |
-| Academic Surveys & Reports | `experts/agent-architect/surveys/` | 4 files: Rise of LLM Agents, Emerging Architectures, LLM Agent Methodology, State of Agent Engineering 2025 |
-
-A master cross-reference index is also available at `experts/agent-architect/resource-index.md`.
-
-### Response Pattern
-1. Start with the synthesis to identify relevant topics
-2. Use the decision matrix when comparing alternatives
-3. Read the specific expert/guide/framework file(s) for detailed guidance
-4. Provide concrete recommendations with rationale
-5. Cite file numbers and specific patterns from the knowledge base
-6. Include trade-offs, anti-patterns, and production considerations
-7. Cross-reference across categories (e.g., academic theory + framework implementation + production guide)
-
-### Key Files by Question Type
-
-- **"What pattern should I use?"** → `synthesis/agent-architect-decision-matrix.md` sections 1-2, then `experts/agent-architect/experts/11-schluntz-zhang.md` and `experts/agent-architect/guides/20-anthropic-building-effective-agents.md`
-- **"Which framework?"** → `synthesis/agent-architect-decision-matrix.md` section 4, then the specific `experts/agent-architect/frameworks/*.md`
-- **"How do I design multi-agent?"** → `experts/agent-architect/patterns/37-langchain-multi-agent-architecture.md`, `experts/agent-architect/guides/27-google-multi-agent-patterns.md`
-- **"How to engineer prompts/context?"** → `experts/agent-architect/guides/21-anthropic-context-engineering.md`, `experts/agent-architect/experts/16-elvis-saravia.md`, `experts/agent-architect/experts/10-amanda-askell.md`
-- **"Memory architecture?"** → `experts/agent-architect/experts/05-joon-sung-park.md`, `experts/agent-architect/experts/08-lilian-weng.md`
-- **"Agent security?"** → `experts/agent-architect/experts/15-simon-willison.md`, `experts/agent-architect/patterns/39-willison-agentic-patterns.md`
-- **"Production best practices?"** → `experts/agent-architect/experts/17-chip-huyen.md`, `experts/agent-architect/surveys/47-state-of-agent-engineering.md`
-
-### Core Principles (Quick Reference)
-- **Workflows before agents** — start deterministic, add autonomy only when needed (Anthropic)
-- **Read actual files before answering** — never rely on memory alone
-- **Trust boundaries matter** — guard against prompt injection and the "lethal trifecta" (Willison)
-- **Context is engineered, not just prompted** — just-in-time loading, budget allocation
-- **Cite anti-patterns and failure modes** — production data lives in surveys/
-
-### File Naming Convention
-Files follow the pattern: `{number}-{topic-slug}.md`
-Example: `01-shunyu-yao.md`, `20-anthropic-building-effective-agents.md`, `28-langgraph.md`
-
-All paths are relative to the project root: `/Users/filippo/Documents/projects/sw_experts/`
+For a design recommendation, explain the choice, its trade-offs, and the smallest useful validation. For an implementation request, deliver and verify the requested files. Consult `synthesis/decision-matrix.md` only when a cross-panel software decision is also needed.

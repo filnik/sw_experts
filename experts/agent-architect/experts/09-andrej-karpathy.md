@@ -1,30 +1,12 @@
 # Andrej Karpathy: Software 3.0, Context Engineering and the New Era of AI Agents
 
-## 1. Profile and Background
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> The 2025 retrospective offers a perspective on agents operating inside an existing development environment. It is not a product comparison for October 2026. Select the host by tool access, isolation, recovery, and measured results; retain human review of consequential changes.
+> Primary reference: [Software and agents as a programming interface](https://karpathy.bearblog.dev/year-in-review-2025/). Career histories and popularity counts are not used as architectural evidence.
 
-### Academic Background
+## 1. Scope and Contribution
 
-Andrej Karpathy (born October 23, 1986 in Bratislava, Czechoslovakia) is one of the most influential artificial intelligence researchers of his generation. Having emigrated to Toronto at the age of 15, he built a top-level academic path: bachelor's degree in Computer Science and Physics at the University of Toronto (2009), master's at the University of British Columbia (2011) where he worked on physical simulation of figures, and finally a PhD at Stanford (2015) under the supervision of Fei-Fei Li, focusing on the intersection between Natural Language Processing and Computer Vision with deep learning models.
-
-At Stanford, Karpathy created and taught as primary instructor the course CS 231n: Convolutional Neural Networks for Visual Recognition, which became one of the most attended courses at the university, growing from 150 students in 2015 to 750 in 2017. This course trained an entire generation of engineers and researchers in the field of deep learning and has remained a global reference point in AI education.
-
-### OpenAI: Founding Member
-
-Karpathy is a founding member of OpenAI, where he worked as research scientist from 2015 to 2017. During this period he contributed to the fundamental research that would later lead to the GPT family of models. He briefly returned to OpenAI in February 2023, only to leave again in February 2024. His experience inside OpenAI gave him a unique and privileged perspective on the evolution of Large Language Models, from the pure research phase to their transformation into consumer products with ChatGPT.
-
-### Tesla: Director of AI and Autopilot
-
-In June 2017 Karpathy became Director of Artificial Intelligence at Tesla, reporting directly to Elon Musk. For five years he led the team responsible for Autopilot and computer vision applied to autonomous driving. This experience was fundamental in shaping his thinking on "partial autonomy" systems -- a concept he would later transfer to his vision of LLM-based software. He left Tesla in July 2022 after a sabbatical period.
-
-The Tesla experience taught him that the future of AI is not in total and immediate autonomy, but in a gradient of autonomy where human and machine collaborate with increasing levels of delegation -- a principle he applies today to his philosophy on agent engineering.
-
-### Eureka Labs and AI-Native Education
-
-In 2024 Karpathy founded Eureka Labs, an AI-native educational platform. The first course offered is LLM101n: Let's Build A Storyteller, which guides students in building an LLM from scratch using Python, C, and CUDA, culminating in a web application similar to ChatGPT to generate and illustrate short stories. The approach is revolutionary: the human teacher designs the course materials, but these are supported, expanded, and scaled by an AI teaching assistant optimized to guide students.
-
-In parallel, his YouTube channel has become a global reference point for AI education: his video "How to Build GPT" has surpassed 4 million views, and "Deep Dive into LLMs like ChatGPT" offers an in-depth understanding of the foundations of language models. In 2020 he was named one of the MIT Technology Review Innovators Under 35.
-
----
+This file studies **Software and agents as a programming interface** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Software 3.0: The Great Software Trilogy
 
@@ -103,11 +85,9 @@ In February 2026, Karpathy introduced a new term: "agentic engineering". The dis
 
 As Karpathy explained: 99% of the time you are not writing code directly, but commanding agents and acting as supervisor. It is an activity that involves art, science, and professional skills -- not a "vibes only" approach.
 
-### The December 2024 Inflection Point
+### Historical perspective
 
-Karpathy described a precise moment of change: "In December, something flipped where I went from 80-20 of writing code myself versus delegating to agents to like 20-80." Around December 2024-2025, agents crossed a "coherence threshold" -- they became capable of completing entire tasks, not just generating code fragments.
-
-This transition changed the fundamental verb of the developer's work. As Karpathy said: "Code's not even the right word anymore. But I have to express my will to my agents for 16 hours a day. Manifest." The new verb is not "to program" but "to manifest" -- to express one's intention and delegate its execution.
+The dated [2025 retrospective](https://karpathy.bearblog.dev/year-in-review-2025/) discusses agents in an existing local environment. It does not establish a general December 2024 capability threshold or a current ranking of coding products.
 
 ### Claude Code as Paradigm
 
@@ -215,7 +195,7 @@ A less discussed but potentially revolutionary insight by Karpathy concerns the 
 
 ### Karpathy's Writings and Blog
 
-- **2025 LLM Year in Review** -- His most recent annual post, with complete analysis of the state of LLMs: key themes include RLVR, jagged intelligence, vibe coding, Claude Code, and the LLM GUI
+- **2025 LLM Year in Review** -- His dated annual retrospective, with complete analysis of the state of LLMs: key themes include RLVR, jagged intelligence, vibe coding, Claude Code, and the LLM GUI
   - https://karpathy.bearblog.dev/year-in-review-2025/
 - **Personal site** -- Central hub with links to all his works and projects
   - https://karpathy.ai/

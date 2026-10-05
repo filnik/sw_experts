@@ -23,12 +23,12 @@ The repo also ships agent definitions at `.claude/agents/agent-architect.md` and
 
 ## Structure
 ```
-experts/                # 250 expert files (~200-400 lines each)
+experts/                # 251 topic files (length varies by topic)
   architect/            # 66 files — 11 subcategories
   python/               # 20 files — 4 subcategories
   typescript/           # 20 files — 4 subcategories
   ux-ui/                # 37 files — 12 subcategories
-  agent-architect/      # 47 files — 6 subcategories
+  agent-architect/      # 48 topic files — 6 subcategories (52 numbered resources)
   security/             # 60 files — 11 subcategories
 synthesis/              # Panel summaries + decision matrices
 .claude/skills/         # Claude Code skill definitions

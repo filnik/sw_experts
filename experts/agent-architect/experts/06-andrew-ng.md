@@ -1,8 +1,12 @@
 # Andrew Ng and the 4 Agentic Patterns
 
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> These four patterns are a teaching taxonomy, not four mandatory components. Compare any added reflection round or worker against the same single-agent baseline, including latency, cost, and failure rate.
+> Primary reference: [Reflection, tool use, planning, and multi-agent collaboration](https://www.deeplearning.ai/the-batch/agentic-design-patterns-part-2-reflection). Career histories and popularity counts are not used as architectural evidence.
+
 ## Index
 
-1. [Profile and Background](#1-profile-and-background)
+1. [Scope and Contribution](#1-scope-and-contribution)
 2. [The 4 Agentic Patterns](#2-the-4-agentic-patterns)
 3. [Agentic Workflows vs Non-Agentic](#3-agentic-workflows-vs-non-agentic)
 4. [Practical Examples](#4-practical-examples)
@@ -11,35 +15,9 @@
 
 ---
 
-## 1. Profile and Background
+## 1. Scope and Contribution
 
-### Who is Andrew Ng
-
-Andrew Ng is one of the most influential figures in the history of modern artificial intelligence. Born in London in 1976 and raised between Hong Kong and Singapore, he has built a career spanning academia, industry, and entrepreneurship, contributing decisively to the democratization of AI and its diffusion on a global scale. In 2023, he was included in the Time100 AI list of the most influential people in the field of artificial intelligence.
-
-### Stanford University
-
-Ng is Adjunct Professor at the Department of Computer Science at Stanford University, where for years he was director of the Stanford AI Lab (SAIL), one of the most prestigious AI research labs in the world, hosting over 20 active research groups. His CS229 - Machine Learning course has become legendary: it is the most popular course ever offered at Stanford, with over 1,000 students enrolled in some academic years. This course has trained an entire generation of AI professionals, many of whom today hold key roles in technology companies and research labs.
-
-### Google Brain
-
-In 2011, Ng founded and led the Google Brain Deep Learning Project together with Jeff Dean, Greg Corrado, and Rajat Monga. This project represented a fundamental turning point for Google, transforming the company into a modern AI powerhouse. The Google Brain team demonstrated that deep neural networks could be trained at massive scale using Google's distributed computing infrastructure, producing revolutionary results in image recognition and natural language processing.
-
-### Baidu
-
-After Google, Ng held the role of VP & Chief Scientist at Baidu, the Chinese tech giant, where he led a team of 1,300 people responsible for the entire AI strategy of the company. During this period, he supervised the development of cutting-edge technologies in deep learning, speech recognition, and autonomous driving.
-
-### Coursera
-
-In 2012, together with Stanford colleague Daphne Koller, Ng co-founded Coursera, the online learning platform that today serves over 150 million registered students worldwide. Coursera was born directly from the experience of the CS229 course: Ng intuited that quality education could and should be accessible to everyone, not just to students of elite universities. This vision radically changed the landscape of global education.
-
-### DeepLearning.AI and AI Fund
-
-In 2017 Ng founded DeepLearning.AI, an educational platform focused exclusively on artificial intelligence. Through courses on Coursera and on its own platform, over 8 million people worldwide have followed his training programs. DeepLearning.AI also publishes "The Batch", a weekly newsletter that has become a reference point for the global AI community.
-
-In parallel, Ng founded AI Fund, a venture studio that finances and builds startups in the AI field, and Landing AI (today LandingAI), a company focused on computer vision for industrial applications. This ecosystem of organizations reflects his philosophy: it is not enough to do research, you also need to educate, build, and invest to bring AI from the laboratory to the real world.
-
----
+This file studies **Reflection, tool use, planning, and multi-agent collaboration** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. The 4 Agentic Patterns
 
@@ -67,7 +45,7 @@ The Reflection pattern is articulated in three fundamental phases:
 
 #### Multi-Agent Approach to Reflection
 
-A particularly effective implementation involves the creation of two distinct agents: one specialized in generating high-quality output and another specialized in providing constructive criticism. The resulting "discussion" between these two agents produces results superior to those obtainable with a single model. This approach is conceptually similar to the peer review process in academia or to code review in software development.
+A particularly effective implementation involves the creation of two distinct agents: one specialized in generating high-quality output and another specialized in providing constructive criticism. A separate critic can help when it has useful independent evidence or evaluation criteria; superiority to a single model must be measured. This approach is conceptually similar to the peer review process in academia or to code review in software development.
 
 #### Reflection Enhanced with Tools
 

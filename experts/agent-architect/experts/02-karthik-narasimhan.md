@@ -1,31 +1,12 @@
 # Karthik Narasimhan: Architect of Modern Language Agents
 
-## 1. Profile and Academic Background
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> CoALA is a conceptual architecture, not an SDK contract. Separate working state, durable knowledge, and executable procedures. Add persistent memory only when the task needs it; benchmark scores depend on the exact dataset, model, scaffold, and evaluation date.
+> Primary reference: [CoALA and agent-computer interfaces](https://arxiv.org/abs/2309.02427). Career histories and popularity counts are not used as architectural evidence.
 
-### Training and Path
+## 1. Scope and Contribution
 
-Karthik R. Narasimhan is currently **Associate Professor of Computer Science** at Princeton University, where he also holds the roles of **co-director of the Princeton NLP Group** and **Associate Director of Princeton Language and Intelligence (PLI)**. His academic and professional trajectory represents one of the most influential paths in contemporary research on agents based on language models.
-
-Narasimhan obtained his **PhD at MIT in 2017**, under the supervision of Prof. Regina Barzilay, with a thesis titled *"Grounding Natural Language with Autonomous Interaction"*. The thesis presented innovative computational models that integrated reinforcement learning with natural language understanding to induce grounded representations of semantics, using unstructured feedback to enable representations optimized for the specific task. This work laid the theoretical foundations for all his subsequent research: the idea that language should not be treated as an isolated artifact, but as a tool that agents use to interact with and adapt to complex environments.
-
-After his PhD, Narasimhan spent a year (2017-2018) as a **visiting research scientist at OpenAI**, where he co-authored the first GPT paper (*"Improving Language Understanding by Generative Pre-Training"*, Radford, Narasimhan et al., 2018). This work demonstrated how an autoregressive transformer-based approach could be used for language modeling and introduced the revolutionary idea of solving NLP tasks through token prediction, laying the foundations for the entire family of GPT models that has transformed the field of artificial intelligence.
-
-Since 2018, he has served at Princeton, where he has built one of the most productive research groups in the world in the field of language agents. From 2023 to 2025 he simultaneously held the role of **Head of Research at Sierra**, the conversational AI startup founded by Bret Taylor and Clay Bavor, where he led the development of benchmarks and systems for AI agents oriented toward the real world.
-
-### Recognitions
-
-Narasimhan has been awarded numerous prizes and recognitions:
-- **NSF CAREER Award** - the most prestigious recognition for young researchers from the National Science Foundation
-- **Google Research Scholar Award** (2022)
-- **Amazon Research Award** (2019)
-- **Best Paper Awards/Nominations** at EMNLP (2015, 2016)
-- Oral presentations at NeurIPS 2023 (Tree of Thoughts) and ICLR 2024 (SWE-bench)
-
-### Research Vision
-
-Narasimhan's research vision revolves around a unifying principle: **developing intelligent autonomous agents that interact with and adapt to complex real-world environments**. His contributions span from the creation of fundamental paradigms (ReAct, Tree of Thoughts), to theoretical frameworks (CoALA), rigorous benchmarks (SWE-bench, WebShop, TAU-bench), and complete agentic systems (SWE-agent). This combination of theory, evaluation infrastructure, and practical implementation makes him a unique figure in the AI agent research landscape.
-
----
+This file studies **CoALA and agent-computer interfaces** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. CoALA: Cognitive Architectures for Language Agents
 
@@ -124,7 +105,7 @@ Unlike traditional benchmarks, SWE-bench problems frequently require:
 
 The initial results were sobering: the best-performing model at the time of publication, Claude 2, achieved only a **resolution rate of 1.96%**. This figure highlighted the enormous gap between the capabilities demonstrated by LLMs on synthetic benchmarks and the reality of software engineering.
 
-The subsequent evolution has been extraordinary. With the introduction of **SWE-bench Verified** (a curated version with human verification of task quality), performance has improved dramatically thanks to more powerful models and more sophisticated agentic scaffolds. As of today (March 2026), the best systems reach about 80% on SWE-bench Verified -- a leap of nearly two orders of magnitude compared to initial results. This progress is not attributable solely to the improvement of base models, but largely to the design of the agent-computer interface and agentic architectures, as demonstrated by SWE-agent itself.
+SWE-bench Verified is a separately curated subset. Compare results only with a recorded dataset version, evaluation setup, agent scaffold, and model; consult the [live benchmark](https://www.swebench.com/) for current scores instead of reusing a March 2026 ranking.
 
 SWE-bench has become the de facto benchmark for evaluating AI-assisted coding systems, adopted by OpenAI, Anthropic, Google, and practically every research lab working on agents for software engineering.
 
@@ -216,7 +197,7 @@ WebShop (2022) introduced a benchmark for web agents that must navigate simulate
 
 ### TAU-bench
 
-TAU-bench (*Tool-Agent-User benchmark*, 2024), developed during the Sierra period and accepted at **ICLR 2025**, introduces a dual-control evaluation environment for agents that interact with users and tools simultaneously. The benchmark requires that agents: interact seamlessly with humans and programmatic APIs over extended periods; accurately follow complex domain-specific policies; be consistent and reliable at scale. The results have shown that even the best available model (GPT-4o at the time of publication) achieved a success rate of less than 50%, highlighting how long the road to reliable AI agents in the real world still is.
+TAU-bench (*Tool-Agent-User benchmark*, 2024), developed during the Sierra period and accepted at **ICLR 2025**, evaluates tool-agent-user interaction for agents that interact with users and tools simultaneously. The benchmark requires that agents: interact seamlessly with humans and programmatic APIs over extended periods; accurately follow complex domain-specific policies; be consistent and reliable at scale. The results have shown that even the best available model (GPT-4o at the time of publication) achieved a success rate of less than 50%, highlighting how long the road to reliable AI agents in the real world still is.
 
 ---
 

@@ -1,40 +1,14 @@
 # Jason Wei: Chain-of-Thought Prompting and the Reasoning Revolution in Large Language Models
 
----
-
-## 1. Profile and Background
-
-### Who is Jason Wei
-
-Jason Wei is one of the most influential researchers in modern artificial intelligence. His work has contributed decisively to transforming Large Language Models (LLMs) from simple text generators into systems capable of structured and complex reasoning. His research on Chain-of-Thought prompting, instruction tuning, and the emergent abilities of language models has redefined how the scientific community and industry conceive of interaction with language models.
-
-### Academic Background
-
-Jason Wei completed his studies in Computer Science at Dartmouth College, graduating in 2020. His training at Dartmouth -- an Ivy League institution with strong emphasis on the liberal arts -- exposed him to an interdisciplinary perspective that is reflected in his approach to research. During his undergraduate studies, Wei received the prestigious Goldwater Scholarship for his research in machine learning, a recognition awarded to outstanding students in STEM disciplines in the United States.
-
-Before dedicating himself entirely to machine learning, Wei had initially considered a career in finance. The discovery of ML during a summer internship at Protago Labs, an artificial intelligence startup, radically changed his professional trajectory. Returning to Dartmouth, he began studying computer science and conducting research with Saeed Hassanpour, professor of biomedical data science at the Geisel School of Medicine, initially focusing on medical image analysis.
-
-### Professional Career
-
-#### Google Brain (2020-2023)
-
-After graduating, Wei joined Google Brain as a Research Scientist, Google's artificial intelligence research lab. During this period, he produced some of the most cited and influential contributions in the recent history of Natural Language Processing. His three main research strands at Google Brain were:
-
-1. **Chain-of-Thought Prompting** (2022): The technique that made step-by-step reasoning possible in LLMs, with the seminal paper that has accumulated over 5,000 citations in a few years.
-2. **FLAN and Instruction Tuning** (2021-2022): The development of the FLAN methodology (Finetuned Language Net), which demonstrated how fine-tuning on natural language instructions drastically improves the zero-shot performance of models.
-3. **Emergent Abilities** (2022): The identification and formalization of emergent abilities in LLMs, that is, abilities that appear only when the model reaches a sufficient scale.
-
-When Google Brain was merged with DeepMind to form Google DeepMind, Wei briefly continued his work before changing organizations.
-
-#### OpenAI (2023-2025)
-
-In 2023, Wei moved to OpenAI as Member of Technical Staff, focusing on reasoning and agents. His most significant contribution at OpenAI was the co-development of the **o1** model, previewed in September 2024. The o1 model represents the natural evolution of his research on Chain-of-Thought: instead of relying exclusively on prompting to obtain step-by-step reasoning, o1 was trained via reinforcement learning to produce internal reasoning chains before generating the final answer. As Wei himself stated, the key progress was "not doing chain of thought purely via prompting, but training models to do better chain of thought using reinforcement learning."
-
-#### Meta Superintelligence Labs (2025-present)
-
-In July 2025, Wei left OpenAI to join **Meta Superintelligence Labs**, Meta's new research lab dedicated to the development of superintelligent systems. In this transition, he was accompanied by colleague Hyung Won Chung, signaling Meta's commitment to recruiting the best talents in the field of reasoning and model alignment.
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> The original CoT work concerns prompting the models evaluated in the paper. Modern reasoning models can reason internally. Follow their current provider guidance instead of requiring a printed chain of thought; ask for verifiable results and a useful concise explanation.
+> Primary reference: [Chain-of-Thought prompting](https://arxiv.org/abs/2201.11903). Career histories and popularity counts are not used as architectural evidence.
 
 ---
+
+## 1. Scope and Contribution
+
+This file studies **Chain-of-Thought prompting** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Chain-of-Thought Prompting: Complete Explanation of the Technique
 
@@ -90,7 +64,7 @@ The distinction between these two variants is fundamental:
 
 **Zero-Shot CoT** (Kojima et al., 2022):
 - Requires no examples, only the addition of a trigger phrase
-- The most effective phrase is "Let's think step by step"
+- The 2022 zero-shot experiments evaluated the phrase "Let's think step by step"; this is not a universal recommendation for current models
 - Simpler to implement but less controllable
 - Particularly useful when no reasoning examples are available in the target domain
 
@@ -176,7 +150,7 @@ The paper "Tree of Thoughts: Deliberate Problem Solving with Large Language Mode
 
 ### Why CoT is Fundamental for Agent Reasoning
 
-Chain-of-Thought prompting is not just a technique to improve chatbot responses: it has become an **architectural pillar** of modern agentic systems based on LLMs. The ability to reason step-by-step is the precondition for any autonomous agent that must plan, decide, and act in complex environments.
+Chain-of-Thought prompting is not just a technique to improve chatbot responses: it has become an **architectural pillar** of modern agentic systems based on LLMs. The paper provides historical evidence about reasoning prompts; modern agent operation does not require exposing a step-by-step internal transcript.
 
 ### ReAct: The Fusion of Reasoning and Acting
 
@@ -199,9 +173,9 @@ This Thought-Action-Observation scheme is the basis of practically all modern ag
 
 ### Advantages of CoT for Agents
 
-1. **Transparency and interpretability**: Reasoning chains make the agent's decision-making process inspectable and understandable to humans, fundamental for trust and debugging.
+1. **Inspectable explanations**: generated rationales can help a reader, but they are not guaranteed to faithfully expose the causes of a model decision. Audit observable actions and evidence; see [Anthropic's faithfulness research](https://www.anthropic.com/research/reasoning-models-dont-say-think).
 
-2. **Hallucination reduction**: Structured reasoning, especially when combined with access to external sources (as in ReAct), significantly reduces the generation of false information.
+2. **Grounding and verification**: external evidence and executable checks can improve accuracy on evaluated tasks. A longer or more structured rationale alone is not a general hallucination defense.
 
 3. **Decomposition of complex tasks**: Agents must often solve multi-step problems requiring decomposition into sub-goals. CoT provides the cognitive mechanism for this decomposition.
 
@@ -213,135 +187,25 @@ This Thought-Action-Observation scheme is the basis of practically all modern ag
 
 Wei's work on o1 at OpenAI represents the logical endpoint of the trajectory begun with CoT prompting. If in 2022 CoT was an "external" prompting technique -- the model was convinced to reason step-by-step through examples in the prompt -- with o1, reasoning has become an **intrinsic** capability of the model, trained via reinforcement learning. The model internally produces long reasoning chains before providing the answer, without the need for explicit prompting.
 
-This evolution -- from prompting technique to native capability -- is perhaps the most significant contribution of Wei's career to AI research, and has paved the way for "reasoning-first" models such as o1, o3, Claude 3.5, and Gemini 2.0 Flash Thinking.
+Reasoning-trained models and configurable thinking modes require model-specific prompting and evaluation. For example, [Claude 3.7 introduced hybrid extended thinking](https://www.anthropic.com/news/claude-3-7-sonnet); Claude 3.5 should not be listed as that product feature. Historical examples are not a recommendation of current model versions.
 
 ---
 
-## 5. How to Use CoT in Practice
+## 5. Applying the Research Today
 
-### Concrete Techniques and Prompt Templates
+For reasoning models, use a clear objective, necessary context, constraints, and an output contract. Do not require a hidden reasoning transcript. See [OpenAI reasoning best practices](https://developers.openai.com/api/docs/guides/reasoning-best-practices).
 
-#### Template 1: Classic Few-Shot CoT
+For other model/task combinations, compare direct prompting, concise worked examples, decomposition, and external verification on held-out cases. There is no universal parameter-count threshold that determines whether CoT helps a current model.
 
-```
-Solve the following problem showing all the steps
-of your reasoning.
+An application-facing prompt can be as simple as:
 
-Example 1:
-Question: A store sells t-shirts at 15 euros each.
-If you buy 3 or more t-shirts, you get a 10% discount.
-Maria buys 4 t-shirts. How much does she pay?
-
-Reasoning:
-- Base price for 4 t-shirts: 4 x 15 = 60 euros
-- Maria buys 4 t-shirts (>= 3), so she gets the 10% discount
-- Discount: 60 x 0.10 = 6 euros
-- Final price: 60 - 6 = 54 euros
-
-Answer: Maria pays 54 euros.
-
-Example 2:
-[... another example with explicit reasoning ...]
-
-Now solve:
-Question: [YOUR PROBLEM HERE]
-
-Reasoning:
+```text
+Diagnose the supplied failure using the logs and source files.
+Return the likely cause, the evidence supporting it, the smallest proposed fix,
+and the checks needed to validate it. Mark assumptions explicitly.
 ```
 
-#### Template 2: Zero-Shot CoT with Structure
-
-```
-[QUESTION OR PROBLEM]
-
-Solve this problem step by step.
-First identify the key information, then develop
-the reasoning, and finally provide the answer.
-```
-
-#### Template 3: CoT for Analysis and Decisions
-
-```
-Analyze the following situation and provide a recommendation.
-
-Situation: [DESCRIPTION]
-
-Proceed as follows:
-1. Identify the key factors
-2. Analyze the pros and cons of each option
-3. Consider risks and uncertainties
-4. Formulate your recommendation with justification
-
-Analysis:
-```
-
-#### Template 4: CoT for Code Debugging
-
-```
-The following code produces an error. Analyze it
-step by step.
-
-```[language]
-[code]
-```
-
-Follow these steps:
-1. Read the code line by line and describe what it does
-2. Identify where the logical flow breaks
-3. Explain the specific cause of the error
-4. Propose the fix and explain why it works
-
-Step-by-step analysis:
-```
-
-#### Template 5: Self-Consistency in Practice
-
-```python
-# Pseudocode for Self-Consistency
-import llm_api
-
-def self_consistency_cot(question, n_samples=10):
-    """
-    Implements Self-Consistency with Chain-of-Thought.
-    Generates n reasoning chains and selects the most
-    frequent answer via majority voting.
-    """
-    answers = []
-    for i in range(n_samples):
-        prompt = f"""
-        {question}
-
-        Let's think step by step to solve
-        this problem.
-        """
-        response = llm_api.generate(
-            prompt=prompt,
-            temperature=0.7  # high temperature for diversity
-        )
-        answer = extract_final_answer(response)
-        answers.append(answer)
-
-    # Majority voting
-    from collections import Counter
-    most_common = Counter(answers).most_common(1)[0][0]
-    return most_common
-```
-
-### Best Practices for Chain-of-Thought
-
-1. **Use sufficiently large models**: CoT is an emergent ability. With models below 10 billion parameters, CoT can worsen performance rather than improve it. Use frontier models (GPT-4, Claude Opus/Sonnet, Gemini Pro) to obtain the best results.
-
-2. **Provide diversified examples in few-shot**: Do not use examples that are too similar to each other. The diversity of exemplars allows the model to generalize better to new problems.
-
-3. **Specify the desired format**: If numbered steps, explicit calculations, or a specific format are needed, show it in the examples. The model will tend to replicate the structure of the exemplars.
-
-4. **Combine CoT with Self-Consistency for critical tasks**: When accuracy is essential, generating multiple reasoning chains and using majority voting can significantly increase quality.
-
-5. **Avoid CoT for simple tasks**: For direct factual questions or trivial tasks, CoT adds latency and computational cost without significant benefits. Use it where multi-step reasoning is actually necessary.
-
-6. **Iterate on exemplars**: The quality of few-shot exemplars greatly influences the result. Test different formulations and measure performance on a validation set.
-
-7. **Monitor chain quality**: Not all reasoning generated by the model is correct. Reasoning chains can contain logical errors that lead to plausible but wrong answers. Implement verifications or use Self-Consistency as protection.
+Self-consistency is an additional sampling cost, not proof of correctness: several samples can share the same error. Prefer executable checks where a deterministic answer is available. Record success rate, repeated-run reliability, latency, and cost when evaluating any prompting change. Use only sampling parameters supported by the target model.
 
 ---
 
@@ -403,11 +267,11 @@ This line of research has shown that not only the scale of the model, but also t
 
 | Paper | Year | Citations | Link |
 |-------|------|-----------|------|
-| Chain-of-Thought Prompting Elicits Reasoning in Large Language Models | 2022 | 5,000+ | [arXiv:2201.11903](https://arxiv.org/abs/2201.11903) |
-| Emergent Abilities of Large Language Models | 2022 | 3,000+ | [arXiv:2206.07682](https://arxiv.org/abs/2206.07682) |
-| Self-Consistency Improves Chain of Thought Reasoning in Language Models | 2022 | 2,000+ | [arXiv:2203.11171](https://arxiv.org/abs/2203.11171) |
-| Finetuned Language Models Are Zero-Shot Learners (FLAN) | 2021 | 4,000+ | [arXiv:2109.01652](https://arxiv.org/abs/2109.01652) |
-| Scaling Instruction-Finetuned Language Models (Flan-PaLM) | 2022 | 2,000+ | [arXiv:2210.11416](https://arxiv.org/abs/2210.11416) |
+| Chain-of-Thought Prompting Elicits Reasoning in Large Language Models | 2022 | Historical count omitted | [arXiv:2201.11903](https://arxiv.org/abs/2201.11903) |
+| Emergent Abilities of Large Language Models | 2022 | Historical count omitted | [arXiv:2206.07682](https://arxiv.org/abs/2206.07682) |
+| Self-Consistency Improves Chain of Thought Reasoning in Language Models | 2022 | Historical count omitted | [arXiv:2203.11171](https://arxiv.org/abs/2203.11171) |
+| Finetuned Language Models Are Zero-Shot Learners (FLAN) | 2021 | Historical count omitted | [arXiv:2109.01652](https://arxiv.org/abs/2109.01652) |
+| Scaling Instruction-Finetuned Language Models (Flan-PaLM) | 2022 | Historical count omitted | [arXiv:2210.11416](https://arxiv.org/abs/2210.11416) |
 
 ### Essential Related Papers
 

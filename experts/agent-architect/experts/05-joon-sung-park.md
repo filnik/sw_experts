@@ -1,46 +1,16 @@
 # Joon Sung Park and the Generative Agents Project
 
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> The memory/reflection/planning architecture was evaluated for social simulation. Believable simulated behavior is not evidence of factual correctness or business-process reliability. Its retrieval weights and reflection schedule are experiment choices, not defaults for every agent.
+> Primary reference: [Generative Agents](https://arxiv.org/abs/2304.03442). Career histories and popularity counts are not used as architectural evidence.
+
 ## Interactive Simulacra of Human Behavior
 
 ---
 
-## 1. Profile and Academic Background
+## 1. Scope and Contribution
 
-### Training and Path
-
-Joon Sung Park is one of the most influential researchers at the intersection of Human-Computer Interaction (HCI), Natural Language Processing (NLP), and generative artificial intelligence. His academic path winds through three institutions of excellence:
-
-- **Swarthmore College** -- Bachelor of Arts in Computer Science, where he built the theoretical foundations in computer science and cognitive science.
-- **University of Illinois at Urbana-Champaign (UIUC)** -- Master of Science in Computer Science, under the supervision of Karrie Karahalios, where he began exploring the social dimension of computational systems.
-- **Stanford University** -- Ph.D. in Computer Science (completed in June 2025), co-supervised by Michael S. Bernstein and Percy Liang, within the Human-Computer Interaction Group and the Natural Language Processing Group.
-
-At Stanford, Park is affiliated with the Stanford Artificial Intelligence Lab (SAIL) and the HAI (Human-Centered Artificial Intelligence) group, positioning himself at a strategic point between fundamental research on large language models and their concrete application in social and interactive contexts.
-
-### Research Vision
-
-Park's research vision revolves around a fundamental question: **how can we build computational agents that credibly simulate human behavior?** This question is not purely academic -- it has direct implications for the design of social systems, the simulation of public policies, the testing of digital platforms, and the very understanding of social cognition.
-
-His approach is distinctive because it combines three rarely integrated competencies:
-
-1. **HCI** -- deep understanding of how people interact with systems and with each other through technology.
-2. **NLP/LLM** -- technical mastery of large language models as a computational substrate for behavior simulation.
-3. **Social Computing** -- sensitivity to emergent dynamics in communities and social systems.
-
-### Recognitions and Awards
-
-Park's work has received significant recognition from the academic community:
-
-- **Best Paper Award at UIST 2023** for "Generative Agents: Interactive Simulacra of Human Behavior"
-- **Best Paper Award at CHI 2022** for "Jury Learning"
-- **Best Paper Honorable Mention** at UIST 2025 and CHI 2021
-- **Microsoft Research Ph.D. Fellowship** (2022)
-- **Terry Winograd Fellowship** at Stanford
-- **Siebel Scholar Award** (2019)
-- **Stanford School of Engineering Fellowship** (2021)
-
-His works have been covered by leading international media: The New York Times, The Guardian, The New Yorker, Forbes, WIRED, Nature, and Science. Currently his professional contact is associated with **Simile AI** (joon@simile.ai), suggesting an evolution from academic research toward industrial application of generative agents.
-
----
+This file studies **Generative Agents** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Generative Agents: The Social Simulation of Smallville
 
@@ -249,19 +219,19 @@ The Generative Agents project offers a treasure trove of **architectural pattern
 
 ### 6.1 The Memory Stream Pattern
 
-**Principle**: every agent must maintain a persistent and chronological log of its experiences in natural language.
+**Simulation pattern**: maintain a chronological experience log when long-term continuity is part of the task. Stateless agents do not require it.
 
 **Practical application**:
 - Do not limit yourself to storing recent interactions in a fixed context window.
 - Implement a **persistent database** of all the agent's experiences.
-- Each entry must contain metadata (timestamp, importance, vector embedding).
-- The format must be natural language, not rigid data structures -- this allows flexibility in semantic retrieval.
+- Select metadata and indexes according to retrieval needs; embeddings are optional.
+- Combine structured identifiers and timestamps with textual descriptions; choose formats that support validation, access control, and retrieval.
 
 **Common error**: many agent systems implement memory as a simple FIFO (first-in, first-out) buffer that discards older memories. Park's architecture demonstrates that **long-term persistence** is fundamental for credible behavior.
 
 ### 6.2 The Tripartite Retrieval Pattern
 
-**Principle**: memory retrieval must balance recency, importance, and semantic relevance.
+**Simulation pattern**: combine recency, importance, and semantic relevance when those signals predict useful recall; tune against a task-specific evaluation.
 
 **Practical application**:
 - Implement a **composite scoring system** that combines:
@@ -271,11 +241,11 @@ The Generative Agents project offers a treasure trove of **architectural pattern
 - Normalize each component in [0, 1] before combining them.
 - Make the weights (alpha) **configurable** and possibly adaptive to context.
 
-**Key insight**: tripartite retrieval outperforms both simple temporal retrieval (which retrieves only recent memories) and pure semantic retrieval (which ignores the temporal factor). The combination produces more human and contextually appropriate behavior.
+**Experiment-specific insight**: combining recency, importance, and relevance supports the paper's social-simulation design. Compare retrieval alternatives on the actual task; this does not establish a universal ranking over temporal or semantic retrieval.
 
 ### 6.3 The Periodic Reflection Pattern
 
-**Principle**: agents must periodically synthesize their experiences into high-level insights.
+**Optional pattern**: synthesize experiences when evaluated reflections improve subsequent outcomes.
 
 **Practical application**:
 - Implement a **threshold-based trigger**: accumulate importance scores and activate reflection when the threshold is exceeded.
@@ -287,7 +257,7 @@ The Generative Agents project offers a treasure trove of **architectural pattern
 
 ### 6.4 The Recursive Planning Pattern
 
-**Principle**: plans must be generated top-down, from general to specific, with re-planning capability in response to unforeseen events.
+**Simulation design choice**: the paper uses top-down plans and reactions to new observations. Other agents may use a fixed workflow, short rolling plans, or direct tool selection; evaluate the added planning cost.
 
 **Practical application**:
 - Generate first a **high-level plan** (main objectives).
@@ -399,4 +369,4 @@ Joon Sung Park's work on Generative Agents has established an **architectural pa
 
 The demonstration that complex social behaviors can emerge from agents endowed with these cognitive abilities, without explicit programming of the behaviors themselves, is one of the most powerful insights of contemporary research on artificial intelligence. It is not just a technical result: it is a profound reflection on how individual cognition -- memory, reflection, planning -- can generate social complexity when autonomous agents interact in a shared environment.
 
-For agent builders, the message is clear: **memory is not optional, it is a prerequisite**. Reflection is not a luxury, it is a necessity. And planning must be flexible, hierarchical, and context-sensitive. These principles, emerging from the simulation of a small virtual town, are universally applicable to any agent system aspiring to credible and autonomous behavior.
+For agent builders, the transferable lesson is to choose memory, reflection, and planning according to the task. Social-simulation results do not make all three mandatory in every agent.

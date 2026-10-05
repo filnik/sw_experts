@@ -1,19 +1,21 @@
-# Anthropic Claude Cookbooks - Complete Guide
+# Anthropic Claude Cookbooks - Practical Guide
+
+**Reviewed:** 2026-10-05. The [Claude Cookbooks repository](https://github.com/anthropics/claude-cookbooks) is a collection of examples, not the normative reference for current API parameters. Check the linked [Claude API documentation](https://platform.claude.com/docs/en/api/overview) before copying an older notebook.
 
 ## 1. Overview
 
 ### What the Repository Is
 
-The **Anthropic Cookbook** repository (https://github.com/anthropics/anthropic-cookbook) is the official collection of practical recipes, patterns, and reference implementations for building applications with Claude. With over 36,000 stars on GitHub, 500+ commits, and approximately 70 contributors, it represents the primary technical resource for developers working with Anthropic's APIs.
+The [Claude Cookbooks repository](https://github.com/anthropics/claude-cookbooks) is Anthropic's collection of practical recipes, patterns, and reference implementations for building applications with Claude. The repository's former `anthropic-cookbook` URL redirects to `claude-cookbooks`. Use a notebook to learn a pattern, then verify model IDs, tool versions, and API options against current documentation.
 
-The cookbook is not theoretical documentation: every recipe is an executable Jupyter notebook (the repository is composed of approximately 96% `.ipynb` files) that contains working code, ready to be copied and adapted into one's own projects. The approach is pragmatic: starting from a concrete problem and arriving at an implemented, testable, and modifiable solution.
+Many recipes are executable Jupyter notebooks; the repository also contains Markdown, code, and sample assets. They are examples that need environment setup and may use older API versions. The useful approach is to start with a concrete problem, run the example, and adapt and test it for the target environment.
 
 ### Repository Structure
 
-The repository is organized into thematic directories, each focused on a specific aspect of the Claude ecosystem:
+The following is an illustrative map of the repository areas covered by this guide; check the live repository tree for exact notebook paths:
 
 ```
-anthropic-cookbook/
+claude-cookbooks/
 ├── capabilities/             # Classification, RAG, Summarization
 │   ├── classification/
 │   ├── retrieval_augmented_generation/
@@ -42,7 +44,7 @@ anthropic-cookbook/
 ├── extended_thinking/        # Extended reasoning
 ├── multimodal/               # Vision, images, charts
 ├── third_party/              # Integrations (Pinecone, Voyage AI, Wikipedia)
-├── misc/                     # Prompt caching, JSON mode, moderation
+├── misc/                     # Prompt caching, older JSON recipes, moderation
 ├── coding/                   # Code generation and analysis
 ├── finetuning/               # Model fine-tuning
 ├── observability/            # Monitoring and logging
@@ -51,10 +53,7 @@ anthropic-cookbook/
 
 ### How to Use It
 
-**Prerequisites:**
-- A Claude API key (free registration at anthropic.com)
-- Python 3.10+ with Jupyter support
-- The `anthropic` library installed (`pip install anthropic`)
+**Prerequisites depend on the recipe.** API examples generally need an Anthropic API key and the dependencies specified by that notebook. Verify the notebook's Python and SDK requirements before running it.
 
 **Recommended approach:**
 1. Start with the [Claude API Fundamentals](https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals) course if you are new to the APIs
@@ -120,14 +119,14 @@ tools = [
 
 ### The Agent Loop
 
-The fundamental pattern for Claude agents is the tool use cycle. The model receives a message, decides whether to invoke a tool, and the loop continues until the model terminates with `"end_turn"` instead of `"tool_use"`:
+The fundamental pattern for Claude agents is the tool-use cycle. The model may request multiple tools in one response. Append the whole assistant response, execute and return a result for **each** `tool_use` block, then continue with the accumulated conversation until the stop reason is no longer `tool_use`. Validate inputs and authorize side effects in application code. See the [current tool-call guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) for the message contract.
 
 ```python
-def agent_loop(user_message):
+def agent_loop(user_message, model):
     messages = [{"role": "user", "content": user_message}]
 
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=model,
         max_tokens=4096,
         tools=tools,
         messages=messages
@@ -135,43 +134,34 @@ def agent_loop(user_message):
 
     # Loop while Claude requests tools
     while response.stop_reason == "tool_use":
-        tool_use = next(
-            block for block in response.content
-            if block.type == "tool_use"
-        )
-        tool_name = tool_use.name
-        tool_input = tool_use.input
-
-        # Client-side execution
-        tool_result = process_tool_call(tool_name, tool_input)
-
-        # Update message history
-        messages = [
-            {"role": "user", "content": user_message},
-            {"role": "assistant", "content": response.content},
-            {
-                "role": "user",
-                "content": [{
-                    "type": "tool_result",
-                    "tool_use_id": tool_use.id,
-                    "content": str(tool_result)
-                }]
-            }
-        ]
+        messages.append({"role": "assistant", "content": response.content})
+        results = []
+        for block in response.content:
+            if block.type == "tool_use":
+                try:
+                    result = process_tool_call(block.name, block.input)
+                    results.append({
+                        "type": "tool_result", "tool_use_id": block.id,
+                        "content": str(result),
+                    })
+                except Exception as exc:
+                    # Log details privately; do not leak secrets in model-visible errors.
+                    results.append({
+                        "type": "tool_result", "tool_use_id": block.id,
+                        "content": f"Tool failed: {type(exc).__name__}",
+                        "is_error": True,
+                    })
+        messages.append({"role": "user", "content": results})
 
         response = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=model,
             max_tokens=4096,
             tools=tools,
             messages=messages
         )
 
-    # Extract final text response
-    final = next(
-        (block.text for block in response.content if hasattr(block, "text")),
-        None
-    )
-    return final
+    # Inspect stop_reason (including refusal or max_tokens) in real applications.
+    return "\n".join(block.text for block in response.content if block.type == "text")
 ```
 
 ### Tool Selection Control with tool_choice
@@ -180,14 +170,15 @@ The `tool_choice` parameter allows control over selection behavior:
 
 - **`auto`** (default): Claude autonomously decides whether and which tool to invoke. Ideal when you want the model to evaluate whether a tool is necessary based on context.
 
-- **`tool`** with specific name: forces Claude to always use a particular tool. Useful for ensuring structured output, for example in sentiment analysis pipelines where every input must produce a JSON score.
+- **`tool`** with a specific name: requires that tool for the turn. Use it when the request must go through a particular tool; use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when the requirement is a validated JSON response.
 
 - **`any`**: requires Claude to use at least one tool, but leaves the choice of which one. Suitable for scenarios like SMS chatbots where every interaction must pass through a communication tool.
 
 ```python
 # Force the use of a specific tool
 response = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model,
+    max_tokens=1024,
     tools=tools,
     tool_choice={"type": "tool", "name": "print_sentiment_scores"},
     messages=messages
@@ -230,8 +221,8 @@ def process_tool_call(tool_name, tool_input):
 ### Best Practices for Tool Use
 
 1. **Detailed descriptions**: tool descriptions are the primary factor that drives Claude's selection. They must be precise, with examples of when to use and when not to use the tool.
-2. **Rigorous schemas**: always define `required` fields, use `description` for every parameter, specify constraints (`minimum`, `maximum`, `enum`).
-3. **Elaborate system prompts**: when using `tool_choice: auto`, a detailed system prompt helps Claude not be too aggressive in invoking tools.
+2. **Useful schemas**: mark genuinely required fields and add descriptions and constraints where they clarify or validate the input. Client-side validation still governs execution.
+3. **Clear use conditions**: state when a tool is needed and when it is not; avoid adding long generic system instructions to compensate for vague tool descriptions.
 4. **Client-side validation**: use Pydantic or schema validation to verify inputs before executing the tool.
 5. **Graceful error handling**: return clear error messages as `tool_result` instead of crashing the loop.
 
@@ -241,67 +232,40 @@ def process_tool_call(tool_name, tool_input):
 
 ### The Modular Skill System
 
-Skills are modular components that extend Claude's capabilities in a structured way. The cookbook documents four built-in skills and a framework for creating custom ones.
+The [cookbook skills examples](https://github.com/anthropics/claude-cookbooks/tree/main/skills) demonstrate document-generation skills and custom development. The portable format is specified by [Agent Skills](https://agentskills.io/specification); product behavior belongs in the [Anthropic Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Claude Code skills](https://code.claude.com/docs/en/skills), or [Agent SDK skills](https://code.claude.com/docs/en/agent-sdk/skills) documentation. See this knowledge base's [format guide](48-agent-skills-specification.md), [authoring guide](49-writing-and-evaluating-skills.md), and [Claude Code guide](50-claude-code-agents-and-skills.md).
 
-**Built-in Skills:**
+**Anthropic prebuilt document Skills available through the Claude API and claude.ai:**
 
 | Skill | ID | Functionality |
 |-------|-----|-------------|
-| Excel | `xlsx` | Creates workbooks with multiple sheets, formulas, charts, pivot tables |
-| PowerPoint | `pptx` | Generates presentations with layouts, charts, transitions |
-| PDF | `pdf` | Creates formatted documents with tables and images |
-| Word | `docx` | Generates documents with rich formatting |
+| Excel | `xlsx` | Work with spreadsheets |
+| PowerPoint | `pptx` | Work with presentations |
+| PDF | `pdf` | Work with PDFs |
+| Word | `docx` | Work with Word documents |
+
+These prebuilt document Skills are distinct from custom filesystem Skills in Claude Code. The API requires code execution for Skills; Claude Code discovers custom Skills from its configured filesystem locations. Do not assume a cookbook API example is a Claude Code installation recipe.
 
 ### Progressive Disclosure Architecture
 
-Skills load dynamically only when needed, optimizing token usage. This pattern is crucial because it avoids consuming context window with instructions for skills that will not be used:
-
-```python
-client = Anthropic(api_key="your-api-key")
-
-response = client.messages.create(
-    model="claude-sonnet-4-6",
-    max_tokens=4096,
-    container={
-        "skills": [
-            {"type": "anthropic", "skill_id": "xlsx", "version": "latest"}
-        ]
-    },
-    tools=[{"type": "code_execution_20250825", "name": "code_execution"}],
-    messages=[{
-        "role": "user",
-        "content": "Create an Excel file with the quarterly budget"
-    }]
-)
-```
+The host initially exposes a skill's name and description, loads `SKILL.md` when selected, and reads references or runs scripts only as needed. This is the [Agent Skills progressive-disclosure model](https://agentskills.io/home). API tool version strings change; use the [current API Skills quickstart](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart) for runnable request code.
 
 ### Creating Custom Skills
 
 Custom skills follow a standardized structure:
 
 ```
-my_custom_skill/
-├── SKILL.md           # Required: instructions for Claude
-├── scripts/           # Optional: Python/JavaScript code
-│   └── processor.py
-└── resources/         # Optional: templates, reference data
-    └── template.xlsx
+budget-analysis/
+├── SKILL.md           # Required: YAML name/description and Markdown instructions
+├── scripts/           # Optional: executable helpers
+├── references/        # Optional: on-demand documentation
+└── assets/            # Optional: templates and data
 ```
 
-The `SKILL.md` file is the heart of the skill: it contains the instructions Claude will follow to execute the task. It is a Markdown document that describes the capabilities, constraints, expected output format, and usage examples.
+The [specification](https://agentskills.io/specification) requires `name` and `description` in YAML frontmatter, followed by Markdown instructions. Product-specific frontmatter such as Claude Code's `context: fork` is not part of the portable contract.
 
 ### File Generation Workflow
 
-Skills produce files that are returned via the Files API:
-
-```python
-# 1. The skill generates the file internally
-# 2. The response contains a file_id
-# 3. Download the generated file
-content = client.beta.files.download(file_id="file_abc123...")
-with open("output.xlsx", "wb") as f:
-    f.write(content.read())
-```
+Some API Skills generate downloadable files; other skills only guide the agent's behavior. Follow the current [API Skills guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for file retrieval in the API and the host's normal artifact flow elsewhere.
 
 The cookbook includes three progressive notebooks in the `skills/notebooks/` directory that guide from basic skill use, through financial applications, to creating custom skills.
 
@@ -355,13 +319,16 @@ Classifies the input and directs it toward specialized paths:
 def route(input: str, routes: dict[str, str]) -> str:
     """Routes input to a specialized prompt."""
     selector_prompt = f"""
-    Analyze the input and select the most appropriate team from: {list(routes.keys())}
+    Analyze this input: {input}
+    Select the most appropriate team from: {list(routes.keys())}
 
     <reasoning>Brief explanation of the routing.</reasoning>
     <selection>Name of the chosen team</selection>
     """
     route_response = llm_call(selector_prompt)
     route_key = extract_xml(route_response, "selection").strip().lower()
+    if route_key not in routes:
+        raise ValueError(f"Unknown route: {route_key}")
     selected_prompt = routes[route_key]
     return llm_call(f"{selected_prompt}\nInput: {input}")
 ```
@@ -374,7 +341,7 @@ A central orchestrator analyzes the task and dynamically delegates to specialize
 
 ```python
 class FlexibleOrchestrator:
-    def __init__(self, orchestrator_prompt, worker_prompt, model="claude-sonnet-4-6"):
+    def __init__(self, orchestrator_prompt, worker_prompt, model):
         self.orchestrator_prompt = orchestrator_prompt
         self.worker_prompt = worker_prompt
         self.model = model
@@ -439,30 +406,15 @@ Explanation of the task decomposition.
 An iterative cycle where one LLM generates a solution and another evaluates it, providing feedback for progressive improvement:
 
 ```python
-def loop(task, evaluator_prompt, generator_prompt):
-    memory = []
-    chain_of_thought = []
-
-    # Initial generation
-    thoughts, result = generate(generator_prompt, task)
-    memory.append(result)
-    chain_of_thought.append({"thoughts": thoughts, "result": result})
-
-    while True:
-        evaluation, feedback = evaluate(evaluator_prompt, result, task)
-        if evaluation == "PASS":
-            return result, chain_of_thought
-
-        # Context with previous attempts and feedback
-        context = "\n".join([
-            "Previous attempts:",
-            *[f"- {m}" for m in memory],
-            f"\nFeedback: {feedback}"
-        ])
-
-        thoughts, result = generate(generator_prompt, task, context)
-        memory.append(result)
-        chain_of_thought.append({"thoughts": thoughts, "result": result})
+def loop(task, evaluator_prompt, generator_prompt, max_attempts=3):
+    """Sketch: generate, assess, then stop on success or a bounded limit."""
+    feedback = None
+    for attempt in range(max_attempts):
+        result = generate(generator_prompt, task, feedback=feedback)
+        passed, feedback = evaluate(evaluator_prompt, result, task)
+        if passed:
+            return {"status": "passed", "result": result, "attempts": attempt + 1}
+    return {"status": "needs_review", "result": result, "feedback": feedback}
 ```
 
 **Typical use case**: code generation and refinement. The cookbook demonstrates this pattern with the implementation of a `MinStack` with O(1) operations, where the evaluator identifies gaps in error handling, type hints, and documentation, and the generator produces iteratively improved versions.
@@ -483,40 +435,15 @@ def loop(task, evaluator_prompt, generator_prompt):
 
 ### The Context Window Problem
 
-Long conversations and multi-step agentic workflows accumulate tokens rapidly. With a 200K token context window limit, an agent processing dozens of entities can run out of space before completing the work. Automatic compaction solves this problem by compressing the conversation history when token consumption exceeds a configurable threshold.
+Long conversations and multi-step agentic workflows accumulate tokens rapidly. Context windows vary by model and configuration, so an agent processing many entities can run out of space before completing the work. The [cookbook compaction notebook](https://github.com/anthropics/claude-cookbooks/blob/main/tool_use/automatic-context-compaction.ipynb) shows one SDK workflow for summarizing earlier history when a configured threshold is crossed. Verify the current SDK option and supported models before copying its code.
 
 ### How It Works
 
-The compaction process follows five phases:
-
-1. **Monitoring**: tracks tokens consumed at each turn
-2. **Threshold detection**: when tokens exceed the configured threshold, compaction is triggered
-3. **Summary generation**: a summary prompt is injected as a user turn, asking Claude to create a structured summary
-4. **Tag wrapping**: Claude generates the summary wrapped in `<summary></summary>` tags
-5. **Reset and resume**: the history is cleared, keeping only the summary, and the conversation continues with compressed context
-
-### Configuration
-
-```python
-runner = client.beta.messages.tool_runner(
-    model="claude-sonnet-4-6",
-    max_tokens=4096,
-    tools=tools,
-    messages=messages,
-    compaction_control={
-        "enabled": True,
-        "context_token_threshold": 5000,
-        # Optional: different model for summaries
-        # "model": "claude-haiku-4-5",
-        # Optional: custom prompt
-        # "summary_prompt": "Custom summary prompt"
-    }
-)
-```
+The cookbook notebook demonstrates a client-side approach: monitor token use, request a summary when a chosen threshold is reached, replace old turns with that summary, and continue. Its summary prompt, tags, and threshold are **example implementation details**, not a universal API contract. The current Claude API also has server-side [compaction on demand](https://platform.claude.com/docs/en/build-with-claude/compaction) and [compaction at a threshold](https://platform.claude.com/docs/en/build-with-claude/compaction). They have different beta headers and continuation rules; use the corresponding current guide when implementing them. Keep task state and facts needed for the next action, then verify the continued agent can still answer questions that depend on earlier context.
 
 ### Measured Results
 
-The cookbook demonstrates compaction with a customer service workflow that processes 5 support tickets. Each ticket goes through 7 steps (fetch, classify, research, prioritize, route, draft, complete). The measured results are significant:
+The cookbook demonstrates compaction with a customer service workflow that processes 5 support tickets. Each ticket goes through 7 steps (fetch, classify, research, prioritize, route, draft, complete). These are measurements from that example, not general savings or a benchmark for current models:
 
 **Without compaction:**
 - Input tokens: 204,416
@@ -531,11 +458,11 @@ The cookbook demonstrates compaction with a customer service workflow that proce
 - 26 turns
 - 2 compaction events
 
-**Result: 58.6% reduction in tokens (122,392 tokens saved).**
+**Observed in that run:** 58.6% fewer total tokens (122,392 fewer). Summary quality and downstream task accuracy still need evaluation.
 
 ### Example of Compacted Output
 
-When compaction is triggered, the generated summary has this structure:
+The notebook's summary carries completed work, current status, and next steps. For example:
 
 ```
 <summary>
@@ -573,52 +500,15 @@ Sequential processing of 5 support tickets, completing all 7 steps for each.
 </summary>
 ```
 
-### Guidelines for Thresholds
+### Choosing a Trigger
 
-| Threshold | Token Range | Use Case | Compaction Frequency |
-|--------|-------------|------------|---------------------|
-| Low | 5K-20K | Iterative processing with clear boundaries | High |
-| Medium | 50K-100K | Multi-phase workflows | Balanced |
-| High | 100K-150K | Tasks requiring extended historical context | Low |
-| Default | 100K | Good general balance | Moderate |
-
-### Manual Compaction for Chat Applications
-
-For user conversations without tools, the cookbook shows the manual implementation:
-
-```python
-COMPACTION_THRESHOLD = 3000
-SUMMARY_PROMPT = """Write a continuation summary that allows resuming the work.
-Include: Task Overview, Current Status, Important Findings, Next Steps, Context to Preserve."""
-
-messages = []
-
-for user_input in user_inputs:
-    messages.append({"role": "user", "content": user_input})
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=2048,
-        messages=messages
-    )
-    messages.append({"role": "assistant", "content": response.content})
-
-    total_tokens = response.usage.input_tokens + response.usage.output_tokens
-
-    if total_tokens > COMPACTION_THRESHOLD:
-        summary_response = client.messages.create(
-            model="claude-sonnet-4-6",
-            max_tokens=4096,
-            messages=messages + [{"role": "user", "content": SUMMARY_PROMPT}]
-        )
-        summary_text = summary_response.content[0].text
-        messages = [{"role": "user", "content": summary_text}]
-```
+Set a trigger from the active model's context limit, reserved response space, tool output size, and how much exact recent history the task needs. The notebook's 3,000- and 5,000-token thresholds are demonstration settings. Check actual usage and run continuation tests before choosing a production threshold. If the application needs exact audit history, retain the original transcript outside the compressed model context.
 
 ### When to Use (and Not Use) Compaction
 
 **Ideal for:** sequential processing (ticket queues, batch operations), multi-phase workflows with natural checkpoints, extended analysis sessions, batch operations on independent entities.
 
-**To avoid for:** short tasks completing within 50K-100K tokens, tasks requiring complete audit trails of every detail, server-side sampling loops (web search, server-side Extended Thinking) due to cache token accumulation.
+**Avoid summarizing unnecessarily:** a short task may not benefit. If the task needs exact earlier wording, preserve those turns or retrieve them from an external record; a summary can lose detail. Compare server-side compaction, context editing, and client-side summarization for the specific application.
 
 ---
 
@@ -626,43 +516,7 @@ for user_input in user_inputs:
 
 ### 6.1 Structured Output and JSON Mode
 
-Claude does not have a native "JSON Mode" with constrained sampling, but the cookbook documents three reliable techniques to obtain consistent JSON output.
-
-**Technique 1 - Parsing with delimiters:**
-```python
-def extract_json(response):
-    json_start = response.index("{")
-    json_end = response.rfind("}")
-    return json.loads(response[json_start : json_end + 1])
-```
-
-**Technique 2 - Prefilling the assistant response:**
-```python
-message = client.messages.create(
-    model="claude-sonnet-4-6",
-    max_tokens=1024,
-    messages=[
-        {"role": "user", "content": "Return a JSON with the athletes and their sports."},
-        {"role": "assistant", "content": "Here is the requested JSON:\n{"}
-    ]
-)
-# Reconstruction by adding the initial '{'
-output = json.loads("{" + message[: message.rfind("}") + 1])
-```
-
-**Technique 3 - Wrapping with XML tags for complex outputs:**
-```python
-import re
-
-def extract_between_tags(tag, string, strip=False):
-    ext_list = re.findall(f"<{tag}>(.+?)</{tag}>", string, re.DOTALL)
-    if strip:
-        ext_list = [e.strip() for e in ext_list]
-    return ext_list
-
-# Parsing responses with multiple JSONs
-data = json.loads(extract_between_tags("athlete_sports", message)[0])
-```
+Older cookbook examples show parsing delimiters, assistant prefills, or XML wrappers. Those are historical prompt-level techniques, not the preferred way to guarantee schema-conformant JSON. The current Claude API supports [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) through `output_config.format` with `type: "json_schema"` and strict tool use through `strict: true`. Use the current API reference for supported schemas and model compatibility. Prefilling is incompatible with JSON outputs, and slicing text between braces cannot guarantee valid data.
 
 ### 6.2 Streaming Responses
 
@@ -672,7 +526,7 @@ The Python SDK supports streaming via the `stream()` method:
 
 ```python
 with client.messages.stream(
-    model="claude-sonnet-4-6",
+    model=model,
     max_tokens=4096,
     messages=messages
 ) as stream:
@@ -701,67 +555,16 @@ if not worker_content or not worker_content.strip():
 
 ### 6.4 Parallel Tool Calls
 
-Claude tends to make sequential tool calls by default. The cookbook introduces a `batch_tool` pattern that acts as a meta-tool to encourage parallel execution:
-
-```python
-batch_tool = {
-    "name": "batch_tool",
-    "description": "Invokes multiple tool calls simultaneously.",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "invocations": {
-                "type": "array",
-                "description": "The tool calls to invoke.",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "name": {
-                            "type": "string",
-                            "description": "Name of the tool to invoke"
-                        },
-                        "arguments": {
-                            "type": "string",
-                            "description": "Tool arguments in JSON format"
-                        }
-                    },
-                    "required": ["name", "arguments"]
-                }
-            }
-        },
-        "required": ["invocations"]
-    }
-}
-```
-
-The batch tool processor iterates over the invocations and executes them all:
-
-```python
-def process_tool_with_maybe_batch(tool_name, tool_input):
-    if tool_name == "batch_tool":
-        results = []
-        for invocation in tool_input["invocations"]:
-            results.append(
-                process_tool_call(
-                    invocation["name"],
-                    json.loads(invocation["arguments"])
-                )
-            )
-        return "\n".join(results)
-    else:
-        return process_tool_call(tool_name, tool_input)
-```
-
-The mere presence of the `batch_tool` in the list of available tools encourages Claude to group parallel calls, reducing round-trips and overall latency.
+Claude can return multiple `tool_use` blocks in one response. For independent calls, execute them concurrently in the client and return one `tool_result` per ID in the following user message. Calls with dependencies must wait for earlier results. A custom `batch_tool` can be useful when the application needs one constrained interface, but wrapping calls does not make them parallel: the old cookbook-style loop with `for invocation ... process_tool_call(...)` executes serially. Measure round trips and latency rather than assuming a meta-tool is faster. [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
 
 ### 6.5 Prompt Caching
 
-Prompt caching reduces latency by more than 2x and costs by up to 90% for repetitive tasks, by storing and reusing context in prompts.
+Prompt caching reuses a matching prompt prefix across requests. It can reduce latency and input cost when substantial context repeats, but savings depend on the model, prefix length, TTL, and hit rate. The [current prompt-caching guide](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) defines the API, eligibility, and pricing.
 
 **Automatic caching (recommended):**
 ```python
 response = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model,
     max_tokens=300,
     cache_control={"type": "ephemeral"},
     messages=[{"role": "user", "content": prompt_with_large_context}]
@@ -771,7 +574,7 @@ response = client.messages.create(
 **Explicit breakpoints (granular control):**
 ```python
 response = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model,
     max_tokens=300,
     system=[{
         "type": "text",
@@ -780,16 +583,12 @@ response = client.messages.create(
     }],
     messages=[{
         "role": "user",
-        "content": [{
-            "type": "text",
-            "text": user_query,
-            "cache_control": {"type": "ephemeral"}
-        }]
+        "content": user_query
     }]
 )
 ```
 
-**Measured results from the cookbook (benchmark with text of ~187K tokens):**
+**Measured in one cookbook example with about 187K tokens of text:**
 
 | Scenario | Time | Input Tokens | Cache Write | Cache Read |
 |----------|-------|-------------|-------------|------------|
@@ -797,9 +596,7 @@ response = client.messages.create(
 | First call (write) | 4.28s | 3 | 187,361 | - |
 | Cache hit | 1.48s | 3 | - | 187,361 |
 
-**Speedup: 3.3x faster** on cache hits. In multi-turn conversations, after the first turn approximately 100% of input tokens are read from cache.
-
-**Technical details:** minimum cacheable length: 1,024 tokens (Sonnet), 4,096 tokens (Opus/Haiku 4.5). TTL: 5 minutes default (renewed at every hit), 1-hour option at twice the cost. Maximum 4 explicit breakpoints per request.
+That example's cache-hit request took 1.48 seconds versus 4.89 seconds without caching. Do not assume this speedup or a near-100% hit rate in other workloads. Automatic caching places a breakpoint at the last eligible block; for requests with a changing suffix, an explicit breakpoint after a stable prefix may yield better hits. The default TTL is five minutes, with a one-hour option at additional cost. Check current per-model minimum lengths, breakpoint limits, and prices in the [official guide](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
 
 ### 6.6 Extended Thinking
 
@@ -832,7 +629,7 @@ The most complete recipe for those building conversational agents. It implements
 
 **File**: `tool_use/programmatic_tool_calling_ptc.ipynb`
 
-Extends the agent loop pattern with programmatic control logic. Instead of leaving Claude full control of the flow, the client code implements guardrails and decision logic that govern when and how tools are invoked. Fundamental for production applications where deterministic control is needed.
+Programmatic tool calling lets Claude write code inside a code-execution container that calls eligible client tools, filters intermediate results, and reduces model round trips. The client still executes and validates each paused tool call. It requires the code execution tool and appropriate `allowed_callers`; the setting guides presentation but is not an authorization boundary. This differs from ordinary client-side orchestration, where the application itself decides each call. [Current PTC guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling)
 
 ### 7.3 Memory Cookbook
 
@@ -850,7 +647,7 @@ Combines Claude's vision capabilities with tool use, allowing image processing f
 
 **File**: `tool_use/extracting_structured_json.ipynb`
 
-Uses tools as a mechanism to enforce structured output. Instead of asking Claude to "return JSON", a tool is defined whose input schema corresponds to the desired data structure, and Claude is forced to use it with `tool_choice`. This guarantees consistent and validatable output.
+Shows the older technique of asking Claude to fill a tool's input schema. For current applications that need schema-conformant JSON, prefer [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) with `output_config.format`; use `strict: true` for validated tool inputs. A forced tool call without strict validation does not by itself guarantee every schema constraint.
 
 ### 7.6 RAG (Retrieval Augmented Generation)
 
@@ -862,7 +659,7 @@ Complete patterns for augmenting Claude with external knowledge. Includes integr
 
 **File**: `multimodal/using_sub_agents.ipynb`
 
-Demonstrates how to use lighter models (Haiku) as sub-agents of more powerful models (Opus), optimizing the cost-quality ratio. The main model delegates simple or pre-processing tasks to the sub-agent, reserving its own capacity for complex decisions.
+Demonstrates delegation of bounded preprocessing to a different model. Treat the model choice as an example; measure quality, latency, and cost on the target task rather than assuming a smaller model always improves the overall result. This API notebook is distinct from Claude Code's [file-defined subagents](https://code.claude.com/docs/en/sub-agents).
 
 ### 7.8 Building Evaluations
 
@@ -882,16 +679,16 @@ Implements a content moderation filter using Claude as a classifier. Critical pa
 
 ### Repository and Code
 
-- **Anthropic Cookbook**: https://github.com/anthropics/anthropic-cookbook
+- **Claude Cookbooks**: https://github.com/anthropics/claude-cookbooks
 - **Anthropic Courses**: https://github.com/anthropics/courses
 - **Claude API Fundamentals**: https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals
 - **Anthropic on AWS**: https://github.com/aws-samples/anthropic-on-aws
 
 ### Official Documentation
 
-- **Developer Documentation**: https://docs.anthropic.com
-- **API Reference**: https://docs.anthropic.com/en/api
-- **Support Docs**: https://support.anthropic.com
+- **Claude Platform documentation**: https://platform.claude.com/docs/en/home
+- **API Reference**: https://platform.claude.com/docs/en/api/overview
+- **Claude Code documentation**: https://code.claude.com/docs/en/overview
 
 ### Reference Research
 
@@ -900,7 +697,7 @@ Implements a content moderation filter using Claude as a classifier. Critical pa
 ### Community
 
 - **Anthropic Discord**: https://www.anthropic.com/discord
-- **GitHub Issues**: https://github.com/anthropics/anthropic-cookbook/issues - To report bugs, propose new recipes, or contribute
+- **GitHub Issues**: https://github.com/anthropics/claude-cookbooks/issues - To report bugs, propose new recipes, or contribute
 
 ### Integrations Documented in the Cookbook
 
@@ -913,4 +710,4 @@ Implements a content moderation filter using Claude as a classifier. Critical pa
 
 ### Version Notes
 
-The repository is actively maintained. Recipes are updated to support the latest versions of Claude models (Opus 4, Sonnet 4, Haiku 4.5) and the new API features such as prompt caching, extended thinking, and the skill system. Always check the date of the most recent commit of the specific notebook to make sure the code is up to date with the current version of the SDK.
+Recipes and API features evolve independently. Check the specific notebook's commit date, then compare its model ID, SDK calls, beta headers, and tool versions with the current [Claude API documentation](https://platform.claude.com/docs/en/api/overview) before using it in production.

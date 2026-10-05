@@ -1,28 +1,14 @@
 # Shunyu Yao - Architect of Modern Language Agents
 
----
-
-## 1. Profile and Background
-
-**Shunyu Yao** (in Chinese: 姚顺雨) is one of the most influential researchers in the field of AI agents based on large language models (LLMs). His work has laid the conceptual and technical foundations for what we now call "agentic AI" -- the ability of a language model to reason and act autonomously in the digital world.
-
-### Academic background
-
-Yao began his academic journey in China, where in 2014 he won a silver medal at the National Olympiad in Informatics (NOI). The following year, he ranked third in sciences in Anhui province in the university entrance examination, earning a place in the highly prestigious **Yao Class** at Tsinghua University -- an excellence program in computer science founded by Turing Award winner Andrew Chi-Chih Yao. He graduated from Tsinghua in 2019.
-
-Subsequently, Yao pursued his PhD in Computer Science at **Princeton University**, under the supervision of Professor **Karthik Narasimhan** in the Princeton NLP Group. During his PhD, he received the **Harold W. Dodds Fellowship**, one of the most prestigious recognitions awarded by the university. He defended his doctoral thesis on May 2, 2024, with a work titled *"Language Agents: From Next-Token Prediction to Digital Automation"*.
-
-Before his PhD, Yao accumulated research experiences at **Google**, **Microsoft**, and **MIT**, contributing to building an interdisciplinary vision spanning natural language processing, reinforcement learning, and cognitive sciences.
-
-### Post-academic career
-
-In August 2024, immediately after completing his PhD, Yao joined **OpenAI**, where he was rapidly placed on the core team and contributed to the development of the company's first agentic products launched in 2025: **Operator**, **Deep Research**, and the **Computer-Using Agent (CUA)**. In particular, he led the development of the CUA, a universal agent designed to interact with the digital world through graphical interfaces.
-
-In 2025, Yao left OpenAI to join **Tencent** as **Chief AI Scientist**, reporting directly to President Martin Lau. This move marked one of the most significant talent acquisitions in the AI sector, with a contract reported by press sources at approximately 14 million dollars.
-
-To date, his publications have accumulated over **15,000 citations**, an extraordinary number for such a young researcher (born 1997/1998).
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> ReAct is a historical reasoning/action pattern. Its original visible Thought/Action transcript is not a required wire format for modern tool-calling models. Validate tool calls and final outcomes; do not treat generated explanations as a faithful audit of internal reasoning.
+> Primary reference: [ReAct and language-agent research](https://arxiv.org/abs/2210.03629). Career histories and popularity counts are not used as architectural evidence.
 
 ---
+
+## 1. Scope and Contribution
+
+This file studies **ReAct and language-agent research** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Foundational Contribution: ReAct
 
@@ -117,7 +103,7 @@ The paper demonstrates ReAct's effectiveness on four benchmarks covering both li
 
 ReAct has transformed the way industry builds AI agents for several reasons:
 
-1. **Interpretability**: every agent decision is accompanied by explicit reasoning in natural language. This makes the system debuggable, auditable, and understandable to humans.
+1. **Observability**: the original paper exposes textual trajectories. Production audit logs should record tool arguments, results, state transitions, and authorization decisions; explanations alone do not prove what caused a decision.
 
 2. **Generality**: the paradigm is applicable to any task requiring reasoning and interaction -- from information retrieval to web navigation, from code execution to file manipulation.
 
@@ -162,7 +148,7 @@ WebShop was one of the first benchmarks to test the ability of language agents t
 
 **Paper**: *"Reflexion: Language Agents with Verbal Reinforcement Learning"*
 
-**Authors**: Noah Shinn, Federico Cassano, Beck Labash, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao
+**Authors**: Noah Shinn, Federico Cassano, Edward Berman, Ashwin Gopinath, Karthik Narasimhan, Shunyu Yao
 
 Reflexion introduces a **verbal reflection learning** mechanism: after failing a task, the agent generates a textual reflection on what went wrong and stores it in an **episodic memory**. In subsequent attempts, the agent uses these reflections to avoid previous errors.
 
@@ -214,7 +200,7 @@ Anyone building AI agents must deeply understand the following concepts derived 
 
 ### 4.1 The Thought-Action-Observation loop as a fundamental primitive
 
-Any agent that interacts with the external world should implement some variant of the ReAct cycle. This does not necessarily mean using the original ReAct prompting -- many modern frameworks use native LLM function calling -- but the **conceptual structure** remains identical:
+A tool-using agent can be understood through a ReAct-like observation/action cycle. This does not necessarily mean using the original ReAct prompting -- many modern frameworks use native LLM function calling -- but the **conceptual structure** remains identical:
 
 ```
 while not task_completed:
@@ -237,7 +223,7 @@ From the work on SWE-agent emerges a crucial principle: **the interface you give
 
 ### 4.3 Memory as an architectural component
 
-From CoALA and Reflexion emerges the idea that a serious agent must have a **structured memory system**:
+CoALA and Reflexion offer memory components to select when the task requires them:
 
 - **Working memory** for the context of the current conversation/task
 - **Long-term memory** to accumulate knowledge and experiences
@@ -259,7 +245,7 @@ From SWE-bench and tau-bench emerge fundamental lessons on evaluation:
 - Static benchmarks do not capture the complexity of real use
 - **Consistency** (pass^k) is as important as average performance
 - Interaction with real users introduces complexity not present in isolated benchmarks
-- Current agents are still far from the reliability needed for production deployment
+- Historical benchmark failures motivate measuring the reliability of the actual deployment
 
 ### 4.6 Recurring architectural patterns
 
@@ -281,7 +267,7 @@ From the body of Yao's work, patterns emerge that an agent builder should know:
 
 Shunyu Yao's work has contributed decisively to establishing **language agents** as an autonomous and recognized field of research. Before ReAct (2022), the idea of using LLMs as controllers of autonomous agents was embryonic. After ReAct, Tree of Thoughts, and CoALA, a dedicated research community has formed, with specific workshops at major conferences (NeurIPS, ICLR, ICML) and a steady stream of publications.
 
-The citations speak clearly: with over 15,000 total citations, Yao is one of the most cited researchers of his generation in the NLP/AI field. The ReAct paper alone has accumulated thousands of citations in less than three years.
+Citation counts are omitted because they do not establish present-day implementation quality.
 
 ### Industrial impact
 
@@ -367,4 +353,4 @@ The dissertation traces an arc from WebShop (grounded web interaction) to ReAct 
 
 ---
 
-*Document compiled as a reference resource for the agent-architect project. Last update: March 2026.*
+*Document compiled as a reference resource for the agent-architect project. Original compilation: March 2026; operational review: 2026-10-05.*

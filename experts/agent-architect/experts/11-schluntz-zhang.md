@@ -1,44 +1,16 @@
 # Erik Schluntz & Barry Zhang -- "Building Effective Agents"
 
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> The December 2024 guide remains useful for workflow-versus-agent decisions, but the live page explicitly warns that its tooling landscape has changed. Use guide 51 and the current framework pages for implementation. Start simple without forcing a rigid progression when requirements already establish the need for a particular architecture.
+> Primary reference: [Composable agent patterns](https://www.anthropic.com/engineering/building-effective-agents). Career histories and popularity counts are not used as architectural evidence.
+
 ## Anthropic's reference guide for the design of agentic systems
 
 ---
 
-## 1. Profile and Background
+## 1. Scope and Contribution
 
-### Erik Schluntz
-
-Erik Schluntz is a Member of Technical Staff at Anthropic, where he works on Large Language Models, tool use, computer use, and SWE-Bench. His professional path positions him as one of the most qualified figures at the intersection between robotics, automation, and applied artificial intelligence.
-
-**Academic background.** Schluntz earned both a Bachelor's and a Master's in Electrical Engineering at Harvard University, both with honors (Cum Laude, 2015). During his studies he followed a strongly interdisciplinary path, ranging across artificial intelligence, computer science, electrical engineering, mechanical engineering, and economics.
-
-**Professional path before Anthropic.** Schluntz's career is studded with experiences in technological frontier companies:
-
-- **SpaceX (2015):** Worked in the Flight Software Team, testing new power systems for the Falcon 9 rockets. This experience gave him a deep understanding of mission-critical systems and the importance of rigorous testing.
-- **Google[x] (2014):** Prototyped applications for low-power electronics in the Smart Contact Lens project, working at the intersection between advanced hardware and software.
-- **Posmetrics (Founder):** Founded an iPad-based customer feedback platform, accepted into the Y Combinator Winter 2013 program and subsequently acquired. This entrepreneurial experience gave him sensitivity toward product-market fit and design simplicity.
-- **Cobalt Robotics (Co-founder and CTO, 2016-2024):** This was the most formative experience before Anthropic. As co-founder and CTO, Schluntz built AI-powered security and inspection robots -- 1.5-meter-tall robots that patrolled offices and warehouses autonomously. The company reached Series C with investors such as Sequoia, with over 100 robots deployed globally. Years of work on autonomous navigation and safety guardrails in self-driving systems forged his philosophy: give the model maximum control possible, while keeping the scaffolding minimal.
-
-**Key contributions to Anthropic.** Schluntz implemented the system that achieved state-of-the-art results on SWE-bench Verified (49%, beating the previous record of 45%) using a deliberately simple version of the SWE-Agent framework. The architecture consisted only of a prompt, a Bash tool, and an Edit tool -- demonstrating concretely that simplicity works. He also worked on Claude's function calling, tool use, and computer use APIs, contributing to defining how language models interact with external tools.
-
-### Barry Zhang
-
-Barry Zhang is Research Engineer and Member of Technical Staff in Anthropic's Applied AI team, where he focuses on developing agentic systems with enterprise companies and startups.
-
-**Academic background.** Zhang earned degrees in Computer Science and Industrial Engineering at Northwestern University, a background that combines computational skills with an engineering approach to complex systems.
-
-**Professional path before Anthropic:**
-
-- **Splunk (Software Developer):** Worked as a software developer, specializing in resolving performance bottlenecks through the development of creative and lightweight testing software. This experience rooted in him the importance of simple and effective solutions.
-- **Meta (Tech Lead, Monetization GenAI Team):** Led the GenAI monetization team, where he claimed the inaugural title of "AI Engineer". Working on Meta's knowledge graph, he developed expertise in large-scale data systems that proved valuable for the design of agentic architectures.
-
-**Key contributions to Anthropic.** Zhang is co-author of two fundamental publications: "Building Effective Agents" (December 2024, with Erik Schluntz) and "Equipping agents for the real world with Agent Skills" (October 2025, with Keith Lazuka and Mahesh Murag). The latter introduces the Skills framework, a system for the dynamic loading of procedural knowledge that allows building a universal agent powered by a library of skills, instead of multiple specialized agents. Zhang presented this approach at the AI Engineering Code Summit 2025 with the talk "Don't Build Agents, Build Skills Instead".
-
-### The Tandem
-
-Schluntz and Zhang represent a complementary combination: Schluntz's experience in robotics and autonomous systems provides insights on model-environment interaction and on the design of tool-model interfaces, while Zhang's background in enterprise systems and industrial engineering brings architectural pragmatism and sensitivity toward production deployment needs. The "Building Effective Agents" guide is born precisely from this convergence, enriched by the experiences of building agents internally at Anthropic and by the lessons learned working with the company's clients.
-
----
+This file studies **Composable agent patterns** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Philosophy: "Simple over Complex"
 
@@ -52,7 +24,7 @@ This is not an abstract maxim. It is the distillate of hundreds of hours spent b
 
 Schluntz and Zhang propose a rigorous progression:
 
-1. **Start from optimized single LLM calls.** Before any multi-step architecture, one must exhaust the possibilities of a single call to the model, enriched with retrieval and in-context examples. Surprisingly, for many applications this is sufficient.
+1. **Start from optimized single LLM calls.** Consider whether one call with retrieval or examples meets the requirements before adding orchestration. Surprisingly, for many applications this is sufficient.
 
 2. **Add complexity only when demonstrably necessary.** The key word is "demonstrably". Complexity is not added because "it might be needed" or because "the paper says to do it". It is added when the results of the simple solution are measurably insufficient.
 
@@ -349,7 +321,7 @@ The entire guide converges on three principles that must guide every implementat
 
 1. **Simplicity.** Keep the agent design as simple as possible. Each additional component is a point of potential failure and an obstacle to debugging.
 
-2. **Transparency.** Show planning steps explicitly. The agent must not be a black box: its reasoning and decisions must be inspectable.
+2. **Transparency.** Expose useful plans, evidence, tool actions, and state changes. Do not depend on access to private model reasoning for auditability.
 
 3. **Documentation and rigorous testing of tools.** The ACI must be curated with the same attention with which one curates the user interface of a consumer product.
 

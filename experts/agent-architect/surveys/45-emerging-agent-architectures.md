@@ -1,5 +1,7 @@
 # Survey: The Landscape of Emerging AI Agent Architectures
 
+> **Reviewed 2026-10-05 — historical survey.** [Masterman et al., arXiv:2404.11584v1](https://arxiv.org/html/2404.11584v1), April 2024, compares single-agent and multi-agent designs. Benchmarks below belong to the cited experiments; they are not current model rankings or guarantees.
+
 **Paper:** *"The Landscape of Emerging AI Agent Architectures for Reasoning, Planning, and Tool Calling: A Survey"*
 **Authors:** Tula Masterman (Neudesic/IBM), Sandi Besen (IBM), Mason Sawtell (Neudesic/IBM), Alex Chao (Microsoft)
 **Publication:** arXiv:2404.11584, April 2024
@@ -48,7 +50,7 @@ Reflexion, proposed by Shinn et al. and presented at NeurIPS 2023, introduces th
 **System architecture.** Reflexion is composed of three main elements:
 
 1. **Actor:** the agent that executes actions in the environment, typically based on ReAct or a similar framework.
-2. **Evaluator:** a separate LLM (or the same model with a different prompt) that evaluates the agent's trajectory, producing a feedback signal in the form of natural text.
+2. **Evaluator:** a task-specific mechanism, such as executable tests, environment rewards, heuristics, or an LLM, that produces feedback on the trajectory.
 3. **Self-Reflection Module:** a component that synthesizes the evaluator's feedback and the past trajectory into compact reflections, stored in an episodic memory buffer.
 
 **Learning mechanism.** The process operates over multiple trials: after each attempt, the evaluator produces a judgment on the performance. The self-reflection module generates a textual reflection that is added to long-term memory. In subsequent trials, the agent has access to these past reflections, which serve as accumulated "experience". This mechanism is particularly elegant because it does not require fine-tuning of the model: all learning takes place in the natural language space.
@@ -126,7 +128,7 @@ Role-playing-based architectures assign specific identities and competencies to 
 
 **Performance.** MetaGPT significantly outperforms single agents on the HumanEval and MBPP benchmarks, demonstrating that the structuring of roles and communication can effectively translate into measurable improvements in the quality of generated code.
 
-**Impact of persona.** The survey reports that "the configured personality verifiably influences the behavior of Large Language Models". In a multi-agent context, the precise definition of roles prevents hallucination about one's own capabilities -- an agent with the role of "tester" will not attempt to write production code, focusing instead on its own area of competence.
+**Impact of persona.** A role description can influence model behavior, but does not prevent capability hallucinations or enforce a read-only tester role. Restrict tools and credentials in the runtime, and test whether the agent stays within its assignment.
 
 ---
 
@@ -178,27 +180,11 @@ Feedback mechanisms represent the component that distinguishes an agent from a s
 
 ---
 
-## 5. Architectural Generations
+## 5. Architectural Families, Not a Maturity Ladder
 
-The survey allows tracing a clear evolutionary line in agent architectures, proceeding from simple configurations to increasingly sophisticated systems.
+The paper compares single-agent systems and multi-agent systems with vertical or horizontal organization. It does not define nine chronological generations or establish MetaGPT as the universally most advanced design. ReAct, Reflexion, search, planning, and structured collaboration can coexist.
 
-**Generation 1: Pure reasoning (Chain-of-Thought).** The starting point is step-by-step prompting without interaction with the environment. High hallucination rate (~14% on HotpotQA) because reasoning is never verified against reality.
-
-**Generation 2: Reasoning + Action (ReAct).** The integration of environmental actions into the reasoning cycle reduces hallucinations to 6%. However, the agent can enter repetitive loops and has no learning mechanisms across sessions.
-
-**Generation 3: Memory enhancement (RAISE).** The addition of dual-memory systems (short and long term) improves context retention and output quality. The new problem of role hallucination emerges: the agent can "imagine" having capabilities it does not possess.
-
-**Generation 4: Self-reflection (Reflexion).** The introduction of an evaluator LLM and a reflective memory buffer allows the agent to learn from its own errors through linguistic feedback. The limit is convergence on sub-optimal local minima.
-
-**Generation 5: Advanced planning (AutoGPT+P).** The integration of classical planning (PDDL) with the LLM's capabilities attempts to bridge the gap between linguistic reasoning and formal planning. The lesson learned is that purely LLM-based planning is not sufficient for complex tasks.
-
-**Generation 6: Optimized search (LATS).** The application of Monte Carlo Tree Search to the domain of language agents creates a powerful framework that unifies reasoning, action and planning. The computational cost remains the main obstacle to practical adoption.
-
-**Generation 7: Multi-agent collaboration.** The transition from single to multiple introduces the social dimension: leadership, communication, division of labor. Teams with designated leaders show about 10% improvement in completion speed.
-
-**Generation 8: Dynamic teams (DyLAN, AgentVerse).** Team composition becomes adaptive: agents are recruited, evaluated and potentially replaced based on their actual contribution. This approach reduces communication cost and eliminates non-productive agents.
-
-**Generation 9: Structured communication (MetaGPT).** The elimination of unstructured dialogue in favor of formal artifacts and publish-subscribe mechanisms represents the most advanced level analyzed by the survey, with significant improvements on benchmarks.
+**KB recommendation:** choose the smallest design that satisfies the task and test alternatives under the same environment, tool permissions, budget, and success criteria. A later publication date or a larger number of agents is not evidence of a better architecture.
 
 ---
 
@@ -234,7 +220,7 @@ The survey allows tracing a clear evolutionary line in agent architectures, proc
 **Multi-agent is preferable when:**
 - The task requires feedback from multiple perspectives
 - Parallel execution of sub-tasks is necessary
-- No examples are available (few-shot) -- multi-agent systems perform better in zero-shot regime
+- Independent specialist work produces a measured benefit over a single-agent baseline under the same budget
 - Document generation requires collaborative review
 - The problem requires specialized agent roles
 
@@ -246,13 +232,13 @@ The survey allows tracing a clear evolutionary line in agent architectures, proc
 
 Based on the comparative analysis, the survey extracts concrete architectural principles for professionals implementing agent systems.
 
-**Clear definition of persona.** Each agent must have a system prompt that explicitly establishes identity, competencies and limits. In single-agent systems, this prevents hallucination about capabilities; in multi-agent systems, it ensures responsibility on the task and enables dynamic team composition.
+**Clear task and role definition.** State responsibilities, available capabilities, and output expectations. These instructions guide behavior; the runtime must enforce access limits and ownership. Measure routing and delegation errors instead of assuming the persona prevents them.
 
-**Structured phases of reasoning-execution-evaluation.** Regardless of the chosen architecture, the implementation of distinct phases for planning, execution and evaluation improves overall quality. This structure is explicit in AgentVerse (four phases) and implicit in Reflexion (trial + reflection).
+**Structured phases as a candidate design.** AgentVerse and Reflexion illustrate explicit phases and feedback. Separate phases when they make the task more controllable, then test quality, latency, and cost against a simpler baseline; improvement is not automatic.
 
 **Appropriate feedback mechanisms.** The choice between human feedback, inter-agent feedback and self-reflection must be guided by the risk level of the task. For critical applications, human feedback remains essential; for low-risk tasks, self-reflection may be sufficient.
 
-**Intelligent message filtering.** In horizontal architectures, where all agents have access to all messages, it is fundamental to implement filtering mechanisms to avoid information overload and non-productive "chatter". MetaGPT's publish-subscribe mechanism represents an exemplary model.
+**Intelligent message filtering.** In horizontal architectures, where all agents have access to all messages, it is fundamental to implement filtering mechanisms to avoid information overload and non-productive "chatter". MetaGPT provides one historical example of structured communication.
 
 ### 7.2 Critical challenges for adoption
 

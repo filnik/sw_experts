@@ -1,5 +1,9 @@
 # Lilian Weng -- "LLM Powered Autonomous Agents"
 
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> This June 2023 survey explains foundational components. Its model examples and proof-of-concept systems are historical. A current implementation also needs an execution harness, authorization, observable state, stopping conditions, and evaluations; the component formula is not a deployment checklist.
+> Primary reference: [Planning, memory, and tool use](https://lilianweng.github.io/posts/2023-06-23-agent/). Career histories and popularity counts are not used as architectural evidence.
+
 ## The Founding Document of the Autonomous Agents Era
 
 > *"Agent = LLM + Memory + Planning + Tool Use. This is probably just a start of a new era."*
@@ -7,44 +11,9 @@
 
 ---
 
-## 1. Profile and Background
+## 1. Scope and Contribution
 
-### Who is Lilian Weng
-
-Lilian Weng is one of the most influential figures in the field of applied artificial intelligence. A graduate of Peking University (bachelor's degree) and with a PhD from Indiana University Bloomington, she has built a career spanning academic research, robotics engineering, and AI systems safety at industrial scale.
-
-Before OpenAI, Weng worked as a Research Scientist at Snapchat, where she focused on machine learning applications for social platforms. In 2017 she joined OpenAI, where she would spend seven years building some of the organization's fundamental pillars.
-
-### The Career at OpenAI (2017-2024)
-
-Weng's trajectory within OpenAI illustrates the very evolution of the organization:
-
-**Phase 1 -- Robotics (2017-2020).** Weng started in the robotics team, contributing to the Dactyl project: a robotic hand trained to solve the Rubik's cube. The paper "Solving Rubik's Cube with a Robot Hand" (2019), of which she is co-author, demonstrated that neural networks trained entirely in simulation -- via reinforcement learning and a technique called Automatic Domain Randomization (ADR) -- could transfer complex skills to the physical world. This work required months of development to make the system robust enough to operate in the real world.
-
-**Phase 2 -- Applied AI Research (2020-2023).** Weng founded and led the Applied AI Research team, which developed fundamental tools for the OpenAI ecosystem: the Fine-tuning API, the Embedding API, the Moderation endpoints, and the applied safety frameworks. These tools transformed OpenAI's models from research artifacts into products usable at scale.
-
-**Phase 3 -- Safety Systems (2023-2024).** After the launch of GPT-4, Weng received the mandate to rethink OpenAI's safety systems vision and centralize the work into a single team. She built the Safety Systems team, which grew to over 80 scientists, engineers, project managers, and policy experts. Under her leadership, the team developed o1-preview, described as OpenAI's safest model up to that point, capable of resisting adversarial attacks while maintaining its utility. From August 2024 she held the role of Vice President of Research and Safety.
-
-In November 2024 Weng left OpenAI after seven years, subsequently joining Fellows Fund as Distinguished Fellow. Her leadership was recognized in Business Insider's AI Power List 2024.
-
-### The Lil'Log Blog
-
-Since 2017, Weng has been publishing on the Lil'Log blog (lilianweng.github.io) in-depth study notes that cover the full spectrum of modern machine learning. These are not superficial posts: each article is a 20-30 minute read technical survey, with dozens of academic references, original diagrams, and explanations that start from mathematical foundations and reach practical implications.
-
-Among the most relevant posts:
-
-- **"A (Long) Peek into Reinforcement Learning"** (2018) -- fundamental overview of RL
-- **"What are Diffusion Models?"** (2021) -- survey on diffusion models, became a standard reference
-- **"Prompt Engineering"** (March 2023) -- technical guide to prompt engineering
-- **"LLM Powered Autonomous Agents"** (June 2023) -- the post analyzed here
-- **"Adversarial Attacks on LLMs"** (October 2023) -- adversarial attacks on language models
-- **"Extrinsic Hallucinations in LLMs"** (July 2024) -- analysis of hallucinations in LLMs
-- **"Reward Hacking in Reinforcement Learning"** (November 2024) -- the reward hacking phenomenon
-- **"Why We Think"** (May 2025) -- on recent developments in the use of test-time compute
-
-The quality and systematicity of these posts have made Lil'Log one of the most cited resources in the AI community, by both academic researchers and industry engineers.
-
----
+This file studies **Planning, memory, and tool use** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. The Agent Formula
 

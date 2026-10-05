@@ -4,7 +4,7 @@ A comprehensive knowledge base of software engineering principles organized into
 
 ## What is this?
 
-This repository contains **250 expert files** distilled from authoritative sources on software engineering, AI agent design, and application security. Each file covers a specific topic (~200-400 lines) with principles, patterns, code examples, trade-offs, and common mistakes.
+This repository contains **251 topic files** distilled from authoritative sources on software engineering, AI agent design, and application security. Each file covers a specific topic (length varies by topic) with principles, patterns, code examples, trade-offs, and common mistakes.
 
 The knowledge is structured as **six expert panels** that Claude Code can consult via slash commands, providing grounded, opinionated guidance on architectural decisions, language best practices, design choices, AI agent engineering, and security.
 
@@ -16,7 +16,7 @@ The knowledge is structured as **six expert panels** that Claude Code can consul
 | **Python Expert** | 20 | language fundamentals, patterns & architecture, testing & quality, ecosystem & tools |
 | **TypeScript Expert** | 20 | language fundamentals, patterns & architecture, testing & quality, ecosystem & tools |
 | **UX/UI Expert** | 37 | foundational principles, UX laws, visual design, design systems, accessibility, information architecture, usability research, responsive & mobile, modern web patterns, content strategy, emotional design & ethics, UX strategy |
-| **Agent Architect** | 47 | experts & thought leaders, official AI company guides, open-source frameworks, architecture & design patterns, GitHub pattern repos, academic surveys |
+| **Agent Architect** | 48 | experts & thought leaders, official AI company guides, open-source frameworks, architecture & design patterns, GitHub pattern repos, academic surveys |
 | **Security** | 60 | foundations, web app security, Next.js, Python backend, Supabase/database, API & auth, secrets & supply chain, cloud & edge, AI/vibecoded, testing & response, experts & standards |
 
 ## Usage with Claude Code
@@ -37,6 +37,10 @@ From any project, invoke the expert panels directly:
 ### As an agent (proactive)
 
 The repo also ships Claude Code agent definitions at `.claude/agents/agent-architect.md` and `.claude/agents/security-expert.md` so the AI-agent and security experts can be invoked proactively (without an explicit slash command) when designing or reviewing agent architectures or the security of a system.
+
+### Agent Architect: skills and agent creation
+
+The [updated synthesis](synthesis/agent-architect.md) routes to portable Agent Skills, authoring and evaluation, Claude Code subagents, Codex skills and custom agents, and an agent engineering playbook. Operational guidance was reviewed against primary sources on **2026-10-05**; historical papers remain explicitly scoped to their original experiments. See the [review record](experts/agent-architect/review-2026-10-05.md).
 
 ### Quick reference
 
@@ -83,7 +87,7 @@ experts/                    # Individual expert files
     content-strategy/
     emotional-design-ethics/
     ux-strategy/
-  agent-architect/          # 47 files across 6 subcategories
+  agent-architect/          # 48 topic files across 6 subcategories (52 numbered resources)
     experts/
     guides/
     frameworks/

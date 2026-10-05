@@ -1,42 +1,14 @@
 # Noah Shinn and the Reflexion Framework: Verbal Reinforcement Learning for Language Agents
 
----
-
-## 1. Profile and Background
-
-Noah Shinn is a programmer and researcher based in San Francisco, California, currently employed as a **Research Scientist at Sierra**, the conversational AI startup co-founded by Bret Taylor (former co-CEO of Salesforce) and Clay Bavor. Shinn was among the company's first employees, joining Sierra as a founding member of the research team.
-
-### Academic Background
-
-Shinn completed his studies at **Northeastern University**, at the Khoury College of Computer Sciences. During his university path, he ranged across different research areas:
-
-- **Programming Language Group**: research on type prediction and code generation, working on type inference and automatic code generation problems
-- **Computational Photochemistry Group**: research in excited-state molecular dynamics, an area very distant from AI but indicative of his scientific versatility
-- **NU Aerospace Group**: member of the avionics team, demonstrating practical engineering skills
-
-This heterogeneous training -- programming languages, computational chemistry, aerospace engineering -- forged a researcher capable of moving between different domains, a quality that emerges clearly in the versatility of the Reflexion framework.
-
-### Main Publications
-
-Noah Shinn's publications trace a coherent path toward understanding and improving LLM-based agents:
-
-1. **Reflexion: Language Agents with Verbal Reinforcement Learning** (NeurIPS 2023) -- the seminal work that introduced the concept of verbal reinforcement for language agents. Co-authors: Federico Cassano, Edward Berman, Ashwin Gopinath (MIT), Karthik Narasimhan (Princeton), Shunyu Yao (Princeton).
-
-2. **Can It Edit? Evaluating the Ability of Large Language Models to Follow Code Editing Instructions** (COLM 2024) -- a benchmark to evaluate the ability of LLMs to follow code editing instructions. Co-authors: Federico Cassano, Luisa Li, Akul Sethi, and others.
-
-3. **tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains** (ICLR 2025) -- a benchmark to evaluate the interaction between tools, agents, and users in real-world domains. Co-authors: Shunyu Yao, Pedram Razavi, Karthik Narasimhan.
-
-4. **Type Prediction With Program Decomposition** -- work on type prediction through program decomposition.
-
-### Role at Sierra
-
-At Sierra, Shinn continues his research on AI agents applied to the industrial context. His work on tau-bench, published on the company blog with the title "Sierra's tau-bench is shaping the development and evaluation of agents" (March 2025), demonstrates how his academic research translates into concrete tools for the development and evaluation of conversational agents in real-world contexts.
-
-### Open Source Contributions
-
-In addition to academic publications, Shinn is active in the development of open source tools, including utilities for web automation, git tools, terminal QA systems, CLI suggestion tools, and the **Leetcode Hard Gym**, a benchmark for evaluating the programming abilities of language models.
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> Reflexion adapts through textual feedback and episodic memory rather than gradient updates. Its reported HumanEval results describe the original experiment. For a new agent, bound retries and evaluate against independent tests; self-criticism alone does not establish correctness.
+> Primary reference: [Reflexion](https://arxiv.org/abs/2303.11366). Career histories and popularity counts are not used as architectural evidence.
 
 ---
+
+## 1. Scope and Contribution
+
+This file studies **Reflexion** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Reflexion: Verbal Reinforcement Learning
 
@@ -437,4 +409,4 @@ Reflexion occupies a specific but important niche: iterative improvement guided 
 
 ---
 
-*Document compiled in March 2026. Reflexion remains one of the most influential frameworks in the field of language agents, with over 440 citations on Semantic Scholar and growing adoption in both academic and industrial settings.*
+*Original compilation: March 2026; operational interpretation reviewed 2026-10-05. Benchmark figures remain tied to the original experiments.*

@@ -1,7 +1,11 @@
 # Swyx (Shawn Wang) and Latent Space
 
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> IMPACT is an author-defined conceptual checklist, not an interoperable agent format or a product contract. Use it to question intent, memory, planning, authority, control flow, and tools; use guides 48–52 for concrete skills and agent construction.
+> Primary reference: [Agent engineering and IMPACT](https://www.latent.space/p/agent). Career histories and popularity counts are not used as architectural evidence.
+
 ## Index
-1. [Profile and Background](#1-profile-and-background)
+1. [Scope and Contribution](#1-scope-and-contribution)
 2. [Latent Space](#2-latent-space)
 3. ["The AI Engineer"](#3-the-ai-engineer)
 4. [AI Engineer Conference](#4-ai-engineer-conference)
@@ -11,34 +15,9 @@
 
 ---
 
-## 1. Profile and Background
+## 1. Scope and Contribution
 
-### From Singapore to quantitative finance
-
-Shawn Wang, universally known by the pseudonym **swyx**, grew up in Singapore and has had an atypical professional career that took him from Wall Street to the heart of the AI ecosystem. His first career took place entirely in the world of quantitative finance: he worked as a **derivatives trader** (currency options) and as a **TMT hedge fund analyst** (Technology, Media, Telecom), accumulating experience in leading institutions including **Two Sigma**, one of the most prestigious quantitative hedge funds in the world.
-
-In finance, Wang earned approximately **$350,000 a year** -- a compensation he consciously chose to abandon to reinvent himself as a software developer. This radical decision, documented in an interview with freeCodeCamp, represents one of the most discussed career pivots in the tech community. He used free resources like freeCodeCamp to learn to program, demonstrating firsthand the philosophy he would later theorize.
-
-### The technological transition and Developer Experience
-
-After the move to tech, Wang built a career focused on **Developer Experience (DX)** at some of the most influential companies in the developer tools ecosystem:
-
-- **Netlify** -- where he worked on the developer experience of the JAMstack platform, helping make Netlify one of the most beloved tools for frontend developers
-- **Amazon Web Services (AWS)** -- where he led developer relations initiatives, particularly around AWS Amplify, working on technical communication and adoption of cloud tools
-- **Temporal** -- the workflow orchestration platform, where he brought his DX expertise to a product oriented toward the reliability of distributed systems
-- **Airbyte** -- the open-source platform for data integration, completing a path that spans frontend, cloud, orchestration and data engineering
-
-All three of the last companies (Netlify, Temporal, Airbyte) are classified as **devtools unicorns** -- startups with valuation greater than one billion dollars -- which positions Wang as one of the developer relations professionals with the most consistent track record in the industry.
-
-### The "Learn in Public" philosophy
-
-Before becoming a central voice in the AI world, swyx was already widely recognized for having coined and promoted the concept of **"Learn in Public"** -- a learning philosophy that encourages developers to publicly share their growth path, instead of studying in isolation. The central idea is simple but powerful: write blog posts, make tutorials, record videos, answer questions on forums -- transform everything you learn into a public artifact. This approach, according to Wang, is the fastest way to build skills, reputation and professional network simultaneously.
-
-Wang codified this philosophy in **"The Coding Career Handbook"**, a practical guide to a career in software development that has become a reference in the community. He has also moderated **r/reactjs** (over 200,000 developers), built the **Svelte Society** (from zero to over 15,000 members), and obtained recognitions such as GitHub Star and Stripe Community Expert.
-
-This ability to build communities, combined with an analytical background coming from quantitative finance, created the unique profile that then made swyx one of the most influential voices in AI engineering.
-
----
+This file studies **Agent engineering and IMPACT** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. Latent Space
 

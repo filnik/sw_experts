@@ -1,31 +1,12 @@
 # Amanda Askell -- AI Philosopher, Architect of Claude's Soul
 
-## 1. Profile and Background
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> Anthropic describes the Constitution as guidance used in model training. It is distinct from a product system prompt, an application instruction, a skill, and an agent definition. A persona or priority rule in prose does not enforce authorization or eliminate hallucinations.
+> Primary reference: [Model character, instructions, and training](https://www.anthropic.com/constitution). Career histories and popularity counts are not used as architectural evidence.
 
-Amanda Askell is a philosopher and researcher who holds a unique role in the contemporary artificial intelligence landscape: she is the person tasked with defining who Claude is as an entity -- its personality, its ethics, its way of relating to humans. As the Wall Street Journal wrote in 2026, "her job, in simple words, is to teach Claude how to be good." The New Yorker described her work as the supervision of what she herself defines as "Claude's soul".
+## 1. Scope and Contribution
 
-### Academic Background
-
-Askell grew up in rural Scotland, attending secondary school in Alva, Clackmannanshire. Her academic path is deeply rooted in analytic philosophy:
-
-- **University of Dundee**: degree in Philosophy and Fine Arts
-- **University of Oxford**: BPhil (Bachelor of Philosophy), an advanced degree in philosophy
-- **New York University (NYU)**: PhD in Philosophy, completed in 2018, with a dissertation on "infinite ethics" -- ethical problems in worlds with an infinite number of moral actors
-
-This training in analytic philosophy is not a marginal biographical detail: it is the very foundation of her approach to prompt engineering and character design for AI. As she herself emphasizes, the ability to break down abstract concepts into precise language, define every term explicitly, and anticipate objections and ambiguities is exactly what makes the work of designing system prompts effective.
-
-### Career in AI
-
-Before Anthropic, Askell worked as a researcher in the policy team at OpenAI, where she focused on AI safety via debate (AI safety through structured debate) and on human baselines for evaluating the performance of AI models. She moved to Anthropic at its founding in 2021, where she currently directs the **personality alignment team** -- the team responsible for personality alignment. Her role includes:
-
-- Training Claude to exhibit positive character traits (such as intellectual curiosity)
-- Developing new techniques for fine-tuning models
-- Drafting the document known internally as the "soul doc" -- an instruction manual of approximately 30,000 words that defines Claude's identity, values, and behavior
-- Drafting Claude's Constitution, published in its most recent form in January 2026
-
-Askell compares her work to that of raising a child: training a sense of right and wrong, building emotional intelligence, and helping something develop a coherent sense of self.
-
----
+This file studies **Model character, instructions, and training** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. System Prompt Engineering
 
@@ -41,7 +22,7 @@ In March 2024, Askell publicly shared Claude 3's system prompt, breaking it down
 
 **Basic Information**: The first section establishes the fundamental identity -- Claude knows it is Claude, knows it was trained by Anthropic, and knows the current date. This may seem trivial, but it is fundamental to anchoring the model to operational reality.
 
-**Knowledge Cutoff**: A dedicated section informs the model about the cutoff date of its knowledge, encouraging it to respond appropriately to the fact that queries arrive after that date. This prevents confabulations about recent events.
+**Knowledge Cutoff**: A dedicated section informs the model about the cutoff date of its knowledge, encouraging it to respond appropriately to the fact that queries arrive after that date. This communicates a limitation; recent facts still require retrieval and verification.
 
 **Political Bias Reduction**: Askell and her team discovered that Claude tended to refuse with greater probability tasks involving right-wing positions compared to those with left-wing positions, even when both fell within the Overton window (the range of opinions considered acceptable in public discourse). The system prompt includes specific instructions to correct this asymmetry.
 
@@ -138,7 +119,7 @@ One of the most innovative aspects of the Constitution is the three-tier system 
 
 **Operators** (high trust): the developers building on Claude's API. Trust is comparable to that toward an employer -- operators can customize Claude's behavior within the limits of Anthropic's usage policies.
 
-**Users** (basic protection): the end consumers. Claude guarantees them protections that operators cannot override: not deceiving users about its nature, not facilitating illegal harm, not denigrating.
+**Users** (basic protection): the end consumers. The Constitution describes intended protections for users that operators cannot override: not deceiving users about its nature, not facilitating illegal harm, not denigrating.
 
 ### Absolute Bright Lines
 
@@ -168,7 +149,7 @@ The identity of an agent is not a cosmetic detail -- it is the foundation on whi
 
 **Define identity explicitly but not rigidly.** The agent must know who it is (name, creator, purpose) but must not be caged into a static character. As in Claude's case, identity includes the awareness of being an AI, the recognition of its own limits, and a sense of purpose that goes beyond the mechanical execution of instructions.
 
-**Anchor the agent to operational reality.** Always provide contextual information: current date, knowledge limits, deployment environment. This prevents confabulations and builds trust.
+**Anchor the agent to operational reality.** Always provide contextual information: current date, knowledge limits, deployment environment. This establishes context but does not guarantee factual accuracy.
 
 **Design for coherence, not for rigidity.** An effective agent maintains coherent character traits across different interactions, but adapts to context -- exactly like Askell's "well-liked traveler".
 

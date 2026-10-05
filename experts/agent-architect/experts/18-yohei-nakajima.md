@@ -1,24 +1,12 @@
 # Yohei Nakajima and BabyAGI: The Autonomous Agent that Changed Everything
 
-## 1. Profile and Background
+> **Operational review: 2026-10-05.** Historical foundation; current implementation guidance is in [the engineering playbook](../guides/51-agent-engineering-playbook.md).
+> The original 2023 task-list agent and the later functionz-based BabyAGI repository are different implementations. The current repository labels itself experimental and not intended for production. Reuse ideas only after adding bounded execution, isolation, tests, and controlled side effects.
+> Primary reference: [BabyAGI and task-driven loops](https://github.com/yoheinakajima/babyagi). Career histories and popularity counts are not used as architectural evidence.
 
-### The Venture Capitalist Who Builds in Public
+## 1. Scope and Contribution
 
-Yohei Nakajima is not a software engineer by training. He holds a degree in Liberal Arts with a specialization in Economics -- not in computer science, not in machine learning. Yet, in March 2023, he wrote the most influential 140 lines of Python code in the history of autonomous agents. This apparent contradiction is actually the heart of his philosophy: you don't need to be a professional developer to build revolutionary tools in the AI era.
-
-Nakajima is General Partner of **Untapped Capital**, an early-stage venture capital fund based in the United States, co-founded in 2020 together with Jessica Jackley. Before Untapped Capital, he accumulated over 15 years of experience supporting early-stage startups, working as Director of Pipeline for **Techstars** and collaborating with global corporations such as **The Walt Disney Company** and **Nintendo** through his role at **Scrum Ventures**.
-
-What distinguishes Nakajima in the venture capital landscape is his radical approach to **"build in public"**: he publicly builds with the latest technologies to "learn faster, meet founders and contribute to the ecosystem". He doesn't just invest in startups -- he understands them by building functional prototypes, experimenting with No Code, Web3 and AI, and sharing every result with the community.
-
-A fundamental detail: Nakajima generates approximately **99% of his code via AI tools** such as ChatGPT and Claude. Instead, he focuses on prompting, debugging and orchestration. This makes him the living case study of what he preaches: in the era of Large Language Models, the entry barrier to programming has dissolved, and what counts is the ability to think in terms of systems, architectures and goals.
-
-His operational philosophy condenses into a phrase he often repeats: *"Get your hands dirty. Start experimenting. Stop theorizing about what might work and actually build something, because the real insights emerge only when you're knee-deep in the complexities of actual deployment."*
-
-### The Investor with Vision on Agents
-
-As a pre-seed investor, Nakajima deliberately avoids obvious opportunities where many well-funded founders compete. Instead, he looks for founders who demonstrate unique market conviction and differentiated perspectives. He has launched an **Agent Fund** specifically focused on agent-based technology, positioning himself at the intersection of those who build the future of AI agents and those who finance it.
-
----
+This file studies **BabyAGI and task-driven loops** and its relevance to agent design. The source and its experiments are historical evidence; use the current guides for runtime-specific implementation.
 
 ## 2. BabyAGI: The First Viral Autonomous Agent
 
