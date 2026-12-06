@@ -4,7 +4,7 @@
 
 ## Profile
 
-The template is a distillation of the shared structure in [Stats](../gallery/exelban-stats.md), [Ice](../gallery/ice.md), [MonitorControl](../gallery/monitorcontrol.md), [Maccy](../gallery/maccy.md) and [Hidden Bar](../gallery/hidden-bar.md): icon, one composite hero, one sentence, install, requirements, a short feature list, a symptom-titled FAQ, a privacy line, a few project lines. About 120 to 180 lines when filled in. Replace every `<...>`, delete sections with no evidence, and keep the headings that other files link to.
+The template is a distillation of the shared structure in [Stats](../gallery/exelban-stats.md), [Ice](../gallery/ice.md), [MonitorControl](../gallery/monitorcontrol.md), [Maccy](../gallery/maccy.md) and [Hidden Bar](../gallery/hidden-bar.md): icon, one composite hero, one sentence, install, requirements, a short feature list, a symptom-titled FAQ, a privacy line, a few project lines. About 80 to 110 lines when filled in: past that, move features, screenshots and FAQ entries to `docs/`. The owner (6/12) found a 177-line README with a centered 128 px icon too long, and the icon alone on its row a waste of the first screen: the icon sits beside the title, and the README keeps the hero, install, a short feature list, what it doesn't do, three FAQ entries, privacy and support. Replace every `<...>`, delete sections with no evidence, and keep the headings that other files link to.
 
 Stats is the quality reference: no badge row, one wide menu bar strip and one sheet of popups on a coloured wallpaper, a flat outline, and a FAQ that grows from issues. The template follows that and adds two things the Stats README leaves out: a one-line first-steps section and an alt text for each image.
 
@@ -19,11 +19,7 @@ Stats is the quality reference: no badge row, one wide menu bar strip and one sh
 Copy everything between the fences. Notes follow after.
 
 ~~~~markdown
-# <App name>
-
-<p align="center">
-  <a href="https://github.com/<owner>/<repo>/releases"><img src="docs/img/icon.png" width="120" alt="<App name> icon"></a>
-</p>
+# <img src="docs/img/icon.png" width="40" align="absmiddle" alt=""> <App name>
 
 <!-- hero: replace with a composite of the menu bar strip and the popups, 1600-1920 px wide, under 1 MB -->
 [![<One sentence describing the image: widgets in the menu bar and the open popups>](docs/img/hero.png)](https://github.com/<owner>/<repo>/releases)
