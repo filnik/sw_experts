@@ -1,6 +1,6 @@
 # Security Expert — Resource Index
 
-Master index of all 60 expert files. Each file follows the same structure (Profile → Attack Surface & Techniques → Mitigations → How to Apply → Resources) and carries a machine-parseable metadata header: `> Category · Stack · OWASP/CWE · Severity · Investing-relevance`.
+Master index of all 71 expert files across 12 categories. Each file follows the same structure (Profile → Attack Surface & Techniques → Mitigations → How to Apply → Resources) and carries a machine-parseable metadata header: `> Category · Stack · OWASP/CWE · Severity · project relevance`.
 
 - **Synthesis** (competency map + learning paths): `synthesis/security-expert.md`
 - **Decision matrix** (attack→mitigation routing, trade-offs): `synthesis/security-expert-decision-matrix.md`
@@ -77,6 +77,7 @@ Severity legend: 🔴 Critical · 🟠 High · 🟡 Medium
 | 40 | Dependency & Supply-Chain Security | Cross | 🔴 | Supply Chain · CWE-1104/1395/829 | `secrets-supply-chain/40-dependency-supply-chain.md` |
 | 41 | CI/CD Security | Cross | 🔴 | CI/CD Top 10 · CWE-798/1104 | `secrets-supply-chain/41-cicd-security.md` |
 | 42 | Secrets Detection & Leak Response | Cross | 🔴 | CWE-798/540/312 | `secrets-supply-chain/42-secrets-detection.md` |
+| 70 | Public repository leak prevention | Git / macOS | 🔴 | CWE-798 / CWE-540 | `secrets-supply-chain/70-public-repository-leak-prevention.md` |
 
 ## 08 Cloud & Edge
 | # | Topic | Stack | Sev | Primary OWASP/CWE | File |
@@ -103,6 +104,7 @@ Severity legend: 🔴 Critical · 🟠 High · 🟡 Medium
 | 54 | Secure Code Review | Cross | 🟠 | A01/A05 · CWE-285/89/79/798 | `testing-monitoring-response/54-secure-code-review.md` |
 | 55 | Security Logging, Monitoring & Detection | Cross | 🟠 | A09 Logging Failures · CWE-778/117/532 | `testing-monitoring-response/55-logging-monitoring-detection.md` |
 | 56 | Incident Response & Recovery | Cross | 🔴 | A09 · CWE-778/223/532 | `testing-monitoring-response/56-incident-response.md` |
+| 71 | Privileged macOS app verification playbook | macOS | 🟠 | CWE-250 / CWE-287 / CWE-347 | `testing-monitoring-response/71-macos-privileged-app-verification.md` |
 
 ## 11 Experts & Standards
 | # | Topic | Stack | Sev | Primary OWASP/CWE | File |
@@ -111,6 +113,20 @@ Severity legend: 🔴 Critical · 🟠 High · 🟡 Medium
 | 58 | Security Standards & Frameworks | Cross | 🟡 | NIST CSF/SSDF · CIS · ISO 27001 · ATT&CK | `experts-standards/58-standards-frameworks.md` |
 | 59 | Key Security Researchers & Resources | Cross | 🟡 | A06 Components · CWE-1395 | `experts-standards/59-security-researchers.md` |
 | 60 | Security Tooling Landscape | Cross | 🟠 | A06/A05/A09 · CWE-1395/798 | `experts-standards/60-security-tooling-landscape.md` |
+
+## 12 macOS privileged desktop software
+
+| # | Topic | Stack | Sev | Primary OWASP/CWE | File |
+|---|-------|-------|-----|-------------------|------|
+| 61 | Privileged desktop threat model | macOS | 🔴 | CWE-862 | `macos-native-security/61-privileged-desktop-threat-model.md` |
+| 62 | Privileged helper client authentication | macOS | 🔴 | CWE-287 / CWE-367 / CWE-862 | `macos-native-security/62-privileged-helper-client-authentication.md` |
+| 63 | launchd and Service Management | macOS | 🔴 | CWE-427 / CWE-732 | `macos-native-security/63-launchd-service-management.md` |
+| 64 | Code signing and notarization | macOS | 🔴 | CWE-347 / CWE-426 / CWE-798 | `macos-native-security/64-code-signing-and-notarization.md` |
+| 65 | Root daemon files, sockets and processes | macOS | 🔴 | CWE-59 / CWE-367 / CWE-78 | `macos-native-security/65-root-daemon-hygiene.md` |
+| 66 | Privileged C parsers | macOS | 🟠 | CWE-125 / CWE-787 / CWE-190 | `macos-native-security/66-privileged-c-parsers.md` |
+| 67 | Fail-safe hardware control | macOS | 🟠 | CWE-754 / CWE-799 | `macos-native-security/67-fail-safe-hardware-control.md` |
+| 68 | Distribution and updates | macOS | 🟠 | CWE-494 / CWE-347 / CWE-829 | `macos-native-security/68-macos-distribution-and-updates.md` |
+| 69 | Local data and diagnostic privacy | macOS | 🟠 | CWE-532 / CWE-598 | `macos-native-security/69-local-data-privacy.md` |
 
 ---
 
@@ -129,6 +145,8 @@ Severity legend: 🔴 Critical · 🟠 High · 🟡 Medium
 **Secrets & supply chain** → 39 (management) → 42 (detection/leak response) → 40 (dependencies) → 41 (CI/CD) → 27 (Python secrets)
 
 **Operating securely** → 53 (SAST/DAST/SCA) → 54 (code review) → 55 (logging/monitoring) → 56 (incident response)
+
+**Audit a privileged macOS app** → 71 (run and report checks), 61–67 (daemon and hardware), 68–70 (distribution and privacy).
 
 ## Cross-cutting clusters
 - **Authorization defense in depth**: 06 ↔ 16 ↔ 17 ↔ 18 ↔ 28 ↔ 32

@@ -23,6 +23,11 @@ Routing and trade-off tables for the security panel. Every cell points to one or
 | DoS / cost exhaustion / brute force | 38, 45, 05 |
 | Cache poisoning | 20, 11 |
 | File upload / path traversal | 14 |
+| An untrusted local process requests a privileged operation | 62 (authenticate the process and authorize each operation), 65 (bound socket resources) |
+| The daemon executable changes after approval | 63 (bind the bundled program to launch policy), 64 (verify nested code identity) |
+| The released app or DMG differs from what was approved | 64 (signature, runtime and ticket), 68 (digest and authenticated provenance) |
+| Local identifiers or Apple credentials reach a public repository | 70 (staged data, metadata and history), 42 (rotate exposed credentials) |
+| A macOS helper release needs a security audit | 71 (verification playbook and report), 61 (scope and boundaries) |
 
 ---
 

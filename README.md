@@ -4,9 +4,9 @@ A comprehensive knowledge base of software engineering principles organized into
 
 ## What is this?
 
-This repository contains **251 topic files** distilled from authoritative sources on software engineering, AI agent design, and application security. Each file covers a specific topic (length varies by topic) with principles, patterns, code examples, trade-offs, and common mistakes.
+This repository contains **277 topic files** distilled from authoritative sources on software engineering, AI agent design, and application security. Each file covers a specific topic (length varies by topic) with principles, patterns, code examples, trade-offs, and common mistakes.
 
-The knowledge is structured as **six expert panels** that Claude Code can consult via slash commands, providing grounded, opinionated guidance on architectural decisions, language best practices, design choices, AI agent engineering, and security.
+The knowledge is structured as **seven expert panels** that Claude Code can consult via slash commands, providing grounded, opinionated guidance on architectural decisions, language best practices, design choices, AI agent engineering, and security.
 
 ## Expert Panels
 
@@ -17,7 +17,8 @@ The knowledge is structured as **six expert panels** that Claude Code can consul
 | **TypeScript Expert** | 20 | language fundamentals, patterns & architecture, testing & quality, ecosystem & tools |
 | **UX/UI Expert** | 37 | foundational principles, UX laws, visual design, design systems, accessibility, information architecture, usability research, responsive & mobile, modern web patterns, content strategy, emotional design & ethics, UX strategy |
 | **Agent Architect** | 48 | experts & thought leaders, official AI company guides, open-source frameworks, architecture & design patterns, GitHub pattern repos, academic surveys |
-| **Security** | 60 | foundations, web app security, Next.js, Python backend, Supabase/database, API & auth, secrets & supply chain, cloud & edge, AI/vibecoded, testing & response, experts & standards |
+| **Security** | 71 | foundations, web app security, Next.js, Python backend, Supabase/database, API & auth, secrets & supply chain, cloud & edge, AI/vibecoded, testing & response, experts & standards, macOS privileged desktop software |
+| **Memory Leak Expert** | 15 | leak signals, ownership, seven language stacks, resource lifetimes and a static audit playbook |
 
 ## Usage with Claude Code
 
@@ -31,12 +32,15 @@ From any project, invoke the expert panels directly:
 /typescript-expert     # TypeScript type system, React, Node.js, testing, build tools
 /ux-ui-expert          # UX strategy, visual design, accessibility, design systems
 /agent-architect       # AI agent design, multi-agent orchestration, prompt/context engineering
-/security-expert       # Security of Next.js, Python, Supabase, APIs, cloud/edge, secrets, AI/vibecoded code
+/security-expert       # Security of Next.js, Python, Supabase, APIs, cloud/edge, secrets, AI/vibecoded code, macOS helpers and releases
+/memory-leak-expert    # Static audits for memory growth, resource leaks and retained work
 ```
 
 ### As an agent (proactive)
 
 The repo also ships Claude Code agent definitions at `.claude/agents/agent-architect.md` and `.claude/agents/security-expert.md` so the AI-agent and security experts can be invoked proactively (without an explicit slash command) when designing or reviewing agent architectures or the security of a system.
+
+The [Memory Leak Expert agent](.claude/agents/memory-leak-expert.md) uses the [static leak-audit playbook](experts/memory-leaks/playbook/15-static-audit.md).
 
 ### Agent Architect: skills and agent creation
 
@@ -94,7 +98,7 @@ experts/                    # Individual expert files
     patterns/
     repos/
     surveys/
-  security/                 # 60 files across 11 subcategories
+  security/                 # 71 files across 12 subcategories
     foundations/
     web-app-security/
     nextjs-security/
@@ -106,6 +110,8 @@ experts/                    # Individual expert files
     ai-vibecoded-security/
     testing-monitoring-response/
     experts-standards/
+    macos-native-security/
+  memory-leaks/             # 15 topics across foundations, languages, cross-cutting and playbook
 synthesis/                  # Panel summaries + decision matrices
 .claude/skills/             # Claude Code skill definitions
 .claude/agents/             # Claude Code agent definitions (agent-architect)

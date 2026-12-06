@@ -11,10 +11,13 @@ Use these from any project that includes this knowledge base:
 - `/typescript-expert` — type system, React, Node.js, testing, build tools
 - `/ux-ui-expert` — UX strategy, visual design, accessibility, design systems
 - `/agent-architect` — AI agent design, multi-agent orchestration, prompt/context engineering, agent frameworks
-- `/security-expert` — security of Next.js, Python backends, Supabase, APIs, cloud/edge, secrets & supply chain, and AI-generated ("vibecoded") code; threats and mitigations
+- `/security-expert` — security of Next.js, Python backends, Supabase, APIs, cloud/edge, secrets & supply chain, and AI-generated ("vibecoded") code, plus macOS privileged software and public repository leak prevention
+- `/memory-leak-expert` — static review for memory and resource leaks, retained work and unbounded growth
 
 ### Agent (proactive)
 The repo also ships agent definitions at `.claude/agents/agent-architect.md` and `.claude/agents/security-expert.md` so those experts can be invoked proactively (not only via slash command). They point at the same knowledge base.
+
+The [Memory Leak Expert agent](.claude/agents/memory-leak-expert.md) uses the [static leak-audit playbook](experts/memory-leaks/playbook/15-static-audit.md).
 
 ### Quick Reference
 1. Read `synthesis/` files for high-level overviews of each panel
@@ -23,13 +26,14 @@ The repo also ships agent definitions at `.claude/agents/agent-architect.md` and
 
 ## Structure
 ```
-experts/                # 251 topic files (length varies by topic)
+experts/                # 277 topic files (length varies by topic)
   architect/            # 66 files — 11 subcategories
   python/               # 20 files — 4 subcategories
   typescript/           # 20 files — 4 subcategories
   ux-ui/                # 37 files — 12 subcategories
   agent-architect/      # 48 topic files — 6 subcategories (52 numbered resources)
-  security/             # 60 files — 11 subcategories
+  security/             # 71 files — 12 subcategories
+  memory-leaks/         # 15 topics — 4 subcategories
 synthesis/              # Panel summaries + decision matrices
 .claude/skills/         # Claude Code skill definitions
 .claude/agents/         # Claude Code agent definitions (agent-architect, security-expert)

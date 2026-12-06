@@ -1,9 +1,9 @@
 # Security Expert — Synthesis
 
 ## Overview
-This panel covers **60 topics across 11 categories**, providing a comprehensive, opinionated reference for the security of modern web stacks — with deep coverage of **Next.js**, **Python backends**, **Supabase/Postgres**, and **AI-generated ("vibecoded") software**. Each file follows a consistent structure: a metadata header (Category · Stack · OWASP/CWE · Severity · Investing-relevance), then Profile → Attack Surface & Techniques → Mitigations (with Bad ❌ / Good ✅ code) → How to Apply → Resources.
+This panel covers **71 topics across 12 categories**, including **Next.js**, **Python backends**, **Supabase/Postgres**, AI-generated (“vibecoded”) software, privileged macOS apps and their release pipelines. Topic files follow a consistent structure: a metadata header (Category · Stack · OWASP/CWE · Severity · project relevance), then Profile → Attack Surface & Techniques → Mitigations (with Bad ❌ / Good ✅ code) → How to Apply → Resources.
 
-- **Fast lookup**: `experts/security/resource-index.md` (tabular index of all 60 files)
+- **Fast lookup**: `experts/security/resource-index.md` (tabular index of all 71 files)
 - **Trade-offs & routing**: `synthesis/security-expert-decision-matrix.md`
 
 > Note on OWASP versions: files reference both the **OWASP Top 10 2021** and the newer **2025** numbering, and each citation states its year. When in doubt, treat `03-owasp-top-10.md` and `57-owasp-resources.md` as the canonical mapping.
@@ -72,13 +72,14 @@ This panel covers **60 topics across 11 categories**, providing a comprehensive,
 | 37 | API Keys & Bearer Tokens | `api-auth-security/37-api-keys-and-tokens.md` | Timing-safe compare, hash at rest, rotate |
 | 38 | Rate Limiting & DoS | `api-auth-security/38-rate-limiting-and-dos.md` | Token bucket, brute-force + cost protection |
 
-### 7. Secrets & Supply Chain (39–42)
+### 7. Secrets & Supply Chain (39–42, 70)
 | # | Topic | File | Key Idea |
 |---|-------|------|----------|
 | 39 | Secrets Management | `secrets-supply-chain/39-secrets-management.md` | Vaults/KMS, no secrets in code/logs/bundles |
 | 40 | Dependency & Supply Chain | `secrets-supply-chain/40-dependency-supply-chain.md` | SBOM, pinning, dependency confusion, SLSA |
 | 41 | CI/CD Security | `secrets-supply-chain/41-cicd-security.md` | OIDC, pin actions by SHA, least-privilege token |
 | 42 | Secrets Detection & Leak Response | `secrets-supply-chain/42-secrets-detection.md` | gitleaks, push protection, rotate-now playbook |
+| 70 | Public repository leak prevention | `secrets-supply-chain/70-public-repository-leak-prevention.md` | Check staged content, commit identity, history and signing material |
 
 ### 8. Cloud & Edge (43–46)
 | # | Topic | File | Key Idea |
@@ -98,13 +99,14 @@ This panel covers **60 topics across 11 categories**, providing a comprehensive,
 | 51 | Prompt Injection Defense | `ai-vibecoded-security/51-prompt-injection-defense.md` | Dual-LLM/CaMeL, least-privilege tools |
 | 52 | Securing Vibecoded — Playbook | `ai-vibecoded-security/52-securing-vibecoded-checklist.md` | End-to-end pre-prod audit & hardening gate |
 
-### 10. Testing, Monitoring & Response (53–56)
+### 10. Testing, Monitoring & Response (53–56, 71)
 | # | Topic | File | Key Idea |
 |---|-------|------|----------|
 | 53 | SAST, DAST & SCA Tooling | `testing-monitoring-response/53-sast-dast-tools.md` | Semgrep/CodeQL/ZAP/Snyk/pip-audit in CI |
 | 54 | Secure Code Review | `testing-monitoring-response/54-secure-code-review.md` | Threat-led checklist; reviewing AI PRs |
 | 55 | Logging, Monitoring & Detection | `testing-monitoring-response/55-logging-monitoring-detection.md` | No secrets/PII in logs; audit trails; alerting |
 | 56 | Incident Response | `testing-monitoring-response/56-incident-response.md` | IR lifecycle, secret-rotation runbook |
+| 71 | Privileged macOS app verification playbook | `testing-monitoring-response/71-macos-privileged-app-verification.md` | Run read-only checks and record evidence by stable ID |
 
 ### 11. Experts & Standards (57–60)
 | # | Topic | File | Key Idea |
@@ -113,6 +115,20 @@ This panel covers **60 topics across 11 categories**, providing a comprehensive,
 | 58 | Standards & Frameworks | `experts-standards/58-standards-frameworks.md` | NIST CSF/SSDF, CIS, ISO 27001, ATT&CK, CVSS |
 | 59 | Researchers & Resources | `experts-standards/59-security-researchers.md` | Kettle/PortSwigger, Willison, Snyk, Hunt |
 | 60 | Tooling Landscape | `experts-standards/60-security-tooling-landscape.md` | SAST/DAST/SCA/secrets/WAF/vaults comparison |
+
+### 12. macOS privileged desktop software (61–69)
+
+| # | Topic | File | Key Idea |
+|---|-------|------|----------|
+| 61 | Privileged desktop threat model | `macos-native-security/61-privileged-desktop-threat-model.md` | Map local actors, hardware and data across privilege boundaries |
+| 62 | Privileged helper client authentication | `macos-native-security/62-privileged-helper-client-authentication.md` | Bind each protected operation to a verified client and policy |
+| 63 | launchd and Service Management | `macos-native-security/63-launchd-service-management.md` | Constrain the executable selected for an approved daemon |
+| 64 | Code signing and notarization | `macos-native-security/64-code-signing-and-notarization.md` | Verify the expected signer, runtime and ticket on the shipped bytes |
+| 65 | Root daemon files, sockets and processes | `macos-native-security/65-root-daemon-hygiene.md` | Create resources in trusted directories and bound work per client |
+| 66 | Privileged C parsers | `macos-native-security/66-privileged-c-parsers.md` | Validate complete frames and exercise an isolated parser |
+| 67 | Fail-safe hardware control | `macos-native-security/67-fail-safe-hardware-control.md` | Define cooling ownership when control or sensor data is lost |
+| 68 | Distribution and updates | `macos-native-security/68-macos-distribution-and-updates.md` | Bind release bytes to trusted build and update policy |
+| 69 | Local data and diagnostic privacy | `macos-native-security/69-local-data-privacy.md` | Minimize local records and preview exactly what leaves the Mac |
 
 ---
 
@@ -145,5 +161,11 @@ This panel covers **60 topics across 11 categories**, providing a comprehensive,
 4. `52-securing-vibecoded-checklist.md` — run the audit gate
 5. If the app has LLM features: `50-owasp-llm-top-10.md` + `51-prompt-injection-defense.md`
 
+### Securing a macOS privileged helper
+Start with 61 to identify callers and effects. Follow a privileged request through 62 (peer identity), 65 (resource ownership), 66 (parser) and 67 (safe hardware state). Check daemon registration with 63, verify signed components with 64, then record the evidence with 71.
+
+### Before publishing a repo / a release
+Check the index and history with 70, then review what diagnostics could expose with 69. Validate the final app, helper and disk image with 64, bind that image to the release pipeline with 68, and run the release checks in 71.
+
 ## File Paths
-All expert files are in `experts/security/` organized by the 11 subcategories above. The tabular master index is `experts/security/resource-index.md`; cross-panel and intra-panel trade-offs are in `synthesis/security-expert-decision-matrix.md`.
+All expert files are in `experts/security/` organized by the 12 subcategories above. The tabular master index is `experts/security/resource-index.md`; cross-panel and intra-panel trade-offs are in `synthesis/security-expert-decision-matrix.md`.
