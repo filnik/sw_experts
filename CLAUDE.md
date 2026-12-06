@@ -13,11 +13,14 @@ Use these from any project that includes this knowledge base:
 - `/agent-architect` — AI agent design, multi-agent orchestration, prompt/context engineering, agent frameworks
 - `/security-expert` — security of Next.js, Python backends, Supabase, APIs, cloud/edge, secrets & supply chain, and AI-generated ("vibecoded") code, plus macOS privileged software and public repository leak prevention
 - `/memory-leak-expert` — static review for memory and resource leaks, retained work and unbounded growth
+- `/readme-expert` — writing and reviewing READMEs (macOS apps, CLIs, libraries), from a gallery of well-loved repos
 
 ### Agent (proactive)
 The repo also ships agent definitions at `.claude/agents/agent-architect.md` and `.claude/agents/security-expert.md` so those experts can be invoked proactively (not only via slash command). They point at the same knowledge base.
 
 The [Memory Leak Expert agent](.claude/agents/memory-leak-expert.md) uses the [static leak-audit playbook](experts/memory-leaks/playbook/15-static-audit.md).
+
+The [README Expert agent](.claude/agents/readme-expert.md) uses the [README playbook](experts/readme/playbook/).
 
 ### Quick Reference
 1. Read `synthesis/` files for high-level overviews of each panel
@@ -34,6 +37,7 @@ experts/                # 277 topic files (length varies by topic)
   agent-architect/      # 48 topic files — 6 subcategories (52 numbered resources)
   security/             # 71 files — 12 subcategories
   memory-leaks/         # 15 topics — 4 subcategories
+  readme/               # 54 files — foundations, by-kind, cross-cutting, gallery, playbook
 synthesis/              # Panel summaries + decision matrices
 .claude/skills/         # Claude Code skill definitions
 .claude/agents/         # Claude Code agent definitions (agent-architect, security-expert)

@@ -34,6 +34,7 @@ From any project, invoke the expert panels directly:
 /agent-architect       # AI agent design, multi-agent orchestration, prompt/context engineering
 /security-expert       # Security of Next.js, Python, Supabase, APIs, cloud/edge, secrets, AI/vibecoded code, macOS helpers and releases
 /memory-leak-expert    # Static audits for memory growth, resource leaks and retained work
+/readme-expert         # Write and review READMEs: structure, visuals, install, FAQ, from a gallery of loved repos
 ```
 
 ### As an agent (proactive)
@@ -41,6 +42,8 @@ From any project, invoke the expert panels directly:
 The repo also ships Claude Code agent definitions at `.claude/agents/agent-architect.md` and `.claude/agents/security-expert.md` so the AI-agent and security experts can be invoked proactively (without an explicit slash command) when designing or reviewing agent architectures or the security of a system.
 
 The [Memory Leak Expert agent](.claude/agents/memory-leak-expert.md) uses the [static leak-audit playbook](experts/memory-leaks/playbook/15-static-audit.md).
+
+The [README Expert agent](.claude/agents/readme-expert.md) uses the [README playbook](experts/readme/playbook/).
 
 ### Agent Architect: skills and agent creation
 
@@ -112,6 +115,7 @@ experts/                    # Individual expert files
     experts-standards/
     macos-native-security/
   memory-leaks/             # 15 topics across foundations, languages, cross-cutting and playbook
+  readme/                   # 54 files: foundations, by-kind, cross-cutting, gallery of 39 repos, playbook
 synthesis/                  # Panel summaries + decision matrices
 .claude/skills/             # Claude Code skill definitions
 .claude/agents/             # Claude Code agent definitions (agent-architect)
