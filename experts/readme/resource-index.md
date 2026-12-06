@@ -15,7 +15,7 @@ Choose the question closest to the task. The [synthesis](../../synthesis/readme-
 | 09 | [How should a README handle other languages?](cross-cutting/09-translations.md) | UI languages, translated READMEs, platforms |
 | 10 | [How does a README stay correct?](cross-cutting/10-keeping-it-true.md) | Generated art, badges, link checks, requirements in step |
 | 11 | [How do I write or rewrite one?](playbook/11-procedure.md) | Inputs, decisions, skeletons per kind |
-| 12 | [Does this README pass?](playbook/12-checklist.md) | RM-01 to RM-34 with report template |
+| 12 | [Does this README pass?](playbook/12-checklist.md) | RM-01 to RM-36 with report template |
 | 13 | [What is the menu bar app template?](playbook/13-template-macos-menubar.md) | Copy-and-fill README for a macOS menu bar app |
 | G | [Which README did what?](gallery/00-index.md) | 39 entries, Stats first |
 

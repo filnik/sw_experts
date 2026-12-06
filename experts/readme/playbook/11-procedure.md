@@ -4,6 +4,8 @@
 
 ## Profile
 
+Every run delivers three things, not only the README: the README, a `docs/` folder with an index, a user guide and the developer docs, and a full `docs/FAQ.md`. When `docs/` or the FAQ already exist, the run reviews and updates them instead of creating them, so the three stay consistent. The owner (6/12): docs and FAQ always, when they are not there yet.
+
 The procedure turns the studied patterns into seven steps: gather facts from the repository and the shipped build, decide the shape, draft from a skeleton, make the visuals, move depth out, verify on a clean machine, and report. It is written for a rewrite of an existing README; for a new project skip the "read the current README" parts. The pass/fail list is the [checklist](12-checklist.md) and the macOS menu bar skeleton is the [template](13-template-macos-menubar.md).
 
 ## Patterns
@@ -63,13 +65,26 @@ Fill the skeleton in this order: install, requirements, FAQ, features, then the 
 
 Produce or request the hero at 1600 to 1920 px wide, under about 1 MB, with a descriptive alt text; add a dark variant only if it needs one. Put files in `docs/img/` or on the project's own CDN. If the owner has no screenshots, list the shots needed (menu bar strip in two themes, each popup or window) and mark the hero as a placeholder with an HTML comment that CI or the owner can search for.
 
-### Step 6. Move the depth out
+### Step 6. Move the depth out, and write the docs and the FAQ
 
 Create or update each destination file with the content moved, leave a one-line pointer in the README, and keep an anchor alive only if something links to it.
 
+Then, always, unless they already exist (then review and update them):
+
+1. **`docs/README.md`, the index.** Two parts: the user guide and the developer docs (building, contributing, architecture, release, logs, protocol or API: what the moved sections became). One line per page.
+2. **The user guide, `docs/guide/`.** One page per area a user meets, in the tone rules and with the exact UI labels:
+   - app: each screen, window or tab, each settings group with every control and its default, each background behaviour (notifications, updates, helpers and services, what happens when they stop), first launch and uninstall;
+   - CLI: install, first run, one page per command or group, configuration, shell integration;
+   - library: getting started, one page per main concept or task, and a pointer to the API reference.
+
+   Every capability the README lists has a guide page or section. Screenshots where they help, made by the same script as the README's.
+3. **`docs/FAQ.md`, the full FAQ.** Every entry titled by the symptom in the user's words, the cause in one sentence, then a bold **Solution:** with the exact steps and Settings path. Sources: repeated issues, the error states and messages the code can show, permissions and helpers, install and uninstall, updates, where settings live and whether they survive updates, privacy and network, platform limits. The README keeps the four to six most common entries and links to the rest; an entry in both says the same thing.
+
+Every behaviour, default and path in the guide and the FAQ comes from the code or a run, like the README's; what cannot be proven is listed as OPEN.
+
 ### Step 7. Verify and report
 
-Run the [checklist](12-checklist.md) for the kind. Render the draft on github.com in light and dark and at a narrow width. Run the link checker. Install from the README on a clean account or VM and follow the uninstall. Then report: what changed and why, the facts used with their sources, the files moved, open questions for the owner, and the checklist result using the [report template](12-checklist.md#report-template). Do not commit unless the owner asks.
+Run the [checklist](12-checklist.md) for the kind. Render the draft on github.com in light and dark and at a narrow width. Run the link checker. Install from the README on a clean account or VM and follow the uninstall. Run the checks on the docs and the FAQ too (RM-35, RM-36). Then report: what changed and why, the facts used with their sources, the files moved, open questions for the owner, and the checklist result using the [report template](12-checklist.md#report-template). Do not commit unless the owner asks.
 
 <a id="skeletons"></a>
 
@@ -105,4 +120,4 @@ Failures of the procedure itself: a README whose permissions section was written
 
 ## Playbook checks
 
-[RM-01](12-checklist.md#rm-01) to [RM-34](12-checklist.md#rm-34), chosen per kind.
+[RM-01](12-checklist.md#rm-01) to [RM-36](12-checklist.md#rm-36), chosen per kind; RM-35 and RM-36 (docs and FAQ) for every kind.

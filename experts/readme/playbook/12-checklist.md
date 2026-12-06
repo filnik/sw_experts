@@ -534,6 +534,30 @@ Every number in a comparison has the command, the machine and the condition; a c
 
 **Fix.** Add the command column and the environment.
 
+<a id="rm-35"></a>
+
+#### RM-35 · A docs folder with an index and a user guide exists
+
+**High** · All kinds · [11-procedure](11-procedure.md)
+
+`docs/README.md` indexes a user guide and the developer docs. Every capability the README lists has a guide page or section, with exact UI labels and defaults; every section moved out of the README has its page.
+
+**Check.** List the README's capabilities and moved sections, then find each in `docs/`.
+
+**Fix.** Create the missing index, guide page or developer page from the code, as in step 6 of the procedure.
+
+<a id="rm-36"></a>
+
+#### RM-36 · A full FAQ exists and agrees with the README
+
+**High** · All kinds · [11-procedure](11-procedure.md)
+
+`docs/FAQ.md` holds symptom-titled entries with a bold **Solution:** each, covering the error states the code can show, install, uninstall, updates, settings persistence, privacy and platform limits. The README's FAQ is a subset that links to it, and shared entries say the same thing.
+
+**Check.** Compare the README's FAQ with `docs/FAQ.md` entry by entry; list the error and warning strings in the code and find each symptom in the FAQ.
+
+**Fix.** Add the missing entries; make the README's copies match.
+
 ### Report template
 
 Copy the block, replacing every placeholder. Findings list FAIL only; PASS and OPEN go under Coverage.

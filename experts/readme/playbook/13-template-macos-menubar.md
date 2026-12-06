@@ -82,6 +82,8 @@ The menu bar order is set by macOS. Hold ⌘ (Command) while dragging the icon t
 ### <App> crashes
 Install the [latest release](https://github.com/<owner>/<repo>/releases/latest) and try again. If it still crashes, look for it in [existing issues](https://github.com/<owner>/<repo>/issues?q=is%3Aissue) and add your details; if it is new, file a [bug report](https://github.com/<owner>/<repo>/issues/new?template=bug_report.yml) with your Mac model, macOS version, <App> version and the crash log.
 
+More answers in the [FAQ](docs/FAQ.md). How each part works is in the [user guide](docs/README.md).
+
 ## Privacy
 
 <App> does not collect telemetry or analytics. The only network requests it makes are:
@@ -115,6 +117,7 @@ Help by adding a language or improving a translation: <link to the platform or t
 - **Requirements.** Must equal the deployment target.
 - **Features.** Nouns, one line, at most ten, verified against the settings screens.
 - **First steps.** Not in Stats; borrowed from the usage text in [MonitorControl](../gallery/monitorcontrol.md) and [Hidden Bar](../gallery/hidden-bar.md).
+- **Docs and FAQ.** The template's README always comes with `docs/README.md` (an index of the user guide in `docs/guide/` and the developer docs) and the full `docs/FAQ.md`; the README's FAQ keeps the four to six most common entries ([procedure, step 6](11-procedure.md), RM-35, RM-36).
 - **FAQs.** Keep headings stable if issue forms link them (`#faqs`). Add an entry for each repeated issue; remove when fixed. Include the macOS version in version-gated entries.
 - **Privacy.** List every host from the source. If the app watches the clipboard, keyboard or screen, say what is stored ([Maccy](../gallery/maccy.md)).
 - **Permissions.** For more than two, add a Permissions section using the field table in the [macOS guide](../by-kind/05-macos-desktop-apps.md).
