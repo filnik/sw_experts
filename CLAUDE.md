@@ -14,6 +14,7 @@ Use these from any project that includes this knowledge base:
 - `/security-expert` — security of Next.js, Python backends, Supabase, APIs, cloud/edge, secrets & supply chain, and AI-generated ("vibecoded") code, plus macOS privileged software and public repository leak prevention
 - `/memory-leak-expert` — static review for memory and resource leaks, retained work and unbounded growth
 - `/readme-expert` — writing and reviewing READMEs (macOS apps, CLIs, libraries), from a gallery of well-loved repos
+- `/open-source-project [repo path or owner/name]` — read-only audit of a repository against what a healthy open source project has (files, settings, CI and supply chain, releases, community), rated by project type; applies fixes only when asked
 
 ### Agent (proactive)
 The repo also ships agent definitions at `.claude/agents/agent-architect.md` and `.claude/agents/security-expert.md` so those experts can be invoked proactively (not only via slash command). They point at the same knowledge base.
@@ -21,6 +22,8 @@ The repo also ships agent definitions at `.claude/agents/agent-architect.md` and
 The [Memory Leak Expert agent](.claude/agents/memory-leak-expert.md) uses the [static leak-audit playbook](experts/memory-leaks/playbook/15-static-audit.md).
 
 The [README Expert agent](.claude/agents/readme-expert.md) uses the [README playbook](experts/readme/playbook/).
+
+The Open Source Project panel has no agent file: run `/open-source-project` and let it delegate the audit to a sub-agent. Its collector is [os-audit.py](experts/open-source/playbook/os-audit.py) and its checklist is [OS-01 to OS-49](experts/open-source/playbook/09-checklist.md).
 
 ### Quick Reference
 1. Read `synthesis/` files for high-level overviews of each panel
@@ -38,6 +41,7 @@ experts/                # 277 topic files (length varies by topic)
   security/             # 71 files — 12 subcategories
   memory-leaks/         # 15 topics — 4 subcategories
   readme/               # 54 files — foundations, by-kind, cross-cutting, gallery, playbook
+  open-source/          # 30 files + 1 script — foundations, by-area, gallery of 18 repos, playbook (OS-01 to OS-49)
 synthesis/              # Panel summaries + decision matrices
 .claude/skills/         # Claude Code skill definitions
 .claude/agents/         # Claude Code agent definitions (agent-architect, security-expert)
