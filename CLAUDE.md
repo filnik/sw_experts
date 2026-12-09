@@ -23,7 +23,7 @@ The [Memory Leak Expert agent](.claude/agents/memory-leak-expert.md) uses the [s
 
 The [README Expert agent](.claude/agents/readme-expert.md) uses the [README playbook](experts/readme/playbook/).
 
-The Open Source Project panel has no agent file: run `/open-source-project` and let it delegate the audit to a sub-agent. Its collector is [os-audit.py](experts/open-source/playbook/os-audit.py) and its checklist is [OS-01 to OS-49](experts/open-source/playbook/09-checklist.md).
+The Open Source Project panel has no agent file: run `/open-source-project` and let it delegate the audit to a sub-agent. Its collector is [os-audit.py](experts/open-source/playbook/os-audit.py) and its checklist is [OS-01 to OS-51](experts/open-source/playbook/09-checklist.md).
 
 ### Quick Reference
 1. Read `synthesis/` files for high-level overviews of each panel
@@ -41,7 +41,7 @@ experts/                # 277 topic files (length varies by topic)
   security/             # 71 files — 12 subcategories
   memory-leaks/         # 15 topics — 4 subcategories
   readme/               # 54 files — foundations, by-kind, cross-cutting, gallery, playbook
-  open-source/          # 30 files + 1 script — foundations, by-area, gallery of 18 repos, playbook (OS-01 to OS-49)
+  open-source/          # 30 files + 1 script — foundations, by-area, gallery of 18 repos, playbook (OS-01 to OS-51)
 synthesis/              # Panel summaries + decision matrices
 .claude/skills/         # Claude Code skill definitions
 .claude/agents/         # Claude Code agent definitions (agent-architect, security-expert)

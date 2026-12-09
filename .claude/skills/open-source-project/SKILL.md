@@ -1,6 +1,6 @@
 ---
 name: open-source-project
-description: 'Audit a repository against everything a healthy open source project should have, and report what is present, missing or weak with the fix for each. Use for “/open-source-project [repo path or owner/name]”, “audit my open source project”, “what is my repo missing”, “is this repo ready to go public”, “community health files”, “SECURITY.md and private vulnerability reporting”, “Dependabot, CodeQL, secret scanning”, “pin actions”, “Scorecard”, “notarize and release a macOS app”, “Homebrew tap”, “sponsor button”, “bus factor”. Rates every item by project type (solo app, library, CLI, large project) so a one-person app is not pushed into bureaucracy. Read-only; applies fixes only when asked. Route the README, docs and FAQ to readme-expert and security depth to security-expert.'
+description: 'Audit a repository against everything a healthy open source project should have, and report what is present, missing or weak with the fix for each. Use for “/open-source-project [repo path or owner/name]”, “audit my open source project”, “what is my repo missing”, “is this repo ready to go public”, “community health files”, “SECURITY.md and private vulnerability reporting”, “Dependabot, CodeQL, secret scanning”, “pin actions”, “Scorecard”, “notarize and release a macOS app”, “Homebrew tap, cask or formula”, “project icon and screenshots”, “sponsor button”, “bus factor”. Rates every item by project type (solo app, library, CLI, large project) so a one-person app is not pushed into bureaucracy. Read-only; applies fixes only when asked. Route the README, docs and FAQ to readme-expert and security depth to security-expert.'
 ---
 
 # Open Source Project Expert
@@ -8,7 +8,7 @@ description: 'Audit a repository against everything a healthy open source projec
 Resolve the following links from this skill's location. Keep the target repository separate from the knowledge base.
 
 1. For a symptom or task use the [decision matrix](../../../synthesis/open-source-project-decision-matrix.md). For a learning path use the [synthesis](../../../synthesis/open-source-project.md). The [index](../../../experts/open-source/resource-index.md) lists every topic and every source with its date.
-2. To audit, follow the [procedure](../../../experts/open-source/playbook/08-procedure.md) and rate with the [checklist](../../../experts/open-source/playbook/09-checklist.md) (OS-01 to OS-49). The argument is a local repository path or `owner/name`; with none, use the current directory.
+2. To audit, follow the [procedure](../../../experts/open-source/playbook/08-procedure.md) and rate with the [checklist](../../../experts/open-source/playbook/09-checklist.md) (OS-01 to OS-51). The argument is a local repository path or `owner/name`; with none, use the current directory.
 3. **Keep the main session clean.** Hand the audit to a sub-agent (Explore, or a general agent on Sonnet or Opus, never Haiku) with the target and the paths of the procedure, checklist and collector. The agent runs the collector once, reads the files the script cannot judge, rates the items and returns only the report. The main session shows that report.
 
    ~~~sh

@@ -140,6 +140,7 @@ present("OS-47 ACCESSIBILITY.md", "ACCESSIBILITY.md", ".github/ACCESSIBILITY.md"
 present("OS-41 release runbook", "RELEASING.md", "docs/RELEASE.md", "docs/RELEASING.md", "RELEASE.md")
 out("account-level defaults repo", "exists" if gh(f"repos/{owner}/.github") else "none")
 rd = (read("README.md") or "")
+out("OS-11 README donate badge or link", bool(re.search(r"donat|sponsor|paypal|ko-fi|buymeacoffee|liberapay|opencollective", rd, re.I)))
 out("OS-45 README mentions", {k: bool(re.search(v, rd, re.I)) for k, v in {"privacy/telemetry": "privacy|telemetry|analytics|tracking", "homebrew": "brew install|brew tap", "update channel": "sparkle|check for updates|auto.?update", "gatekeeper/signing": "notariz|gatekeeper|signed"}.items()})
 ct = (read(cp) or "") if cp else ""
 out("OS-49 AI policy in CONTRIBUTING", bool(re.search(r"\bAI\b|LLM|Copilot|ChatGPT", ct)) or bool(re.search("AI_POLICY", " ".join(root + ghdir))))
@@ -235,6 +236,14 @@ for kind in ("cask", "formula"):
         pass
 tap = gh(f"repos/{owner}/homebrew-{name.lower()}") or gh(f"repos/{owner}/homebrew-tap")
 out("OS-39 own Homebrew tap repo", tap.get("full_name") if isinstance(tap, dict) else "none found")
+if isinstance(tap, dict):
+    entries = {}
+    for d in ("Formula", "Casks"):
+        j = gh(f"repos/{tap['full_name']}/contents/{d}")
+        entries[d] = [x["name"] for x in j] if isinstance(j, list) else []
+    out(f"OS-39 tap entry for {name.lower()}", [f"{d}/{f}" for d, fs in entries.items() for f in fs if f == f"{name.lower()}.rb"] or f"none (tap has {entries})")
+tags = gh(f"repos/{repo}/tags?per_page=1")
+out("OS-39 latest tag (a formula needs one)", tags[0]["name"] if isinstance(tags, list) and tags else "none")
 
 print("\n## Community (OS-42 to OS-44)")
 iss = gh(f"repos/{repo}/issues?state=closed&per_page=30&sort=created&direction=desc") or []
@@ -255,3 +264,13 @@ if isinstance(oi, list) and oi:
 out("OS-43 stale automation", "yes" if any("stale" in w for w in wfs) or "stale.yml" in ghdir else "none found")
 out("last push", (m.get("pushed_at") or "")[:10])
 out("archived", m.get("archived"))
+
+print("\n## Presentation (OS-50, OS-51)")
+art = {"": root, ".github": ghdir, "docs": docs, **{d: listing(d) for d in ("docs/img", "docs/images", "assets", "img")}}
+out("OS-50 icon or logo files", [f"{d}/{f}".lstrip("/") for d, fs in art.items() for f in fs if re.search(r"icon|logo", f, re.I)] or "none found")
+out("OS-16/50 custom social preview", r["usesCustomOpenGraphImage"] if r else "unknown")
+imgs = re.findall(r'<img[^>]*src="([^"]+)"|!\[[^\]]*\]\(([^)\s]+)', rd)
+imgs = [a or b for a, b in imgs if not re.search(r"shields\.io|badge|/workflows/", a or b)]
+out("OS-51 README images (no badges)", f"{len(imgs)}; first {imgs[0] if imgs else 'none'}")
+out("OS-51 light/dark variants (<picture>, prefers-color-scheme, gh-*-mode-only)", bool(re.search(r"prefers-color-scheme|gh-(dark|light)-mode-only", rd)))
+out("OS-51 image or screenshot files", [f"{d}/{f}".lstrip("/") for d, fs in art.items() for f in fs if re.search(r"\.(png|jpe?g|gif|svg|webp)$", f, re.I)][:12] or "none found")

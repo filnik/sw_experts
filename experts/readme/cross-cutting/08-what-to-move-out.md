@@ -20,7 +20,7 @@ A README that carries everything stops being read. GitHub's own advice: a README
 | Integrations and showcases | Never | `docs/integrations.md` | [Ollama](../gallery/ollama.md), [Bubble Tea](../gallery/bubbletea.md) (counter-examples) |
 | Long FAQ | Top ten entries | website FAQ, discussions | [Gifski](../gallery/gifski.md) links a full FAQ |
 | Contributor wall | Never | GitHub's contributors graph | [eul](../gallery/eul.md) (35 avatars: counter-example) |
-| Sponsors and funding | Nothing, or one line | `.github/FUNDING.yml` | [Stats](../gallery/exelban-stats.md) removed it from the README |
+| Sponsors and funding | One donate badge under the description and one line in the support section | `.github/FUNDING.yml` | [Ice](../gallery/ice.md) keeps a button; [Stats](../gallery/exelban-stats.md) removed its sponsor block |
 | Code of conduct, issue forms | Never | `.github/` | [Stats](../gallery/exelban-stats.md) issue forms |
 | Translations of the README | A switcher line | `README.<lang>.md` or `docs/` | [Translations](09-translations.md) |
 

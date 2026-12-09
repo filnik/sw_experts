@@ -1,6 +1,6 @@
 # How much does each project type need?
 
-> **Category** · Foundations | **Stack** · GitHub projects | **Lifetime** · Every audit | **Checked** · 2026-12-07
+> **Category** · Foundations | **Stack** · GitHub projects | **Lifetime** · Every audit | **Checked** · 2026-12-09
 
 ## Profile
 
@@ -17,14 +17,14 @@ Size is people, not stars: Stats has 44,000 stars and one maintainer (93% of the
 
 ## Rules
 
-1. **Never push bureaucracy on a solo project.** For a solo app the report lists 14 essential items out of 49; the large-project column lists 28. Overkill items for a solo app (CODEOWNERS, governance file, PR template, code of conduct, stale bot, SBOM, reproducible builds, Scorecard badge, Best Practices badge, detached signatures, citation file, localisation, AI policy, Discussions) are not suggested as work.
+1. **Never push bureaucracy on a solo project.** For a solo app the report lists 15 essential items out of 51; the large-project column lists 28. Overkill items for a solo app (CODEOWNERS, governance file, PR template, code of conduct, stale bot, SBOM, reproducible builds, Scorecard badge, Best Practices badge, detached signatures, citation file, localisation, AI policy, Discussions) are not suggested as work.
 2. **Say what you skipped.** Every overkill item appears in the report's last section with the reason, so the owner knows it was considered.
-3. **Conditions move a rating.** The checklist notes where a condition flips it: CONTRIBUTING becomes essential when you accept pull requests; a code of conduct becomes recommended when you open Discussions; a notarized build is essential for any macOS app shipped outside the App Store; a privacy statement is essential when the app touches the network or sensitive permissions.
+3. **Conditions move a rating.** The checklist notes where a condition flips it: CONTRIBUTING becomes essential when you accept pull requests; a code of conduct becomes recommended when you open Discussions; a notarized build is essential for any macOS app shipped outside the App Store; a privacy statement is essential when the app touches the network or sensitive permissions; screenshots are essential for anything with a UI, a script or plugin included, and not applicable without one; a shipped `.app` always has an icon, so only its originality is rated; the package form follows the artefact (a cask or `.dmg` for a `.app`, a formula for a CLI or a script another app loads).
 4. **Count the project's own constraints.** A release built and signed on the maintainer's Mac cannot carry a GitHub build attestation. Say so, rate the item as not reachable until the build moves to CI, and look at the equivalent trust the project already has (Developer ID, notarization, an EdDSA-signed update feed).
 
 ## The matrix
 
-Ratings come from the [checklist](../playbook/09-checklist.md). Counts: solo app 14 essential, 21 recommended, 14 overkill; library 17, 22, 6 (4 not applicable); CLI 12, 27, 10; large project 28, 19, 2.
+Ratings come from the [checklist](../playbook/09-checklist.md). Counts: solo app 15 essential, 22 recommended, 14 overkill; library 17, 22, 7 (5 not applicable); CLI 13, 27, 11; large project 28, 21, 2.
 
 | Item | Solo app | Library | CLI | Large project |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ Ratings come from the [checklist](../playbook/09-checklist.md). Counts: solo app
 | [OS-37](../playbook/09-checklist.md#os-37) Immutable releases | R | R | R | R |
 | **Releases and distribution** | | | | |
 | [OS-38](../playbook/09-checklist.md#os-38) Versioning scheme and tags | E | E | E | E |
-| [OS-39](../playbook/09-checklist.md#os-39) Package manager | R | E | R | R |
+| [OS-39](../playbook/09-checklist.md#os-39) Package manager in the right form | R | E | E | R |
 | [OS-40](../playbook/09-checklist.md#os-40) Update channel | E | - | R | R |
 | [OS-41](../playbook/09-checklist.md#os-41) Release runbook | R | R | R | E |
 | **Community and sustainability** | | | | |
@@ -82,6 +82,9 @@ Ratings come from the [checklist](../playbook/09-checklist.md). Counts: solo app
 | [OS-47](../playbook/09-checklist.md#os-47) Accessibility | R | - | O | R |
 | [OS-48](../playbook/09-checklist.md#os-48) Project status stated | R | R | R | R |
 | [OS-49](../playbook/09-checklist.md#os-49) Policy on AI-assisted reports and pull requests | O | R | R | R |
+| **Presentation** | | | | |
+| [OS-50](../playbook/09-checklist.md#os-50) Project icon or logo | R | O | O | R |
+| [OS-51](../playbook/09-checklist.md#os-51) Screenshots or a hero image of the UI | E | - | R | R |
 
 ## Patterns
 

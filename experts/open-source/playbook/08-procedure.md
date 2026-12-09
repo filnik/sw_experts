@@ -1,10 +1,10 @@
 # How do I audit a repository as an open source project?
 
-> **Category** · Playbook | **Stack** · GitHub projects | **Lifetime** · Launch, each release, yearly | **Checked** · 2026-12-07
+> **Category** · Playbook | **Stack** · GitHub projects | **Lifetime** · Launch, each release, yearly | **Checked** · 2026-12-09
 
 ## Profile
 
-The audit reads a repository and its GitHub settings, rates 49 items by project type and reports what is essential-missing, recommended-missing, weak, fine, or overkill to skip, with a one-line fix each. It is read-only: every `gh` call is a GET or a GraphQL query, and no file in the target is changed. Fixes happen only when the owner asks. The README, `docs/` and the FAQ go to readme-expert; security depth goes to security-expert.
+The audit reads a repository and its GitHub settings, rates 51 items by project type and reports what is essential-missing, recommended-missing, weak, fine, or overkill to skip, with a one-line fix each. It is read-only: every `gh` call is a GET or a GraphQL query, and no file in the target is changed. Fixes happen only when the owner asks. The README, `docs/` and the FAQ go to readme-expert; security depth goes to security-expert.
 
 ## Rules
 
@@ -22,9 +22,9 @@ The audit reads a repository and its GitHub settings, rates 49 items by project 
 GH_CONFIG_DIR=~/.config/gh-personal python3 -I ~/Documents/projects/sw_experts/experts/open-source/playbook/os-audit.py <path or owner/name>
 ~~~
 
-It needs `python3`, `gh` authenticated, and network access to api.github.com, api.securityscorecards.dev and formulae.brew.sh. It prints sections Type hints, Files, Repository settings, CI and supply chain, Releases and distribution, Community.
+It needs `python3`, `gh` authenticated, and network access to api.github.com, api.securityscorecards.dev and formulae.brew.sh. It prints sections Type hints, Files, Repository settings, CI and supply chain, Releases and distribution, Community, Presentation.
 3. **Detect the type** from the hints, the absence factor line, the release assets and the README: solo app, library, CLI, large project ([proportion](../foundations/02-proportion-by-project-type.md)). State the type and the evidence in the first line of the report. When two fit, use the stricter rating per item.
-4. **Read what the script cannot judge.** The SECURITY.md text (scope, response time, channel), CONTRIBUTING (what it promises), the release runbook and the workflow files for release signing, `pull_request_target`, tokens and pinned actions, the README's privacy and install paragraphs. Check the privacy and security claims against the code only if the owner asks; otherwise note them as unverified.
+4. **Read what the script cannot judge.** The SECURITY.md text (scope, response time, channel), CONTRIBUTING (what it promises), the release runbook and the workflow files for release signing, `pull_request_target`, tokens and pinned actions, the README's privacy and install paragraphs. Look at the icon and the README images in light and dark: an original mark with no third-party logo (OS-50), the real UI with demo data only (OS-51). Read the tap's formula or cask: its form matches the release artefact, its `url` is a tag archive or release asset whose `sha256` matches, and a script another app loads lives in `libexec` with the link step in `caveats` (OS-39). Check the privacy and security claims against the code only if the owner asks; otherwise note them as unverified.
 5. **Rate every item** PASS, WEAK, MISSING, OPEN or SKIP, with the file or API field as evidence. WEAK means present but failing its purpose (a SECURITY.md that links to a disabled advisory form; a Dependabot file with the wrong name; a template missing required keys).
 6. **Bucket** using the type's rating from the checklist:
    - **Essential missing**: rating E and MISSING or WEAK-and-broken.

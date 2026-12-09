@@ -1,10 +1,10 @@
 # Open-source project checklist
 
-> **Category** · Playbook | **Stack** · Any GitHub project | **Lifetime** · Launch to retirement | **Checked** · 2026-12-07
+> **Category** · Playbook | **Stack** · Any GitHub project | **Lifetime** · Launch to retirement | **Checked** · 2026-12-09
 
 ## Profile
 
-A reviewer can establish by reading the repository, running `gh api` read-only and, for a macOS app, looking at the release assets, whether each item below passes. OS-01 to OS-49 each state one obligation. The rating is per project type (see [proportion](../foundations/02-proportion-by-project-type.md)): **E** essential, **R** recommended, **O** overkill (skip, and say so), **-** not applicable. Severity is how much a missing item hurts users or the project when it applies.
+A reviewer can establish by reading the repository, running `gh api` read-only and, for a macOS app, looking at the release assets, whether each item below passes. OS-01 to OS-51 each state one obligation. The rating is per project type (see [proportion](../foundations/02-proportion-by-project-type.md)): **E** essential, **R** recommended, **O** overkill (skip, and say so), **-** not applicable. Severity is how much a missing item hurts users or the project when it applies.
 
 ## Patterns
 
@@ -26,7 +26,7 @@ Run `os-audit.py` ([script](os-audit.py)) once; it prints the facts for most ite
 
 ### Dynamic
 
-Install from the published release on a clean account (Gatekeeper, update check, uninstall), open a throwaway issue form, and read the latest release page as a stranger. These settle OS-06, OS-08, OS-36, OS-39 and OS-40.
+Install from the published release on a clean account (Gatekeeper, update check, uninstall), open a throwaway issue form, and read the latest release page as a stranger. These settle OS-06, OS-08, OS-36, OS-39 and OS-40. View the README in light and dark for OS-51.
 
 ## How to apply
 
@@ -173,10 +173,10 @@ Install from the published release on a clean account (Gatekeeper, update check,
 
 **Low** · Solo app **R** · Library **R** · CLI **R** · Large project **R**
 
-- **Check.** `.github/FUNDING.yml`; `gh api graphql` field `hasSponsorshipsEnabled`.
-- **Why.** Adds a Sponsor button. Keys: github, patreon, ko_fi, open_collective, buy_me_a_coffee, liberapay, polar, thanks_dev, tidelift, community_bridge, issuehunt, up to four custom URLs. The `github` key lists accounts enrolled in GitHub Sponsors, and the repository's Sponsorships feature must be on.
-- **Fix.** List every real channel in the file. If the GitHub Sponsors profile is still pending, keep the custom link now and add `github: USERNAME` when it is approved. Do not put sponsor blocks in the README (Stats removed its own).
-- **Seen.** GitHub shows funding links on 9 of 10 macOS apps (7 with their own file; Plash and Gifski inherit the owner's), ripgrep and bat, curl, Brew and Flask. VS Code, Kubernetes and cli/cli show none.
+- **Check.** `.github/FUNDING.yml`; `gh api graphql` field `hasSponsorshipsEnabled`; a donate badge under the README's description and a donate line in its support or contributing section.
+- **Why.** The file adds a Sponsor button, but only in the repository header; README readers see a donate badge and line instead. Keys: github, patreon, ko_fi, open_collective, buy_me_a_coffee, liberapay, polar, thanks_dev, tidelift, community_bridge, issuehunt, up to four custom URLs. The `github` key lists accounts enrolled in GitHub Sponsors, and the repository's Sponsorships feature must be on.
+- **Fix.** List every real channel in the file and turn on Settings › General › Features › Sponsorships. If the GitHub Sponsors profile is still pending, keep the custom link now and add `github: USERNAME` when it is approved. In the README, put one badge on its own line right under the one-sentence description, `[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/USER)`, and one line in the support or contributing section: "NAME is free; if it helps you, you can [donate with PayPal](URL), any amount." Nothing larger: no sponsor logos or banners.
+- **Seen.** GitHub shows funding links on 9 of 10 macOS apps (7 with their own file; Plash and Gifski inherit the owner's), ripgrep and bat, curl, Brew and Flask. VS Code, Kubernetes and cli/cli show none. Ice also puts a Buy Me a Coffee button in its README; Stats removed its sponsor block.
 - **Sources.** [S15](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
 
 <a id="os-12"></a>
@@ -517,15 +517,17 @@ Install from the published release on a clean account (Gatekeeper, update check,
 
 <a id="os-39"></a>
 
-#### OS-39 · Package manager
+#### OS-39 · Package manager in the right form
 
-**Medium** · Solo app **R** · Library **E** · CLI **R** · Large project **R**
+**Medium** · Solo app **R** · Library **E** · CLI **E** · Large project **R**
 
-- **Check.** `https://formulae.brew.sh/api/cask/NAME.json`, `brew search NAME`, your tap repo.
-- **Why.** One command to install and update is the way most developers install. A personal tap is quick; homebrew-cask has its own acceptance policy (notability, Gatekeeper). Libraries live in their registry (PyPI, crates.io, npm).
-- **Fix.** Start with your own tap (`OWNER/homebrew-tap`, `Casks/NAME.rb`), `brew audit --cask --strict --online`, and `auto_updates true` for Sparkle apps. Submit to homebrew-cask when the app is notable and notarized.
-- **Seen.** Casks found on 2026-12-07: stats, rectangle, monitorcontrol, alt-tab, maccy, jordanbaird-ice (all `auto_updates true`), smcfancontrol (no auto_updates). No cask under the repository name for Plash, Gifski and AeroSpace (other tokens or taps not checked).
-- **Sources.** [S18](../resource-index.md#sources), [S19](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
+- **Check.** `https://formulae.brew.sh/api/cask/NAME.json` and `.../formula/NAME.json`, `brew search NAME`, the tap repo's `Casks/` and `Formula/`; then read the entry: does the form match what the release ships?
+- **Why.** One command to install and update is the way most developers install. The form follows the artefact: a cask installs pre-compiled binaries built and signed upstream, a formula builds from upstream sources, and a formula whose main output is a `.app` is not eligible. A personal tap is quick; homebrew-cask has its own acceptance policy (notability, Gatekeeper). Formula sources must be an immutable tag or release archive verified with SHA-256. Libraries live in their registry (PyPI, crates.io, npm).
+- **Fix.** Pick the form by artefact. A `.dmg` only for a `.app` bundle, signed and notarized ([OS-36](#os-36)). A cask for apps: own tap first (`OWNER/homebrew-tap`, `Casks/NAME.rb`), `brew audit --cask --strict --online`, `auto_updates true` for Sparkle apps; homebrew-cask when the app is notable and notarized. A formula in the owner's tap for CLIs and scripts, including a plugin or script another app loads: install into `libexec`, link a command into `bin` if there is one, and put the manual link into the host app's folder in `caveats`, because Homebrew installs into its prefix and its build and post-install sandbox refuses writes outside it. Libraries: their registry.
+- **Note.** Traps: a formula needs a tagged release, and the `sha256` of GitHub's tag tarball exists only once the tag is pushed: tag, download, hash, then write the formula. Push the tap only after the release, or its CI cannot download the source and `brew livecheck` finds no version. GitHub does not promise a tag tarball's bytes stay the same; on a later mismatch recompute, or attach your own tarball as a release asset. When the host app keeps the old code loaded after `brew upgrade` (an iTerm2 script, an editor plugin), say in `caveats` and the release notes to restart or reload it.
+- **Seen.** Casks found on 2026-12-07: stats, rectangle, monitorcontrol, alt-tab, maccy, jordanbaird-ice (all `auto_updates true`), smcfancontrol (no auto_updates). No cask under the repository name for Plash, Gifski and AeroSpace (other tokens or taps not checked). Formulae in homebrew-core on 2026-12-09: ripgrep, bat, gh, curl. filnik/iterm-claude-sidebar on 2026-12-09, a script iTerm2 loads: tag and release v0.1.0 first, then `Formula/iterm-claude-sidebar.rb` in the owner's tap seven minutes later, with the tag tarball's `sha256`, the files in `libexec`, and `caveats` for the AutoLaunch link and the restart after `brew upgrade`.
+- **Delegate.** readme-expert (the install line, [RM-06](../../readme/playbook/12-checklist.md#rm-06)); this item checks that the package exists and has the right form.
+- **Sources.** [S18](../resource-index.md#sources), [S19](../resource-index.md#sources), [S25](../resource-index.md#sources), [S26](../resource-index.md#sources), [S27](../resource-index.md#sources), [S28](../resource-index.md#sources), [S29](../resource-index.md#sources), [S30](../resource-index.md#sources), [S31](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
 
 <a id="os-40"></a>
 
@@ -650,3 +652,33 @@ Install from the published release on a clean account (Gatekeeper, update check,
 - **Fix.** Three rules: disclose use, you reviewed it, you will answer review comments yourself. Say what you will close.
 - **Seen.** ripgrep (`AI_POLICY.md`), Brew (CONTRIBUTING and a docs page).
 - **Sources.** [S24](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
+
+### Presentation
+
+<a id="os-50"></a>
+
+#### OS-50 · Project icon or logo
+
+**Low** · Solo app **R** · Library **O** · CLI **O** · Large project **R**
+
+- **Check.** An icon or logo file in the repo (`docs/img/`, `.github/`, the app's asset catalog); the README header; the social preview ([OS-16](#os-16)); the cask, store or package listing. Look at it next to the product it integrates with.
+- **Why.** The icon is the project's face in the README header, the social card, the Dock and any listing. It must be original: Apple's review rules forbid another developer's icon, brand or product name in your icon or name without approval, and the same caution holds outside the App Store when a tool plugs into someone else's product.
+- **Fix.** Draw a simple original mark that reads at 16 px and on light and dark backgrounds; keep the source file in the repo; reuse it for the README header, the social preview and the app or package listing. Name the host product in words ("for iTerm2"), never with its logo. If the icon has terms other than the code's license, say so ([RM-20](../../readme/playbook/12-checklist.md#rm-20)).
+- **Seen.** The first README image is the app icon or logo in 7 of 10 surveyed macOS apps (Stats, Ice, MonitorControl, Maccy, Plash, Gifski, AeroSpace) and in bat, curl, Kubernetes and Flask; AltTab opens with a generated banner, smcFanControl with a screenshot, Rectangle with an uploaded asset not inspected (read 2026-12-09). filnik/iterm-claude-sidebar: `docs/img/icon.svg` in the README title and a `social-preview.png`, 2026-12-09. Third-party marks in icons: not surveyed.
+- **Note.** An app bundle always has an icon, so for a shipped `.app` the question is only whether it is original; a script or plugin with a UI but no bundle rates as a solo app (R). A copied or lookalike brand mark is WEAK at any rating.
+- **Delegate.** readme-expert (placement in the README, [RM-03](../../readme/playbook/12-checklist.md#rm-03))
+- **Sources.** [S12](../resource-index.md#sources), [S33](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
+
+<a id="os-51"></a>
+
+#### OS-51 · Screenshots or a hero image of the UI
+
+**Medium** · Solo app **E** · Library **-** · CLI **R** · Large project **R**
+
+- **Check.** README images that show the product, not badges; `<picture>` with `prefers-color-scheme` sources; where the image comes from (a script or test that renders the real UI, or a hand-made mock); what the image shows (names, paths, hosts, customers, sessions).
+- **Why.** Anything with a UI is judged by its picture before its text. A mock drifts from the product and stops being honest; a screenshot of the maintainer's own work leaks names, paths, customers or sessions to everyone who opens the repo, and stays in the git history after it is replaced. GitHub renders a light or dark image to match the viewer's theme with `<picture>` and `prefers-color-scheme`.
+- **Fix.** Render the real UI with demo data only (fake sessions, placeholder hosts and names), from a script or test you can re-run at release time; ship light and dark variants with `<picture>`; commit the images to the repo. If a real screenshot was ever pushed, treat it as published.
+- **Seen.** Light and dark variants (`<picture>`, `prefers-color-scheme` or `#gh-dark-mode-only`) in none of the 18 surveyed READMEs on 2026-12-09. AltTab's README banner is generated by `scripts/build_readme_svg.py`. filnik/iterm-claude-sidebar on 2026-12-09: `hero-light.png` and `hero-dark.png` through `<picture>`, showing demo projects (acme-web, billing-api); no script in the repository re-renders them. Private data in screenshots: not surveyed.
+- **Note.** This audit asks only: does it exist, is it the real UI, are there light and dark variants, is the data fake. Size, alt text, placement and wording are readme-expert's ([RM-02](../../readme/playbook/12-checklist.md#rm-02) hero, [RM-14](../../readme/playbook/12-checklist.md#rm-14) images, [RM-32](../../readme/playbook/12-checklist.md#rm-32) CLI first command). A CLI without a TUI can use a terminal recording or a code block instead.
+- **Delegate.** readme-expert ([RM-02](../../readme/playbook/12-checklist.md#rm-02), [RM-14](../../readme/playbook/12-checklist.md#rm-14)), security-expert (a real screenshot already in the history)
+- **Sources.** [S32](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)

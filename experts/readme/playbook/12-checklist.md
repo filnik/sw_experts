@@ -308,7 +308,7 @@ What the product does not do, is not maintained, or will not be accepted is stat
 
 **Medium** · All · [08-move-out](../cross-cutting/08-what-to-move-out.md)
 
-The README says where to ask (issues, discussions), what issues must contain, and how contributions are handled. Funding lives in `.github/FUNDING.yml`, not a banner above install.
+The README says where to ask (issues, discussions), what issues must contain, and how contributions are handled. Funding is `.github/FUNDING.yml`, one donate badge under the description and one donate line in the support section; no sponsor banners or logos.
 
 ~~~sh
 ls .github .github/ISSUE_TEMPLATE
@@ -316,7 +316,7 @@ ls .github .github/ISSUE_TEMPLATE
 
 **Check.** Check `.github/` and the README tail.
 
-**Fix.** Add two lines and the FUNDING file; link CONTRIBUTING.
+**Fix.** Add two lines, the FUNDING file, the donate badge and line; link CONTRIBUTING.
 
 <a id="rm-20"></a>
 
