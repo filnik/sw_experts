@@ -17,7 +17,7 @@ Size is people, not stars: Stats has 44,000 stars and one maintainer (93% of the
 
 ## Rules
 
-1. **Never push bureaucracy on a solo project.** For a solo app the report lists 15 essential items out of 51; the large-project column lists 28. Overkill items for a solo app (CODEOWNERS, governance file, PR template, code of conduct, stale bot, SBOM, reproducible builds, Scorecard badge, Best Practices badge, detached signatures, citation file, localisation, AI policy, Discussions) are not suggested as work.
+1. **Never push bureaucracy on a solo project.** For a solo app the report lists 15 essential items out of 52; the large-project column lists 28. Overkill items for a solo app (CODEOWNERS, governance file, PR template, code of conduct, stale bot, SBOM, reproducible builds, Scorecard badge, Best Practices badge, detached signatures, citation file, localisation, AI policy, Discussions) are not suggested as work.
 2. **Say what you skipped.** Every overkill item appears in the report's last section with the reason, so the owner knows it was considered.
 3. **Conditions move a rating.** The checklist notes where a condition flips it: CONTRIBUTING becomes essential when you accept pull requests; a code of conduct becomes recommended when you open Discussions; a notarized build is essential for any macOS app shipped outside the App Store; a privacy statement is essential when the app touches the network or sensitive permissions; screenshots are essential for anything with a UI, a script or plugin included, and not applicable without one; a shipped `.app` always has an icon, so only its originality is rated; the package form follows the artefact (a cask or `.dmg` for a `.app`, a formula for a CLI or a script another app loads).
 4. **Count the project's own constraints.** A release built and signed on the maintainer's Mac cannot carry a GitHub build attestation. Say so, rate the item as not reachable until the build moves to CI, and look at the equivalent trust the project already has (Developer ID, notarization, an EdDSA-signed update feed).
@@ -85,6 +85,8 @@ Ratings come from the [checklist](../playbook/09-checklist.md). Counts: solo app
 | **Presentation** | | | | |
 | [OS-50](../playbook/09-checklist.md#os-50) Project icon or logo | R | O | O | R |
 | [OS-51](../playbook/09-checklist.md#os-51) Screenshots or a hero image of the UI | E | - | R | R |
+| **Release automation** | | | | |
+| [OS-52](../playbook/09-checklist.md#os-52) Release skill (`/build-release`) | R | O | R | R |
 
 ## Patterns
 

@@ -4,7 +4,7 @@
 
 ## Profile
 
-The audit reads a repository and its GitHub settings, rates 51 items by project type and reports what is essential-missing, recommended-missing, weak, fine, or overkill to skip, with a one-line fix each. It is read-only: every `gh` call is a GET or a GraphQL query, and no file in the target is changed. Fixes happen only when the owner asks. The README, `docs/` and the FAQ go to readme-expert; security depth goes to security-expert.
+The audit reads a repository and its GitHub settings, rates 52 items by project type and reports what is essential-missing, recommended-missing, weak, fine, or overkill to skip, with a one-line fix each. It is read-only: every `gh` call is a GET or a GraphQL query, and no file in the target is changed. Fixes happen only when the owner asks. The README, `docs/` and the FAQ go to readme-expert; security depth goes to security-expert.
 
 ## Rules
 

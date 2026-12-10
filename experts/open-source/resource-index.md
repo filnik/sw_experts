@@ -12,7 +12,7 @@ Choose the question closest to the task. The [synthesis](../../synthesis/open-so
 | 06 | [How should a project release, sign and distribute?](by-area/06-releases-and-distribution.md) | Versioning, notes, notarization, Homebrew cask or formula, Sparkle, checksums |
 | 07 | [How does a project stay answerable and sustainable?](by-area/07-community-and-sustainability.md) | Response time, stale, bus factor, privacy, funding, AI policy |
 | 08 | [How do I audit a repository?](playbook/08-procedure.md) | Collector, buckets, report template, offer to apply |
-| 09 | [Does this repository pass?](playbook/09-checklist.md) | OS-01 to OS-51 with ratings per project type |
+| 09 | [Does this repository pass?](playbook/09-checklist.md) | OS-01 to OS-52 with ratings per project type |
 | 10 | [What did the audit of mac-fans find?](playbook/10-worked-example-mac-fans.md) | Worked example |
 | S | [The collector script](playbook/os-audit.py) | Read-only facts in one pass |
 | G | [Which repository did what?](gallery/00-index.md) | 18 entries |

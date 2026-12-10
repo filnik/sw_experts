@@ -4,7 +4,7 @@
 
 ## Profile
 
-A reviewer can establish by reading the repository, running `gh api` read-only and, for a macOS app, looking at the release assets, whether each item below passes. OS-01 to OS-51 each state one obligation. The rating is per project type (see [proportion](../foundations/02-proportion-by-project-type.md)): **E** essential, **R** recommended, **O** overkill (skip, and say so), **-** not applicable. Severity is how much a missing item hurts users or the project when it applies.
+A reviewer can establish by reading the repository, running `gh api` read-only and, for a macOS app, looking at the release assets, whether each item below passes. OS-01 to OS-52 each state one obligation. The rating is per project type (see [proportion](../foundations/02-proportion-by-project-type.md)): **E** essential, **R** recommended, **O** overkill (skip, and say so), **-** not applicable. Severity is how much a missing item hurts users or the project when it applies.
 
 ## Patterns
 
@@ -682,3 +682,18 @@ Install from the published release on a clean account (Gatekeeper, update check,
 - **Note.** This audit asks only: does it exist, is it the real UI, are there light and dark variants, is the data fake. Size, alt text, placement and wording are readme-expert's ([RM-02](../../readme/playbook/12-checklist.md#rm-02) hero, [RM-14](../../readme/playbook/12-checklist.md#rm-14) images, [RM-32](../../readme/playbook/12-checklist.md#rm-32) CLI first command). A CLI without a TUI can use a terminal recording or a code block instead.
 - **Delegate.** readme-expert ([RM-02](../../readme/playbook/12-checklist.md#rm-02), [RM-14](../../readme/playbook/12-checklist.md#rm-14)), security-expert (a real screenshot already in the history)
 - **Sources.** [S32](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
+
+### Release automation
+
+<a id="os-52"></a>
+
+#### OS-52 · Release skill (/build-release)
+
+**Low** · Solo app **R** · Library **O** · CLI **R** · Large project **R**
+
+- **Check.** `.claude/skills/build-release/SKILL.md`, or another `.claude/skills/*release*/SKILL.md`. It names the runbook's steps in order (preflight, version, notes, build and tag, package manager, publish) and checks what users get after publishing. Not applicable when the project has no releases.
+- **Why.** Releases are rare, so steps get forgotten between them: a stale cask, a feed that still points to the old version, a checksum nobody compared. An agent that follows a written skill runs and verifies every step each time, and the maintainer keeps only the actions that cannot be undone. This complements [OS-41](#os-41): the runbook says what and why, the skill makes an agent do it and prove it.
+- **Fix.** Write the skill from the OS-41 runbook. Stop the agent before commit, tag and push, and have it hand the maintainer the exact command. After publishing, have it check what users get: download the asset and compare its checksum with the notes, read the update feed or `releases/latest`, run the package manager's audit and livecheck in a temporary tap, and report. Put in the order the project needs: a cask that points at a tag must follow the tag, and one that an updater reads must precede the release.
+- **Seen.** filnik/mac-fans, 2026-12-11: a notarized macOS app with Sparkle and a cask. Its skill runs preflight, version and build, notes, `release.sh`, one maintainer stop for commit and push, `gh release create`, then checks the Sparkle feed, the download's SHA-256 and Gatekeeper, `releases/latest` and the immutable flag, and updates the cask in the tap. filnik/iterm-claude-sidebar, same date: a script shipped as a tag tarball through a cask. Its skill has two maintainer stops (release commit and tag, tap commit) and the rule "the cask before the release", because the app's updater reads `releases/latest` and would record a failed upgrade if the tap still held the old version; it waits for the tap's CI before `gh release create`. Other surveyed repositories: not surveyed.
+- **Note.** A skill is for agent-run releases; a project that releases from CI on a tag needs the workflow, not this. A library that publishes to a registry from CI is overkill here. The skill never replaces OS-41's page: keep both, and keep the steps in one place that the other points to.
+- **Sources.** The two skills above and the [gallery](../gallery/00-index.md)

@@ -19,7 +19,7 @@ The knowledge is structured as **seven expert panels** that Claude Code can cons
 | **Agent Architect** | 48 | experts & thought leaders, official AI company guides, open-source frameworks, architecture & design patterns, GitHub pattern repos, academic surveys |
 | **Security** | 71 | foundations, web app security, Next.js, Python backend, Supabase/database, API & auth, secrets & supply chain, cloud & edge, AI/vibecoded, testing & response, experts & standards, macOS privileged desktop software |
 | **Memory Leak Expert** | 15 | leak signals, ownership, seven language stacks, resource lifetimes and a static audit playbook |
-| **Open Source Project** | 30 | what healthy means, proportion by project type, files, settings and security, CI and supply chain, releases, community, a gallery of 18 surveyed repos, an audit playbook (OS-01 to OS-51) with a read-only collector |
+| **Open Source Project** | 30 | what healthy means, proportion by project type, files, settings and security, CI and supply chain, releases, community, a gallery of 18 surveyed repos, an audit playbook (OS-01 to OS-52) with a read-only collector |
 
 ## Usage with Claude Code
 
@@ -118,7 +118,7 @@ experts/                    # Individual expert files
     macos-native-security/
   memory-leaks/             # 15 topics across foundations, languages, cross-cutting and playbook
   readme/                   # 54 files: foundations, by-kind, cross-cutting, gallery of 39 repos, playbook
-  open-source/              # 30 files + 1 script: foundations, by-area, gallery of 18 repos, playbook (OS-01 to OS-51)
+  open-source/              # 30 files + 1 script: foundations, by-area, gallery of 18 repos, playbook (OS-01 to OS-52)
 synthesis/                  # Panel summaries + decision matrices
 .claude/skills/             # Claude Code skill definitions
 .claude/agents/             # Claude Code agent definitions (agent-architect)

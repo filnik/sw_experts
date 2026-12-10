@@ -4,7 +4,7 @@
 
 ## Profile
 
-Checks [OS-06](../playbook/09-checklist.md#os-06), [OS-07](../playbook/09-checklist.md#os-07), [OS-31](../playbook/09-checklist.md#os-31) to [OS-33](../playbook/09-checklist.md#os-33), [OS-36](../playbook/09-checklist.md#os-36) to [OS-41](../playbook/09-checklist.md#os-41). A release is the product most users meet. The surveyed solo macOS apps converge on one pattern: one asset with a fixed name (`Stats.dmg`, `Maccy.app.zip`, `AltTab-11.11.0.zip`), notes on the release, a cask in homebrew-cask with `auto_updates true`, and Sparkle doing the updating. Median gaps between the last ten releases range from 4 to 5 days (Ice, Brew, cli/cli) to 110 days (Flask).
+Checks [OS-06](../playbook/09-checklist.md#os-06), [OS-07](../playbook/09-checklist.md#os-07), [OS-31](../playbook/09-checklist.md#os-31) to [OS-33](../playbook/09-checklist.md#os-33), [OS-36](../playbook/09-checklist.md#os-36) to [OS-41](../playbook/09-checklist.md#os-41) and [OS-52](../playbook/09-checklist.md#os-52). A release is the product most users meet. The surveyed solo macOS apps converge on one pattern: one asset with a fixed name (`Stats.dmg`, `Maccy.app.zip`, `AltTab-11.11.0.zip`), notes on the release, a cask in homebrew-cask with `auto_updates true`, and Sparkle doing the updating. Median gaps between the last ten releases range from 4 to 5 days (Ice, Brew, cli/cli) to 110 days (Flask).
 
 ## Rules
 
@@ -18,7 +18,7 @@ Checks [OS-06](../playbook/09-checklist.md#os-06), [OS-07](../playbook/09-checkl
 - **Update channel.** An app needs one. Sparkle with EdDSA signatures and a permanent feed URL that redirects to the release asset is the common choice. Back up the EdDSA key off the build machine and keep the feed domain renewed: every shipped copy asks that URL forever.
 - **Checksums and signatures by type.** A CLI tarball needs checksums (ripgrep, cli/cli). A notarized, updater-signed app gets integrity from those; a hash in the release notes or the cask is enough. Detached GPG, cosign or minisign signatures (curl `.asc`) are recommended for libraries and CLIs, overkill for a notarized app.
 - **Immutable and attested where you can.** See [CI and supply chain](05-ci-and-supply-chain.md).
-- **Write the runbook.** A single page (RELEASE.md, `maintaining.md`) with prerequisites, the command, what it checks, where credentials live and how to roll back.
+- **Write the runbook.** A single page (RELEASE.md, `maintaining.md`) with prerequisites, the command, what it checks, where credentials live and how to roll back. Then turn it into a project skill, `.claude/skills/build-release/SKILL.md`, so an agent runs every step and checks what users get, and the maintainer keeps only commit, tag and push ([OS-52](../playbook/09-checklist.md#os-52)).
 
 ## Patterns
 

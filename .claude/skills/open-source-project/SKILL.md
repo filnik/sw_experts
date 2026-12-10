@@ -8,7 +8,7 @@ description: 'Audit a repository against everything a healthy open source projec
 Resolve the following links from this skill's location. Keep the target repository separate from the knowledge base.
 
 1. For a symptom or task use the [decision matrix](../../../synthesis/open-source-project-decision-matrix.md). For a learning path use the [synthesis](../../../synthesis/open-source-project.md). The [index](../../../experts/open-source/resource-index.md) lists every topic and every source with its date.
-2. To audit, follow the [procedure](../../../experts/open-source/playbook/08-procedure.md) and rate with the [checklist](../../../experts/open-source/playbook/09-checklist.md) (OS-01 to OS-51). The argument is a local repository path or `owner/name`; with none, use the current directory.
+2. To audit, follow the [procedure](../../../experts/open-source/playbook/08-procedure.md) and rate with the [checklist](../../../experts/open-source/playbook/09-checklist.md) (OS-01 to OS-52). The argument is a local repository path or `owner/name`; with none, use the current directory.
 3. **Keep the main session clean.** Hand the audit to a sub-agent (Explore, or a general agent on Sonnet or Opus, never Haiku) with the target and the paths of the procedure, checklist and collector. The agent runs the collector once, reads the files the script cannot judge, rates the items and returns only the report. The main session shows that report.
 
    ~~~sh

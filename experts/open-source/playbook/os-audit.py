@@ -138,6 +138,11 @@ present("OS-13 GOVERNANCE or MAINTAINERS", "GOVERNANCE.md", "MAINTAINERS", "MAIN
 present("OS-14 SUPPORT", "SUPPORT.md", ".github/SUPPORT.md", "docs/SUPPORT.md")
 present("OS-47 ACCESSIBILITY.md", "ACCESSIBILITY.md", ".github/ACCESSIBILITY.md")
 present("OS-41 release runbook", "RELEASING.md", "docs/RELEASE.md", "docs/RELEASING.md", "RELEASE.md")
+rs = [f".claude/skills/{d}/SKILL.md" for d in listing(".claude/skills") if "release" in d.lower() and "SKILL.md" in listing(f".claude/skills/{d}")]
+out("OS-52 release skill", rs[0] if rs else "MISSING")
+if rs:
+    rt = read(rs[0]) or ""
+    out("OS-52 release skill covers", {k: bool(re.search(v, rt, re.I)) for k, v in {"maintainer stop": "/approve|maintainer|stop", "after-publish checks": "sha-?256|shasum|checksum", "package manager": "cask|formula|brew", "update feed": "appcast|latest|livecheck"}.items()})
 out("account-level defaults repo", "exists" if gh(f"repos/{owner}/.github") else "none")
 rd = (read("README.md") or "")
 out("OS-11 README donate badge or link", bool(re.search(r"donat|sponsor|paypal|ko-fi|buymeacoffee|liberapay|opencollective", rd, re.I)))
