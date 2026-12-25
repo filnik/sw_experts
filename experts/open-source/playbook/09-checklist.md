@@ -4,7 +4,7 @@
 
 ## Profile
 
-A reviewer can establish by reading the repository, running `gh api` read-only and, for a macOS app, looking at the release assets, whether each item below passes. OS-01 to OS-52 each state one obligation. The rating is per project type (see [proportion](../foundations/02-proportion-by-project-type.md)): **E** essential, **R** recommended, **O** overkill (skip, and say so), **-** not applicable. Severity is how much a missing item hurts users or the project when it applies.
+A reviewer can establish by reading the repository, running `gh api` read-only and, for a macOS app, looking at the release assets, whether each item below passes. OS-01 to OS-53 each state one obligation. The rating is per project type (see [proportion](../foundations/02-proportion-by-project-type.md)): **E** essential, **R** recommended, **O** overkill (skip, and say so), **-** not applicable. Severity is how much a missing item hurts users or the project when it applies.
 
 ## Patterns
 
@@ -500,6 +500,19 @@ Install from the published release on a clean account (Gatekeeper, update check,
 - **Note.** Check the release process does not upload assets after publishing.
 - **Sources.** [S13](../resource-index.md#sources) and the [gallery](../gallery/00-index.md)
 
+
+<a id="os-53"></a>
+
+#### OS-53 · Reruns jobs that found no runner (hosted macOS)
+
+**Low** · Solo app **R** · Library **R** · CLI **R** · Large project **R**
+
+- **Check.** Applies only when a workflow runs on a GitHub-hosted macOS runner (`runs-on: macos-*`); not applicable without macOS runners (rate it `-`). A workflow on `workflow_run` that reruns the cancelled jobs of the macOS workflows (`gh run rerun RUN --failed`, or the rerun API). In cancelled runs, the annotation "The job was not acquired by Runner of type hosted even after multiple attempts": `gh api repos/OWNER/REPO/check-runs/ID/annotations --jq '.[].message'`.
+- **Why.** GitHub sometimes finds no free Apple Silicon runner and cancels the job after a long wait with zero steps run. It looks like a failure on main and in the badge although nothing was tested. The arm64 pool is shared, so a newer image (`macos-26` for `macos-15`) is not the fix. A watcher on Linux has no queue.
+- **Fix.** The pattern of filnik/mac-fans, `.github/workflows/retry.yml`: a Linux job on `workflow_run` of the macOS workflows that reads each job's annotations, reruns the jobs that found no runner (up to 3 attempts), and opens or comments an issue only on a real failure on main or on 3 attempts without a Mac, closing it when a later run passes. Keep it safe: top-level permissions `actions: write` and `issues: write` only, no checkout, no `pull_request_target`, branch names and titles passed through `env:` and quoted, a timeout, attempts capped.
+- **Seen.** filnik/mac-fans, Dec 2026: macos-26 queued 10 to 15 minutes or found no Mac; `retry.yml` since 2026-12-07. filnik/meet-recorder, 2026-12-24: three attempts on macos-15 were cancelled this way and the fourth passed.
+- **Note.** `workflow_run` is not established for GitHub's default-setup CodeQL (its runs have event `dynamic`), so list only the repository's own workflows. This is not about a job that fails for a real reason: that stays a failure.
+- **Sources.** The two workflows above
 
 ### Releases and distribution
 

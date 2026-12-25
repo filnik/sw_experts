@@ -199,6 +199,7 @@ print("\n## CI and supply chain (OS-26 to OS-37)")
 wfs = [w for w in listing(".github/workflows") if w.endswith((".yml", ".yaml"))]
 out("workflows", wfs or "none")
 tot_ext = tot_pin = 0
+mac_wfs, rerun_wfs = [], []
 for w in wfs:
     t = read(f".github/workflows/{w}") or ""
     uses = [u for u in re.findall(r"uses:\s*([^\s#]+)", t) if not u.startswith(("./", "docker://"))]
@@ -208,9 +209,16 @@ for w in wfs:
     top_perm = bool(re.search(r"^permissions:", t, re.M))
     flags = [k for k, v in {"pull_request": "pull_request", "push": r"^\s*push:", "codeql": "codeql", "scorecard": "scorecard", "attest": "attest|slsa|cosign|sigstore", "notarize": "notarytool|notariz", "sbom": "sbom|cyclonedx|anchore", "stale": "actions/stale", "release": "release|tag"}.items() if re.search(v, t, re.I | re.M)]
     out(f"  {w}", f"top-level permissions block {top_perm}; external actions {len(uses)}, SHA-pinned {len(pins)}; mentions {flags}")
+    if re.search(r"\bmacos-", t):
+        mac_wfs.append(w)
+    if re.search(r"workflow_run", t) and re.search(r"rerun", t, re.I):
+        rerun_wfs.append(w)
     if re.search(r"pull_request_target", t):
         out(f"  {w} WARNING", "pull_request_target present (check for untrusted checkout, Scorecard Dangerous-Workflow)")
 out("OS-28 actions pinned to SHA", f"{tot_pin}/{tot_ext}")
+out("OS-53 workflows on macos- runners", mac_wfs or "none (not applicable)")
+if mac_wfs:
+    out("OS-53 workflow_run workflow that reruns", rerun_wfs or "MISSING")
 try:
     with urllib.request.urlopen(f"https://api.securityscorecards.dev/projects/github.com/{repo}", timeout=20) as resp:
         sc = json.load(resp)

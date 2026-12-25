@@ -4,7 +4,7 @@
 
 ## Profile
 
-Checks [OS-26](../playbook/09-checklist.md#os-26) to [OS-37](../playbook/09-checklist.md#os-37). The cheap, high-value part is the same for every type: tests on pull requests, a read-only token, pinned actions kept fresh by Dependabot, static analysis. The costly part (SBOM, reproducible builds, detached signatures, Scorecard and Best Practices badges) pays only for libraries with downstream users and for large projects. In the survey none of the 10 macOS apps pins an action, publishes a checksum or attests a build; Brew, cli/cli, VS Code and Flask pin almost all.
+Checks [OS-26](../playbook/09-checklist.md#os-26) to [OS-37](../playbook/09-checklist.md#os-37) and [OS-53](../playbook/09-checklist.md#os-53). The cheap, high-value part is the same for every type: tests on pull requests, a read-only token, pinned actions kept fresh by Dependabot, static analysis. The costly part (SBOM, reproducible builds, detached signatures, Scorecard and Best Practices badges) pays only for libraries with downstream users and for large projects. In the survey none of the 10 macOS apps pins an action, publishes a checksum or attests a build; Brew, cli/cli, VS Code and Flask pin almost all.
 
 ## Rules
 
@@ -16,6 +16,7 @@ Checks [OS-26](../playbook/09-checklist.md#os-26) to [OS-37](../playbook/09-chec
 - **Scorecard and the badge are read-only checklists for small projects.** Read the public result once; do not chase the number. Scorecard's public result for VS Code dates from 2022, and curl, which runs the action, scores highest at 7.9.
 - **Local builds are legitimate.** Many macOS apps sign and notarize on the maintainer's Mac because the Developer ID key and notary credentials live there. Then provenance attestation is unreachable; compensate with notarization, an EdDSA-signed update feed, checksums in the release notes and a documented runbook.
 - **Dangerous workflows.** A `pull_request_target` workflow that checks out PR code with secrets is the Critical Scorecard finding. The audit script warns when the trigger appears.
+- **Rerun jobs that found no runner.** On hosted macOS runners GitHub sometimes cancels a job before it starts ("not acquired by Runner"), which shows as a failure on main although nothing ran. The arm64 pool is shared, so `macos-26` is no fix. A Linux workflow on `workflow_run` reruns those jobs up to 3 times and raises an issue only on a real failure; mac-fans' `retry.yml` is the model, with `actions: write` and `issues: write` only and no checkout ([OS-53](../playbook/09-checklist.md#os-53)).
 - **Immutable releases.** Once published, the tag and assets cannot be changed (title and notes still can). Upload all assets to a draft first. Brew, cli/cli and curl have it; ripgrep does not ([OS-37](../playbook/09-checklist.md#os-37)).
 
 ## Patterns
